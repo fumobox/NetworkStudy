@@ -3,6 +3,7 @@ import { corsTheme } from './cors'
 import { csrfTheme } from './csrf'
 import { dhcpTheme } from './dhcp'
 import { dnsResolutionTheme } from './dns-resolution'
+import { acmeTheme } from './acme'
 import { dnssecTheme } from './dnssec'
 import { arpSpoofingTheme } from './arp-spoofing'
 import { firewallTheme } from './firewall'
@@ -79,6 +80,7 @@ export const THEMES: readonly ThemeModule[] = [
   firewallTheme,
   wireguardTheme,
   dnssecTheme,
+  acmeTheme,
   mailAuthTheme,
   hstsTheme,
   csrfTheme,

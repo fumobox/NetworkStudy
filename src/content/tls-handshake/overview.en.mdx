@@ -15,7 +15,7 @@ When you open an `https://` page, TLS protects the connection in three ways:
 
 ## Certificates and the chain of trust
 
-The server’s certificate is signed by an **intermediate CA**, whose certificate is signed by a **root CA**. The client trusts a root only if it is already in its **trust store**. It checks each certificate’s signature and validity period, and that the server certificate is issued for the name it wanted to reach (the **SAN**). If any check fails, the client sends an **alert** and stops.
+The server’s certificate is signed by an **intermediate CA**, whose certificate is signed by a **root CA**. The client trusts a root only if it is already in its **trust store**. It checks each certificate’s signature and validity period, and that the server certificate is issued for the name it wanted to reach (the **SAN**). If any check fails, the client sends an **alert** and stops. How the server gets its certificate in the first place is the subject of [ACME](/themes/acme).
 
 ## What to look for in the walkthrough
 

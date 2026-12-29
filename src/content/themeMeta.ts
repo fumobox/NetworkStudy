@@ -18,7 +18,7 @@ export type ThemeKind = (typeof THEME_KINDS)[number]
  * テーマの分類（ホームとサイドバーの見出し。表示名は辞書の `categories`）。この順に案内する。
  * basics: ネットワークの基礎、ip: ネットワークにつながるまで（ARP、DHCP、ICMP、パス MTU 探索、NAT、NAT 越え、経路制御、BGP とエニーキャスト）、lan: LAN の中（スイッチ、VLAN、コンテナーのネットワーク、VXLAN、Wi-Fi、IPv6 の近隣探索）、
  * web: Web ページが届くまで（DNS → TCP → TLS → HTTPS）、tcp: TCP をもっと詳しく、
- * http: Web 開発で出会う HTTP（キャッシュ、CORS、HTTP/2、QUIC、WebSocket、Server-Sent Events、リバースプロキシとロードバランサー、OAuth 2.0 と OpenID Connect）、security: ネットワークのセキュリティ（ARP スプーフィング、ファイアウォール、WireGuard、DNSSEC、メールの送信ドメイン認証、HSTS、Cookie と CSRF）
+ * http: Web 開発で出会う HTTP（キャッシュ、CORS、HTTP/2、QUIC、WebSocket、Server-Sent Events、リバースプロキシとロードバランサー、OAuth 2.0 と OpenID Connect）、security: ネットワークのセキュリティ（ARP スプーフィング、ファイアウォール、WireGuard、DNSSEC、ACME による証明書の発行、メールの送信ドメイン認証、HSTS、Cookie と CSRF）
  */
 export const THEME_CATEGORIES = ['basics', 'ip', 'lan', 'web', 'tcp', 'http', 'security'] as const
 export type ThemeCategory = (typeof THEME_CATEGORIES)[number]
@@ -230,6 +230,22 @@ export const DNSSEC_META = {
   },
   difficulty: 'intermediate',
   minutes: 15,
+} as const satisfies ThemeMeta
+
+export const ACME_META = {
+  id: 'acme',
+  kind: 'sequence',
+  category: 'security',
+  title: {
+    en: 'ACME: how a server gets its certificate',
+    ja: 'ACME: サーバーが証明書を手に入れるまで',
+  },
+  summary: {
+    en: 'How a CA such as Let’s Encrypt makes sure you control a domain before it issues a certificate: the order, the http-01 and dns-01 challenges, CAA, the CSR and the public CT logs, and why an attacker cannot get a certificate for your name.',
+    ja: 'Let’s Encrypt などの CA が、証明書を発行する前に、ドメインを管理していることを確かめるしくみ。注文、http-01 と dns-01 のチャレンジ、CAA、CSR、公開の CT ログと、攻撃者が他人の名前の証明書を取れない理由。',
+  },
+  difficulty: 'intermediate',
+  minutes: 20,
 } as const satisfies ThemeMeta
 
 export const MAIL_AUTH_META = {
@@ -626,7 +642,7 @@ export const IPV6_ND_META = {
 
 /**
  * サイトで案内する学習順。分類（THEME_CATEGORIES）の順にまとめて並べる（registry.test.ts で確かめる）。
- * 基礎（OSI 参照モデル → サブネット計算 → IPv6 アドレス）→ ネットワークにつながるまで（ARP → DHCP → ICMP → パス MTU 探索 → NAT → NAT 越え → 経路の検索 → BGP とエニーキャスト）→ LAN の中（スイッチ → VLAN → コンテナーのネットワーク → VXLAN → Wi-Fi → IPv6 の SLAAC・近隣探索）→ Web ページが届くまで（DNS → TCP → TLS → HTTPS の全体像）→ TCP をもっと詳しく → Web 開発で出会う HTTP（HTTP のキャッシュ → CORS → HTTP/2 → QUIC → WebSocket → Server-Sent Events → リバースプロキシとロードバランサー → OAuth 2.0 と OpenID Connect）→ ネットワークのセキュリティ（ARP スプーフィング → ファイアウォール → WireGuard → DNSSEC → メールの送信ドメイン認証 → HSTS → Cookie と CSRF）
+ * 基礎（OSI 参照モデル → サブネット計算 → IPv6 アドレス）→ ネットワークにつながるまで（ARP → DHCP → ICMP → パス MTU 探索 → NAT → NAT 越え → 経路の検索 → BGP とエニーキャスト）→ LAN の中（スイッチ → VLAN → コンテナーのネットワーク → VXLAN → Wi-Fi → IPv6 の SLAAC・近隣探索）→ Web ページが届くまで（DNS → TCP → TLS → HTTPS の全体像）→ TCP をもっと詳しく → Web 開発で出会う HTTP（HTTP のキャッシュ → CORS → HTTP/2 → QUIC → WebSocket → Server-Sent Events → リバースプロキシとロードバランサー → OAuth 2.0 と OpenID Connect）→ ネットワークのセキュリティ（ARP スプーフィング → ファイアウォール → WireGuard → DNSSEC → ACME → メールの送信ドメイン認証 → HSTS → Cookie と CSRF）
  */
 export const THEME_META = [
   OSI_MODEL_META,
@@ -666,6 +682,7 @@ export const THEME_META = [
   FIREWALL_META,
   WIREGUARD_META,
   DNSSEC_META,
+  ACME_META,
   MAIL_AUTH_META,
   HSTS_META,
   CSRF_META,

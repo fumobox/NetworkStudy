@@ -1,0 +1,115 @@
+## 証明書はどこから来るのか
+
+[TLS のハンドシェイク](/themes/tls-handshake)では、サーバーが証明書を見せ、クライアントがそれを確かめる。確かめられるのは、クライアントが信頼している**認証局**（CA）が「この公開鍵は `www.example.com` のもの」という文に署名しているから。このページで扱うのは、その前の段階。その文が正しいことを、CA はどうやって確かめるのか。
+
+ほとんどの Web サイトでは、答えは **ACME**（Automatic Certificate Management Environment、RFC 8555）。自分の側の ACME クライアントと、CA のサーバーという、2 つのプログラムの間のプロトコル。Let’s Encrypt が広め、今ではほかの多くの CA も対応している。
+
+## 2 つの鍵のペア
+
+- **アカウント鍵**は、ACME のすべての要求に署名する。CA は、この鍵でアカウントを見分ける。
+- **証明書の鍵**は、Web サーバーが TLS で使う。その公開鍵が証明書に入る。
+
+この 2 つは別の鍵でなければならない（RFC 8555 §11.1）。どちらの秘密鍵もサーバーから出ない。CA が見るのは公開鍵だけ。
+
+## 注文から証明書まで
+
+1. **アカウント**。クライアントが、アカウント鍵の公開鍵を登録する。
+2. **注文**。証明書のほしいドメインを伝える。CA は、名前ごとに**認可**（必要な証明）を返す。
+3. **チャレンジ**。クライアントが、ドメインを管理している人にしか置けない場所に、値を置く。
+4. **検証**。CA が自分でその値を見に行き、ドメインの CAA レコードも確かめる。
+5. **CSR**。注文が `ready` になる。ここで初めて、クライアントは名前と公開鍵の入った CSR（証明書署名要求）を送る。
+6. **発行**。CA が証明書を公の場に記録し、署名する。クライアントがダウンロードする。
+
+## 管理を示す 2 つの方法
+
+| | http-01 | dns-01 |
+| --- | --- | --- |
+| 答えを置く場所 | `/.well-known/acme-challenge/` の下のファイル | 名前の前に `_acme-challenge.` を付けた TXT レコード |
+| CA から届く必要があるもの | Web サーバーのポート 80 | DNS サーバーだけ |
+| ワイルドカード（`*.example.com`） | 認められない | 使える |
+| クライアントに要るもの | Web サーバーへの書き込み | DNS への書き込み。スクリプトに渡すには強い権限 |
+
+どちらも、同じ **key authorization** を使う。CA の乱数のトークン、`.`、アカウント鍵のサムプリントをつないだもの。トークンがあるので、答えは毎回新しくなる。サムプリントがあるので、答えは 1 つのアカウントに結びつき、ほかの人は使えない。
+
+ほかに、ポート 443 の TLS のハンドシェイクの中で答える **tls-alpn-01**（RFC 8737）もある。ここでは描かない。
+
+## 証明書が示すこと、示さないこと
+
+こうして発行された証明書は、**ドメイン認証**（DV）の証明書。示すのは、頼んだ人がそのとき、その名前を管理していたこと。だれなのか、誠実かどうかは、何も示さない。似た名前のドメインを使うフィッシングサイトも、証明書を取れる。鍵のアイコンの意味は「この名前のサーバーにつながっていて、途中のだれにも読まれない」。
+
+## だれが発行できるかを絞る
+
+- **CAA**（RFC 8659）は、発行してよい CA を所有者が書いておく DNS のレコード。公開の CA は、発行の前に必ず確かめる。レコードがなければ、どの CA でも発行できる。
+- **Certificate Transparency**（CT、RFC 6962）は、何かを防ぐものではなく、間違いを見えるようにするもの。ブラウザーは、証明書が公開のログに送られた証拠（**SCT**）を求める。ログは、だれでも自分のドメインで検索できる。
+- **複数の場所からの検証**。[BGP](/themes/bgp-anycast) の乗っ取りなどで CA の通信をそらせる攻撃者は、所有者の代わりにチャレンジに答えられてしまう。そこで Baseline Requirements は、離れた場所から同じ検証を繰り返すよう CA に求める。2026 年 12 月 15 日からは、CA 自身の場所のほかに 5 か所以上。
+
+**Baseline Requirements** は、インターネットの標準ではない。公開の CA が従う CA/Browser Forum の要件で、年に何度も変わる。
+
+## なぜ今、自動化が大事なのか
+
+公開の証明書に認められる有効期間の上限は、短くなっていく。
+
+| 発行日 | 上限 |
+| --- | --- |
+| 2026 年 3 月 15 日から | 200 日 |
+| 2027 年 3 月 15 日から | 100 日 |
+| 2029 年 3 月 15 日から | 47 日 |
+
+もっと短くする CA もある。Let’s Encrypt は、既定の有効期間を 90 日から、2027 年 2 月 10 日に 64 日へ、2028 年 2 月 16 日に 45 日へ縮めると発表している。有効期間が短ければ、盗まれた鍵や誤った証明書の害も短く済む。しかし、毎月のように手で更新したい人はいない。ACME クライアントは自分で更新する。多くは、有効期間の残りが 3 分の 1 ほどになったところ。いつ更新すればよいかを、CA から伝えるしくみもある（ARI、RFC 9773）。
+
+## ウォークスルーで見るところ
+
+- CA の **ACME のオブジェクト**。チャレンジに合格すると認可が `valid` になり、それで注文が `ready` になる。
+- どのメッセージが暗号化されているか。ACME の要求はすべて HTTPS だが、http-01 のファイルは、CA が暗号化なしの HTTP で取りに来る。
+- サーバーの**秘密鍵**。2 つ目は、CSR を作るときに初めて現れる。
+- 「もしも…」の選択肢:
+  - dns-01 でワイルドカード証明書。CA がどのサーバーに触れるかを比べる。
+  - ポート 80 が[ファイアウォール](/themes/firewall)でふさがれている。
+  - CAA が別の CA だけを許している。証明には合格しても、注文は断られる。
+  - 攻撃者が、他人のドメインの証明書を注文する。
+
+## 手元で試す
+
+ドメインがどの CA を許しているかを尋ねる。macOS でも Linux でも同じ。
+
+```sh
+dig +short google.com CAA
+```
+
+- 1 行に、フラグ、タグ、値が並ぶ。`issue` は発行してよい CA、`issuewild` はワイルドカードだけについての同じ指定。何も出なければ、この名前にレコードはない。CA なら、1 つ上の名前へ進む。
+
+サイトの証明書を見る。OpenSSL（たとえば Homebrew の `openssl@3`）を使う。macOS に入っている `openssl` は LibreSSL で、`-ext` がない。
+
+```sh
+openssl s_client -connect letsencrypt.org:443 -servername letsencrypt.org < /dev/null 2> /dev/null | openssl x509 -noout -issuer -dates -ext subjectAltName,ct_precert_scts
+```
+
+- `issuer` は中間 CA。`notBefore` と `notAfter` で有効期間がわかる。**CT Precertificate SCTs** の下には、ログごとに 1 つずつ項目がある。
+
+ACME サーバーが、どこで要求を受け付けるかを見る。ディレクトリを読むだけで、何も注文しない。
+
+```sh
+curl -s https://acme-v02.api.letsencrypt.org/directory
+```
+
+- `newNonce`、`newAccount`、`newOrder` が、ウォークスルーの出発点。`caaIdentities` は、CAA レコードに書く名前。
+
+自分のドメインに発行された証明書は、CT のログを検索すると見つかる（たとえば [crt.sh](https://crt.sh/)）。これはだれにでもできる。公開の証明書に入れた名前は、社内のホスト名も含めて、すべて公開される。
+
+## このページについて
+
+- アカウント鍵、トークン、ノンスは、RFC 7515、RFC 7517、RFC 8555 の例。サムプリント、key authorization、TXT の値は、そこから実際に計算している。署名は計算しない。
+- CAA をいつ確かめるかは、発行の前であれば、CA が決めてよい。この CA は、検証の一部として確かめる。再試行の回数と待つ時間も、CA が決める。
+- ディレクトリと最初のノンスの取得、DNSSEC の検証、2 か所目からの検証、TCP と TLS は描かない。CT のログは 1 本のレーンにまとめた。
+- 証明書の名前、発行者、期限は、[TLS のハンドシェイク](/themes/tls-handshake)のものと同じ。
+- 失効（CRL と OCSP）、組織の認証（OV と EV）、CT のログの中のマークル木は扱わない。
+
+## 参考
+
+- [RFC 8555: Automatic Certificate Management Environment (ACME)](https://www.rfc-editor.org/rfc/rfc8555) — §7.1.6、§7.4、§7.5、§8、§11.1
+- [RFC 7638: JSON Web Key (JWK) Thumbprint](https://www.rfc-editor.org/rfc/rfc7638)、[RFC 2986: PKCS #10（CSR）](https://www.rfc-editor.org/rfc/rfc2986)
+- [RFC 8659: DNS Certification Authority Authorization (CAA)](https://www.rfc-editor.org/rfc/rfc8659)、[RFC 8657: ACME のための CAA の拡張](https://www.rfc-editor.org/rfc/rfc8657)
+- [RFC 6962: Certificate Transparency](https://www.rfc-editor.org/rfc/rfc6962) — §3.1〜§3.3
+- [RFC 8737: tls-alpn-01](https://www.rfc-editor.org/rfc/rfc8737)、[RFC 9773: ACME Renewal Information (ARI)](https://www.rfc-editor.org/rfc/rfc9773)
+- [CA/Browser Forum: Baseline Requirements for TLS Server Certificates](https://cabforum.org/working-groups/server/baseline-requirements/requirements/)（2.3.2） — §3.2.2.4、§3.2.2.9、§4.2.2.1、§6.3.2
+- [Let’s Encrypt: Decreasing Certificate Lifetimes to 45 Days](https://letsencrypt.org/2025/12/02/from-90-to-45)

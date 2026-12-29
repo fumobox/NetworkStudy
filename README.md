@@ -5,8 +5,8 @@ An interactive portal for learning how network protocols work, one packet at a t
 
 ## Learning paths / 学習の道筋
 
-Not sure where to start? Follow a path: Web developers (15 themes) or Infrastructure and operations (21 themes).
-どこから始めるか迷ったら、道筋に沿って読めます: Web エンジニア向け（15 テーマ）、インフラ運用向け（21 テーマ）。
+Not sure where to start? Follow a path: Web developers (16 themes) or Infrastructure and operations (22 themes).
+どこから始めるか迷ったら、道筋に沿って読めます: Web エンジニア向け（16 テーマ）、インフラ運用向け（22 テーマ）。
 
 ## Topics / テーマ
 
@@ -67,6 +67,7 @@ Network security / ネットワークのセキュリティ
 - Stateful firewall: letting replies in, keeping strangers out / ステートフルファイアウォール: 返事は通し、見知らぬ相手は止める
 - WireGuard: a remote-access VPN built on public keys / WireGuard: 公開鍵で結ぶリモートアクセス VPN
 - DNSSEC: a chain of trust for DNS answers / DNSSEC: DNS の答えをたどる信頼の連鎖
+- ACME: how a server gets its certificate / ACME: サーバーが証明書を手に入れるまで
 - Email authentication: SPF, DKIM and DMARC / メールの送信ドメイン認証: SPF、DKIM、DMARC
 - HSTS and SSL stripping / HSTS と SSL ストリッピング
 - Cookies and CSRF: SameSite, tokens and Fetch Metadata / Cookie と CSRF: SameSite、トークン、Fetch Metadata
