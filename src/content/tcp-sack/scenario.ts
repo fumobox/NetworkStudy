@@ -359,7 +359,7 @@ function buildSteps(options: TcpSackOptions): readonly Step[] {
     }
   }
   const stepFor = (kind: StepKind): Pending => {
-    if (current !== null && current.kind === kind) {
+    if (current?.kind === kind) {
       return current
     }
     flush()
