@@ -635,7 +635,7 @@ function attackSteps(situation: Situation): Step[] {
       : situation === 'token'
         ? '403 (csrf missing)'
         : '403 (cross-site)'
-  const steps: Step[] = inSection(SECTIONS.evil, [
+  const steps = inSection(SECTIONS.evil, [
     {
       id: 'attack',
       title: blocked
