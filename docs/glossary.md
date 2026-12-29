@@ -60,6 +60,7 @@
 | ARP スプーフィング | DAI、Dynamic ARP Inspection、DHCP snooping（本文では DHCP スヌーピング）、ARP ACL、ARP Announcement、Gratuitous ARP、SAVI、VRRP、RA Guard、SEND、arp_accept、PERMANENT、permanent、dynamic、static（状態の値 forward: port …、forward: port … (no inspection)、permit … ↔ …（ARP ACL の行）、bypass: trusted port …、permit: bound …、permit: ARP ACL …、drop: no binding for …、drop: denied by ARP ACL …、bound: …、updated: …、added: …、unchanged: …、ignored: static entry、ignored: not the target、port 2 (gateway, DHCP server)、… (gateway)、… (attacker) と、表の列 IP、MAC、Type、Port、Lease、Packet、Forwarded to も翻訳しない） |
 | OAuth 2.0 と OpenID Connect | OAuth 2.0、OAuth 2.1、OpenID Connect、OIDC、PKCE、S256、plain、JWT、JWS、Discovery、DPoP、Bearer、Basic、client_secret_basic、response_type、client_id、client_secret、redirect_uri、scope、state、nonce、code、code_verifier、code_challenge、code_challenge_method、iss、sub、aud、exp、iat、jti、kid、alg、typ、at+jwt、RS256、grant_type、authorization_code、refresh_token、access_token、id_token、token_type、expires_in、invalid_grant、invalid_token、Resource Owner Password Credentials、Preserve log、Authorization、WWW-Authenticate、Cache-Control、Pragma、no-store、no-cache、302 Found、400 Bad Request、401 Unauthorized（状態の値 state OK …、state mismatch: …、code_verifier: S256 match、no code_challenge on record: nothing to check、with PKCE: …、redirect_uri: exact match、refresh_token: active → rotated、active、rotated (invalid)、not requested、not computed here、logged in as alice at …、code for mallory + state …、session … と、表の列 Value、Where、Session、User、Claim、Check、Token、Expires、Used、Refresh token、Status、Result、フィールド名 Request line、Status line、Host、Location、Set-Cookie、Cookie、Body、Access token claims、ID token claims も翻訳しない） |
 | BGP とエニーキャスト | BGP、BGP-4、eBGP、iBGP、AS、AS_PATH、AS_SEQUENCE、ORIGIN、IGP、NEXT_HOP、NLRI、LOCAL_PREF、MED、OPEN、UPDATE、KEEPALIVE、NOTIFICATION、Marker、Hold Time、Hold Timer、KeepaliveTimer、Capability、BGP Identifier、Withdrawn Routes、Idle、Connect、Active、OpenSent、OpenConfirm、Established、FIB、BFD、RPKI、catchment、looking glass、id.server、hostname.bind、NSID、Hold Timer Expired（状態の値 best: …、drop: own AS … in AS_PATH、no route to …、… s left、expired、withdrawn、connected、up、down (…)、✓、ESTABLISHED (…)、CLOSED (connection reset)、example.com A … (from Site A) と、表の列 Prefix、From、AS_PATH、NEXT_HOP、Best、Next hop、Via、フィールド名 Transport、Length、Type、Version、My Autonomous System、Optional Parameters Length、Total Path Attribute Length、Withdrawn Routes Length、Error Code、Error Subcode、IP Src、IP Dst、UDP Src、UDP Dst、TCP Src、TCP Dst、Question、Answer、Flags、Seq、Ack、Len も翻訳しない。Site A・Site B・Transit は表の値。本文では拠点 A・拠点 B・トランジット事業者と書く） |
+| ACME による証明書の発行 | ACME、http-01、dns-01、tls-alpn-01、newNonce、newAccount、newOrder、authz、finalize、POST-as-GET、JWS、JWK、jwk、kid、Replay-Nonce、key authorization、token、thumbprint（本文ではサムプリント）、_acme-challenge、/.well-known/acme-challenge/、CSR、CAA、issue、issuewild、iodef、accounturi、caaIdentities、CT、SCT、add-pre-chain、CT poison、DV、OV、EV、ARI、CRL、OCSP、CA/Browser Forum、Baseline Requirements、Let’s Encrypt、connection、caa、incorrectResponse（エラーの型）、pending、processing、ready、valid、invalid（状態の値 (none)、(removed)、match、no match (404)、no answer from port 80、yes、no (only …)、…, until … と、表の列・行 Private key、Used to、Sent to the CA、Account key、Certificate key、Object、Status、Account、Order、Authorization、Challenge、Check、Result、Name、Type、Value、Entry、Names、precertificate） |
 | パケットの層（Wireshark の表示名） | Ethernet II、Address Resolution Protocol、Internet Protocol Version 4、Internet Control Message Protocol、User Datagram Protocol、Transmission Control Protocol、Domain Name System（層の 1 行の要約も、フィールドの名前と値から作るので翻訳しない。DNS のテーマのフィールド名 IP Src、IP Dst、UDP Src、UDP Dst も翻訳しない） |
 
 ## 3. 訳語の対応表
@@ -421,6 +422,16 @@
 | BGP table (RIB) | BGP の経路の表 | 経路表とは別。最良経路だけが転送の表（FIB）に入る |
 | data plane | データプレーン | |
 | route leak / hijack | 経路の漏れ／乗っ取り（ハイジャック） | |
+| certificate authority (CA) | 認証局（CA） | 2 回目からは CA |
+| issue (a certificate) | （証明書を）発行する | |
+| order | 注文 | ACME の Order |
+| challenge | チャレンジ | ACME |
+| account key | アカウント鍵 | ACME |
+| certificate signing request (CSR) | CSR（証明書署名要求） | |
+| wildcard certificate | ワイルドカード証明書 | |
+| domain validation (DV) | ドメイン認証（DV） | 検証の作業は「ドメインの検証」 |
+| precertificate | プレ証明書 | RFC 6962 |
+| nonce (ACME) | ノンス | 値の名前の nonce は翻訳しない |
 | defense in depth | 多層防御 | |
 | cookie jar | Cookie の保存場所 | |
 | host-only (cookie) | ホストだけ | Domain 属性のない Cookie |

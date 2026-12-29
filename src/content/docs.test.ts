@@ -90,6 +90,7 @@ const KEYWORDS: Readonly<Record<ThemeId, Keywords>> = {
   firewall: { en: /firewall/, ja: /ファイアウォール/, plan: 'ステートフルファイアウォール' },
   wireguard: { en: /WireGuard/, ja: /WireGuard/, plan: '| WireGuard（' },
   dnssec: { en: /DNSSEC/, ja: /DNSSEC/, plan: 'DNSSEC' },
+  acme: { en: /ACME/, ja: /ACME/, plan: 'ACME による証明書の発行' },
   'mail-auth': { en: /DMARC/, ja: /DMARC/, plan: 'メールの送信ドメイン認証' },
   hsts: { en: /HSTS/, ja: /HSTS/, plan: 'HSTS と SSL ストリッピング' },
   csrf: { en: /CSRF tokens/, ja: /CSRF トークン/, plan: 'Cookie と CSRF' },

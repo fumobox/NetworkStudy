@@ -3,6 +3,7 @@ import { corsQuiz } from './cors/quiz'
 import { csrfQuiz } from './csrf/quiz'
 import { dhcpQuiz } from './dhcp/quiz'
 import { dnsResolutionQuiz } from './dns-resolution/quiz'
+import { acmeQuiz } from './acme/quiz'
 import { dnssecQuiz } from './dnssec/quiz'
 import { arpSpoofingQuiz } from './arp-spoofing/quiz'
 import { firewallQuiz } from './firewall/quiz'
@@ -38,6 +39,7 @@ import {
   CSRF_META,
   DHCP_META,
   DNS_RESOLUTION_META,
+  ACME_META,
   DNSSEC_META,
   ARP_SPOOFING_META,
   FIREWALL_META,
@@ -125,6 +127,7 @@ export const THEME_QUIZZES: readonly Pick<ThemeModule, 'meta' | 'quiz'>[] = [
   { meta: FIREWALL_META, quiz: firewallQuiz },
   { meta: WIREGUARD_META, quiz: wireguardQuiz },
   { meta: DNSSEC_META, quiz: dnssecQuiz },
+  { meta: ACME_META, quiz: acmeQuiz },
   { meta: MAIL_AUTH_META, quiz: mailAuthQuiz },
   { meta: HSTS_META, quiz: hstsQuiz },
   { meta: CSRF_META, quiz: csrfQuiz },

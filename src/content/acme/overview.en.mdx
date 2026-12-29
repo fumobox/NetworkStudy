@@ -1,0 +1,115 @@
+## Where does a certificate come from?
+
+In the [TLS handshake](/themes/tls-handshake), the server shows a certificate and the client checks it. The client can do that because a **certificate authority** (CA) it trusts has signed a statement: “this public key belongs to `www.example.com`”. This page is about the step before: how the CA finds out that the statement is true.
+
+For most websites the answer is **ACME** (Automatic Certificate Management Environment, RFC 8555). It is a protocol between two programs, the ACME client on your side and the CA’s server. Let’s Encrypt made it popular, and many other CAs speak it too.
+
+## Two key pairs
+
+- The **account key** signs every ACME request. The CA knows the account by this key.
+- The **certificate key** is the one the web server uses in TLS. Its public half goes into the certificate.
+
+They must be different (RFC 8555 §11.1). Both private halves stay on the server. The CA sees only the public ones.
+
+## From order to certificate
+
+1. **Account.** The client registers the public half of its account key.
+2. **Order.** It names the domains it wants. The CA answers with an **authorization** for each one: the proof it needs.
+3. **Challenge.** The client puts a value where only someone in control of the domain could put it.
+4. **Validation.** The CA goes and looks for the value itself, and checks the domain’s CAA records.
+5. **CSR.** The order is `ready`. Only now does the client send a certificate signing request, with the names and the public key.
+6. **Issuance.** The CA logs the certificate in public, signs it, and the client downloads it.
+
+## Two ways to prove control
+
+| | http-01 | dns-01 |
+| --- | --- | --- |
+| Where the answer goes | A file under `/.well-known/acme-challenge/` | A TXT record at `_acme-challenge.` plus the name |
+| What the CA needs to reach | Port 80 of the web server | Only the DNS servers |
+| Wildcards (`*.example.com`) | Not accepted | Yes |
+| What the client needs | Write access to the web server | Write access to DNS, a powerful permission to hand to a script |
+
+Both use the same **key authorization**: the CA’s random token, a dot, and the thumbprint of the account key. The token makes every attempt new. The thumbprint ties the answer to one account, so nobody else can use it.
+
+There is also **tls-alpn-01** (RFC 8737), which answers inside a TLS handshake on port 443. It is not drawn here.
+
+## What the certificate does and does not say
+
+A certificate issued this way is **domain validated** (DV). It says that whoever asked controlled the name at that time. It says nothing about who they are or whether they are honest. A phishing site on a look-alike domain can get one too. The padlock means “you reached this name, and nobody in between can read along”.
+
+## Limits on who may issue
+
+- **CAA** (RFC 8659) is a DNS record where the owner lists the CAs allowed to issue. Every public CA must check it before issuing. With no record, any CA may issue.
+- **Certificate Transparency** (CT, RFC 6962) does not prevent anything, but it makes mistakes visible. Browsers want proof (an **SCT**) that a certificate was sent to public logs, and anyone can search those logs for their own domain.
+- **Several viewpoints.** An attacker who can divert the CA’s traffic, for example with a [BGP](/themes/bgp-anycast) hijack, could answer the challenge in the owner’s place. So the Baseline Requirements make CAs repeat the check from distant places: at least five, besides their own, since 15 December 2026.
+
+The **Baseline Requirements** are not an Internet standard. They are the rules of the CA/Browser Forum that publicly trusted CAs follow, and they change several times a year.
+
+## Why automation matters now
+
+The longest lifetime allowed for a public certificate is shrinking:
+
+| Issued from | Longest lifetime |
+| --- | --- |
+| 15 March 2026 | 200 days |
+| 15 March 2027 | 100 days |
+| 15 March 2029 | 47 days |
+
+Some CAs go further. Let’s Encrypt has announced that its default will drop from 90 days to 64 days on 10 February 2027 and to 45 days on 16 February 2028. A short lifetime limits the damage of a stolen key or a wrong certificate, but nobody wants to renew by hand every month. ACME clients renew on their own, usually with about a third of the lifetime left. A CA can also tell them when to renew (ARI, RFC 9773).
+
+## What to look for in the walkthrough
+
+- The **ACME objects** of the CA. The challenge makes the authorization `valid`, and that makes the order `ready`.
+- Which messages are encrypted. Every ACME request uses HTTPS, but the CA fetches the http-01 file over plain HTTP.
+- The **private keys** of the server: the second one appears only when the CSR is made.
+- In the “What if…” options:
+  - A wildcard certificate with dns-01. Compare which servers the CA contacts.
+  - Port 80 is blocked by a [firewall](/themes/firewall).
+  - CAA allows only another CA. The proof succeeds, but the order is still refused.
+  - An attacker orders a certificate for someone else’s domain.
+
+## Try it yourself
+
+Ask which CAs a domain allows. macOS and Linux:
+
+```sh
+dig +short google.com CAA
+```
+
+- Each line has flags, a tag and a value. `issue` names a CA that may issue, `issuewild` does the same for wildcards only. No output means there is no record at this name, and a CA would go on to the parent.
+
+Look at the certificate of a site. This needs OpenSSL (for example `openssl@3` from Homebrew), because the `openssl` that comes with macOS is LibreSSL and has no `-ext` option:
+
+```sh
+openssl s_client -connect letsencrypt.org:443 -servername letsencrypt.org < /dev/null 2> /dev/null | openssl x509 -noout -issuer -dates -ext subjectAltName,ct_precert_scts
+```
+
+- `issuer` is the intermediate CA, and `notBefore` and `notAfter` give the lifetime. Under **CT Precertificate SCTs** there is one entry for each log.
+
+See where an ACME server takes its requests. This only reads the directory and orders nothing:
+
+```sh
+curl -s https://acme-v02.api.letsencrypt.org/directory
+```
+
+- `newNonce`, `newAccount` and `newOrder` are the starting points of the walkthrough. `caaIdentities` is the name to put in a CAA record.
+
+To find certificates issued for your own domain, search the CT logs, for example at [crt.sh](https://crt.sh/). Remember that this works for everyone: any name you put in a public certificate becomes public, including internal host names.
+
+## About this page
+
+- The account keys, tokens and nonces are examples from RFC 7515, RFC 7517 and RFC 8555. The thumbprints, the key authorizations and the TXT value are really computed from them. Signatures are not.
+- When to check CAA is up to the CA, as long as it happens before issuing. This one does it as part of the validation. The number of retries and the waiting times are also its own choice.
+- Fetching the directory and the first nonce, DNSSEC validation, the second and later viewpoints, and TCP and TLS are not drawn. The CT logs share one lane.
+- The certificate has the same name, issuer and end date as the one in the [TLS handshake](/themes/tls-handshake).
+- Revocation (CRL and OCSP), organization validation (OV and EV) and the Merkle trees inside CT logs are not covered.
+
+## References
+
+- [RFC 8555: Automatic Certificate Management Environment (ACME)](https://www.rfc-editor.org/rfc/rfc8555) — §7.1.6, §7.4, §7.5, §8, §11.1
+- [RFC 7638: JSON Web Key (JWK) Thumbprint](https://www.rfc-editor.org/rfc/rfc7638), [RFC 2986: PKCS #10 (CSR)](https://www.rfc-editor.org/rfc/rfc2986)
+- [RFC 8659: DNS Certification Authority Authorization (CAA)](https://www.rfc-editor.org/rfc/rfc8659), [RFC 8657: CAA extensions for ACME](https://www.rfc-editor.org/rfc/rfc8657)
+- [RFC 6962: Certificate Transparency](https://www.rfc-editor.org/rfc/rfc6962) — §3.1 to §3.3
+- [RFC 8737: tls-alpn-01](https://www.rfc-editor.org/rfc/rfc8737), [RFC 9773: ACME Renewal Information (ARI)](https://www.rfc-editor.org/rfc/rfc9773)
+- [CA/Browser Forum: Baseline Requirements for TLS Server Certificates](https://cabforum.org/working-groups/server/baseline-requirements/requirements/) (version 2.3.2) — §3.2.2.4, §3.2.2.9, §4.2.2.1, §6.3.2
+- [Let’s Encrypt: Decreasing Certificate Lifetimes to 45 Days](https://letsencrypt.org/2025/12/02/from-90-to-45)
