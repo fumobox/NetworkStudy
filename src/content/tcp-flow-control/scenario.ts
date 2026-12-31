@@ -130,16 +130,16 @@ const send = (message: Message): StepEvent => ({ kind: 'message', message })
 const FIELD_TEXT = {
   win: {
     en: 'How many more bytes the receiver can accept, counted from the Ack number',
-    ja: '受信側があと何バイト受け取れるか。Ack の番号から数える',
+    ja: '受信側があと何バイト受け取れるかを表します。Ack の番号から数えます',
   },
   senderWin: {
     en: 'The sender’s own receive window (the largest value without Window Scale)',
-    ja: '送信側自身の受信ウィンドウ（Window Scale なしの最大）',
+    ja: '送信側自身の受信ウィンドウです（Window Scale なしの最大値です）',
   },
-  seq: { en: 'Sequence number of the first byte', ja: '最初のバイトのシーケンス番号' },
+  seq: { en: 'Sequence number of the first byte', ja: '最初のバイトのシーケンス番号です' },
   probe: {
     en: 'One byte of new data, sent only to get an ACK with the current window',
-    ja: '今のウィンドウを載せた ACK を返してもらうためだけに送る、1 バイトの新しいデータ',
+    ja: '今のウィンドウを載せた ACK を返してもらうためだけに送る、1 バイトの新しいデータです',
   },
 } satisfies Record<string, LocalizedText>
 
@@ -275,7 +275,7 @@ function buildSteps(options: TcpFlowControlOptions): readonly Step[] {
       title: { en: 'The connection is open', ja: '接続ができている' },
       description: {
         en: `The sender has ${String(TOTAL)} bytes to send, in segments of ${String(MSS)} bytes. In the handshake the receiver advertised a window of ${String(RCV_BUFF)} bytes: the size of its receive buffer. The sender may have at most that many bytes sent but not yet acknowledged.`,
-        ja: `送信側は ${String(TOTAL)} バイトを、${String(MSS)} バイトずつのセグメントで送る。受信側はハンドシェイクで ${String(RCV_BUFF)} バイトのウィンドウを知らせた。これは受信バッファーの大きさ。送信側は、送ったがまだ確認応答されていないバイトを、この量までしか持てない。`,
+        ja: `送信側は ${String(TOTAL)} バイトを、${String(MSS)} バイトずつのセグメントで送ります。受信側はハンドシェイクで ${String(RCV_BUFF)} バイトのウィンドウを知らせました。これは受信バッファーの大きさです。送信側は、送ったがまだ確認応答されていないバイトを、この量までしか持てません。`,
       },
       events: sim.state(),
     },
@@ -288,7 +288,7 @@ function buildSteps(options: TcpFlowControlOptions): readonly Step[] {
     title: { en: 'The sender fills the window', ja: '送信側がウィンドウいっぱいまで送る' },
     description: {
       en: 'The sender sends four segments, exactly the 4000-byte window. Now the usable window is 0: it must stop, even though it still has 2000 bytes to send.',
-      ja: '送信側は 4 つのセグメント、ちょうど 4000 バイトのウィンドウ分を送る。使えるウィンドウは 0 になり、まだ 2000 バイト残っているのに止まらなければならない。',
+      ja: '送信側は 4 つのセグメント、ちょうど 4000 バイトのウィンドウ分を送ります。使えるウィンドウは 0 になり、まだ 2000 バイト残っているのに止まらなければなりません。',
     },
     events: [...firstBurst.map(send), ...sim.state()],
   })
@@ -309,7 +309,7 @@ function buildSteps(options: TcpFlowControlOptions): readonly Step[] {
       },
       description: {
         en: 'The receiving application reads the data as soon as it arrives, so the buffer never fills. Each ACK moves the acknowledged point forward and still advertises 4000 bytes: the right edge of the window slides forward.',
-        ja: '受信側のアプリケーションは、届いたデータをすぐに読むので、バッファーはいっぱいにならない。ACK のたびに確認応答の位置が進み、ウィンドウは 4000 バイトのまま。ウィンドウの右端が前へ進んでいく。',
+        ja: '受信側のアプリケーションは、届いたデータをすぐに読むので、バッファーはいっぱいになりません。ACK のたびに確認応答の位置が進み、ウィンドウは 4000 バイトのままです。ウィンドウの右端が前へ進んでいきます。',
       },
       events: [send(ack1), send(ack2), ...sim.state()],
     })
@@ -321,7 +321,7 @@ function buildSteps(options: TcpFlowControlOptions): readonly Step[] {
       title: { en: 'The rest is sent without waiting', ja: '残りも待たずに送る' },
       description: {
         en: 'The usable window is 4000 bytes again, so the sender sends the last 2000 bytes right away. Flow control never had to slow it down.',
-        ja: '使えるウィンドウがまた 4000 バイトになったので、送信側は残りの 2000 バイトをすぐに送る。フロー制御で遅くなることはなかった。',
+        ja: '使えるウィンドウがまた 4000 バイトになったので、送信側は残りの 2000 バイトをすぐに送ります。フロー制御で遅くなることはありませんでした。',
       },
       events: [...rest.map(send), send(sim.ack('ack-7001')), ...sim.state()],
     })
@@ -339,7 +339,7 @@ function buildSteps(options: TcpFlowControlOptions): readonly Step[] {
     title: { en: 'The window shrinks to zero', ja: 'ウィンドウが 0 に縮む' },
     description: {
       en: 'The receiving application is busy and reads nothing, so the data stays in the buffer. The receiver acknowledges every second segment (delayed ACK) and advertises only the free space: 2000 bytes, then 0. A zero window means “stop sending”. The sender starts its persist timer.',
-      ja: '受信側のアプリケーションは忙しくて何も読まないので、データはバッファーにたまる。受信側は 2 セグメントごとに確認応答し（遅延 ACK）、空いている分だけをウィンドウとして知らせる。2000 バイト、そして 0。ゼロウィンドウは「送るのを止めて」という意味。送信側はパーシストタイマーを動かす。',
+      ja: '受信側のアプリケーションは忙しくて何も読まないので、データはバッファーにたまります。受信側は 2 セグメントごとに確認応答し（遅延 ACK）、空いている分だけをウィンドウとして知らせます。2000 バイト、そして 0 になります。ゼロウィンドウは「送るのを止めて」という意味です。送信側はパーシストタイマーを動かします。',
     },
     events: [send(ackAfterTwo), send(ackAfterFour), ...sim.state()],
   })
@@ -353,7 +353,7 @@ function buildSteps(options: TcpFlowControlOptions): readonly Step[] {
     },
     description: {
       en: 'After one retransmission timeout (1 second) the sender sends a window probe: one byte of new data. The window is still 0, so the receiver does not accept the byte, but it answers with an ACK that shows the current window: still 0.',
-      ja: '再送タイムアウト 1 回分（1 秒）たつと、送信側はウィンドウプローブを送る。1 バイトの新しいデータ。ウィンドウはまだ 0 なので受信側はこのバイトを受け入れないが、今のウィンドウを載せた ACK で答える。まだ 0。',
+      ja: '再送タイムアウト 1 回分（1 秒）たつと、送信側はウィンドウプローブを送ります。1 バイトの新しいデータです。ウィンドウはまだ 0 なので受信側はこのバイトを受け入れませんが、今のウィンドウを載せた ACK で答えます。まだ 0 のままです。',
     },
     events: [
       persist(PERSIST_MS),
@@ -370,7 +370,7 @@ function buildSteps(options: TcpFlowControlOptions): readonly Step[] {
       title: { en: 'The application reads a little', ja: 'アプリケーションが少しだけ読む' },
       description: {
         en: `The application reads 500 bytes. 500 bytes are free, but the receiver does not advertise them: it waits until at least min(half the buffer, one MSS) = ${String(SWS_THRESHOLD)} bytes are free. Advertising tiny windows would make the sender send tiny segments (silly window syndrome).`,
-        ja: `アプリケーションが 500 バイト読む。500 バイト空いたが、受信側はそれを知らせない。min(バッファーの半分, 1 MSS) = ${String(SWS_THRESHOLD)} バイト以上空くまで待つ。小さなウィンドウを知らせると、送信側が小さなセグメントを送るようになるから（シリーウィンドウシンドローム）。`,
+        ja: `アプリケーションが 500 バイト読みます。500 バイト空きましたが、受信側はそれを知らせません。min(バッファーの半分, 1 MSS) = ${String(SWS_THRESHOLD)} バイト以上空くまで待ちます。小さなウィンドウを知らせると、送信側が小さなセグメントを送るようになるからです（シリーウィンドウシンドローム）。`,
       },
       events: sim.state(),
     })
@@ -383,7 +383,7 @@ function buildSteps(options: TcpFlowControlOptions): readonly Step[] {
       },
       description: {
         en: 'Another 500 bytes are read, so 1000 bytes are free. Now the receiver sends a window update: an ACK with no data and the new window.',
-        ja: 'さらに 500 バイト読み、1000 バイト空いた。ここで受信側はウィンドウの更新を送る。データのない、新しいウィンドウを載せた ACK。',
+        ja: 'さらに 500 バイト読み、1000 バイト空きました。ここで受信側はウィンドウの更新を送ります。データのない、新しいウィンドウを載せた ACK です。',
       },
       events: [send(sim.ack('update-1000')), ...sim.state()],
     })
@@ -395,7 +395,7 @@ function buildSteps(options: TcpFlowControlOptions): readonly Step[] {
       title: { en: 'One full segment fits', ja: '満杯のセグメントが 1 つ入る' },
       description: {
         en: 'The sender sends one full segment. The probe byte was not accepted, so the segment starts at the same Seq, 5001. The buffer is full again and the window drops back to 0.',
-        ja: '送信側は満杯のセグメントを 1 つ送る。プローブのバイトは受け入れられなかったので、同じ 5001 から始まる。バッファーはまたいっぱいになり、ウィンドウは 0 に戻る。',
+        ja: '送信側は満杯のセグメントを 1 つ送ります。プローブのバイトは受け入れられなかったので、同じ 5001 から始まります。バッファーはまたいっぱいになり、ウィンドウは 0 に戻ります。',
       },
       events: [send(segment), send(sim.ack('ack-6001')), ...sim.state()],
     })
@@ -405,7 +405,7 @@ function buildSteps(options: TcpFlowControlOptions): readonly Step[] {
       title: { en: 'The application reads everything', ja: 'アプリケーションが全部読む' },
       description: {
         en: 'The application reads the whole buffer, and the receiver advertises the full 4000 bytes again.',
-        ja: 'アプリケーションがバッファーを全部読み、受信側はまた 4000 バイトのウィンドウを知らせる。',
+        ja: 'アプリケーションがバッファーを全部読み、受信側はまた 4000 バイトのウィンドウを知らせます。',
       },
       events: [send(sim.ack('update-4000')), ...sim.state()],
     })
@@ -417,7 +417,7 @@ function buildSteps(options: TcpFlowControlOptions): readonly Step[] {
       title: { en: 'The last segment', ja: '最後のセグメント' },
       description: {
         en: 'The sender sends the last 1000 bytes. All 6000 bytes have arrived.',
-        ja: '送信側は最後の 1000 バイトを送る。6000 バイトがすべて届いた。',
+        ja: '送信側は最後の 1000 バイトを送ります。6000 バイトがすべて届きました。',
       },
       events: [send(last), send(sim.ack('ack-7001')), ...sim.state()],
     })
@@ -435,11 +435,11 @@ function buildSteps(options: TcpFlowControlOptions): readonly Step[] {
     description: updateLost
       ? {
           en: 'The application finally reads all 4000 bytes, and the receiver sends a window update. But this ACK is lost. Pure ACKs are not retransmitted, so without the persist timer both sides would now wait for each other forever.',
-          ja: 'アプリケーションがようやく 4000 バイトを全部読み、受信側はウィンドウの更新を送る。ところが、この ACK が失われる。データのない ACK は再送されないので、パーシストタイマーがなければ、両者はいつまでもお互いを待つことになる。',
+          ja: 'アプリケーションがようやく 4000 バイトを全部読み、受信側はウィンドウの更新を送ります。ところが、この ACK が失われます。データのない ACK は再送されないので、パーシストタイマーがなければ、両者はいつまでもお互いを待つことになります。',
         }
       : {
           en: 'The application finally reads all 4000 bytes. The receiver sends a window update: an ACK with no data that advertises 4000 bytes again.',
-          ja: 'アプリケーションがようやく 4000 バイトを全部読む。受信側はウィンドウの更新を送る。データのない、また 4000 バイトを知らせる ACK。',
+          ja: 'アプリケーションがようやく 4000 バイトを全部読みます。受信側はウィンドウの更新を送ります。データのない、また 4000 バイトを知らせる ACK です。',
         },
     events: [send(sim.ack('update-4000', updateLost ? 'lost' : 'delivered')), ...sim.state()],
   })
@@ -453,7 +453,7 @@ function buildSteps(options: TcpFlowControlOptions): readonly Step[] {
       title: { en: 'The next probe reopens the window', ja: '次のプローブでウィンドウが開く' },
       description: {
         en: 'The persist timer doubles to 2 seconds and fires again. This time the window is open, so the receiver accepts the probe byte and its ACK advances by one: ACK 5002 with a window of 3999 bytes.',
-        ja: 'パーシストタイマーは 2 秒に倍になり、また満了する。今度はウィンドウが開いているので、受信側はプローブのバイトを受け入れ、ACK は 1 つ進む。ACK 5002、ウィンドウは 3999 バイト。',
+        ja: 'パーシストタイマーは 2 秒に倍になり、また満了します。今度はウィンドウが開いているので、受信側はプローブのバイトを受け入れ、ACK は 1 つ進みます。ACK 5002、ウィンドウは 3999 バイトです。',
       },
       events: [persist(2 * PERSIST_MS), send(probe), send(sim.ack('probe-2-ack')), ...sim.state()],
     })
@@ -468,7 +468,7 @@ function buildSteps(options: TcpFlowControlOptions): readonly Step[] {
       title: { en: 'The rest is sent', ja: '残りを送る' },
       description: {
         en: 'The probe byte counted as data, so the rest starts at 5002: 1000 bytes and then the last 999 bytes.',
-        ja: 'プローブのバイトはデータとして数えられたので、残りは 5002 から始まる。1000 バイトと、最後の 999 バイト。',
+        ja: 'プローブのバイトはデータとして数えられたので、残りは 5002 から始まります。1000 バイトと、最後の 999 バイトを送ります。',
       },
       events: [...rest.map(send), send(sim.ack('ack-7001')), ...sim.state()],
     })
@@ -483,7 +483,7 @@ function buildSteps(options: TcpFlowControlOptions): readonly Step[] {
     title: { en: 'The rest is sent', ja: '残りを送る' },
     description: {
       en: 'The usable window is 4000 bytes again, so the sender sends the last 2000 bytes. The probe byte was not accepted, so they start at 5001 again (a real sender would keep that byte as unacknowledged and resend it inside this segment).',
-      ja: '使えるウィンドウがまた 4000 バイトになったので、送信側は残りの 2000 バイトを送る。プローブのバイトは受け入れられなかったので、また 5001 から始まる（実際の送信側はこのバイトを未確認のまま持ち、このセグメントに含めて再送する）。',
+      ja: '使えるウィンドウがまた 4000 バイトになったので、送信側は残りの 2000 バイトを送ります。プローブのバイトは受け入れられなかったので、また 5001 から始まります（実際の送信側はこのバイトを未確認のまま持ち、このセグメントに含めて再送します）。',
     },
     events: [...rest.map(send), send(sim.ack('ack-7001')), ...sim.state()],
   })
@@ -513,7 +513,7 @@ export const tcpFlowControlScenario: Scenario<TcpFlowControlOptions> = {
       label: { en: 'The window update is lost', ja: 'ウィンドウの更新が失われる' },
       description: {
         en: 'Only has an effect when the application is busy.',
-        ja: 'アプリケーションが忙しいときだけ影響する。',
+        ja: 'アプリケーションが忙しいときだけ影響します。',
       },
       defaultValue: false,
     },

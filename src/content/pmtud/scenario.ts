@@ -132,39 +132,39 @@ const pmtuTable = (pmtu: number): StateTable => ({
 const FIELD_TEXT = {
   totalLength: {
     en: 'The size of the whole IP packet: 20 bytes of IP header, 20 bytes of TCP header and the data',
-    ja: 'IP のパケット全体の大きさ。IP のヘッダー 20 バイト、TCP のヘッダー 20 バイトとデータ',
+    ja: 'IP のパケット全体の大きさです。IP のヘッダー 20 バイト、TCP のヘッダー 20 バイトとデータを含みます。',
   },
   fragmentLength: {
     en: 'The size of this fragment: 20 bytes of IP header and its share of the original payload (the TCP header is only in the first fragment)',
-    ja: 'このフラグメントの大きさ。IP のヘッダー 20 バイトと、元のペイロードのうちこのフラグメントが運ぶ部分（TCP のヘッダーは最初のフラグメントにだけある）',
+    ja: 'このフラグメントの大きさです。IP のヘッダー 20 バイトと、元のペイロードのうちこのフラグメントが運ぶ部分です（TCP のヘッダーは最初のフラグメントにだけあります）。',
   },
   more: {
     en: 'MF=1 (more fragments): another fragment of this packet follows',
-    ja: 'MF=1（more fragments）: このパケットのフラグメントがまだ続く',
+    ja: 'MF=1（more fragments）: このパケットのフラグメントがまだ続きます。',
   },
   last: {
     en: 'MF=0: this is the last fragment of the packet',
-    ja: 'MF=0: このパケットの最後のフラグメント',
+    ja: 'MF=0: このパケットの最後のフラグメントです。',
   },
   addresses: {
     en: 'IP source and destination (unchanged along the path; the home router’s NAT is not shown here, see the NAT theme)',
-    ja: 'IP の送信元と宛先（途中では変わらない。家庭のルーターの NAT はここでは描いていない。NAT のテーマを参照）',
+    ja: 'IP の送信元と宛先です（途中では変わりません。家庭のルーターの NAT はここでは描いていません。NAT のテーマを参照）。',
   },
   df: {
     en: 'DF (Don’t Fragment): routers must not split this packet. Path MTU discovery depends on it',
-    ja: 'DF（Don’t Fragment）: ルーターはこのパケットを分割してはいけない。パス MTU 探索はこれを使う',
+    ja: 'DF（Don’t Fragment）: ルーターはこのパケットを分割してはいけません。パス MTU 探索はこれを使います。',
   },
   noDf: {
     en: 'DF is not set, so a router may split the packet into fragments',
-    ja: 'DF が立っていないので、ルーターはパケットをフラグメントに分割してよい',
+    ja: 'DF が立っていないので、ルーターはパケットをフラグメントに分割してよいです。',
   },
   offset: {
     en: 'Where this fragment’s data starts in the original payload, in units of 8 bytes',
-    ja: 'このフラグメントのデータが、元のデータのどこから始まるか。8 バイト単位',
+    ja: 'このフラグメントのデータが、元のデータのどこから始まるかを 8 バイト単位で示します。',
   },
   identification: {
     en: 'The same in every fragment of one packet, so the receiver can put them back together',
-    ja: '1 つのパケットのフラグメントではどれも同じ。受け取った側はこれで組み立て直す',
+    ja: '1 つのパケットのフラグメントではどれも同じ値です。受け取った側はこれで組み立て直します。',
   },
 } satisfies Record<string, LocalizedText>
 
@@ -245,7 +245,7 @@ const fragNeeded = (id: string, status: Message['status']): Message => ({
       value: '3 / 4',
       description: {
         en: 'Destination Unreachable: fragmentation needed and DF set',
-        ja: 'Destination Unreachable: 分割が必要なのに DF が立っている',
+        ja: 'Destination Unreachable: 分割が必要なのに DF が立っています。',
       },
     },
     {
@@ -254,7 +254,7 @@ const fragNeeded = (id: string, status: Message['status']): Message => ({
       highlight: true,
       description: {
         en: 'The MTU of the link the packet could not be sent on',
-        ja: 'パケットを送れなかったリンクの MTU',
+        ja: 'パケットを送れなかったリンクの MTU です。',
       },
     },
     {
@@ -262,7 +262,7 @@ const fragNeeded = (id: string, status: Message['status']): Message => ({
       value: 'IP header + first 8 bytes',
       description: {
         en: 'The start of the dropped packet, so that the PC can tell which connection it belongs to',
-        ja: '捨てたパケットの先頭。PC はこれで、どの接続のパケットかがわかる',
+        ja: '捨てたパケットの先頭です。PC はこれで、どの接続のパケットかがわかります。',
       },
     },
   ],
@@ -277,7 +277,7 @@ function buildSteps(options: PmtudOptions): readonly Step[] {
       title: { en: 'The connection is open', ja: '接続ができている' },
       description: {
         en: 'The PC and the server both announced an MSS of 1460 in the handshake: 1500 (the Ethernet MTU) minus 40 bytes of IP and TCP headers. But the home router’s link to the ISP uses PPPoE, whose 8-byte header leaves an MTU of only 1492. The MSS describes the two ends, not the path, so nobody knows this yet.',
-        ja: 'PC とサーバーは、ハンドシェイクでどちらも MSS 1460 を知らせた。1500（Ethernet の MTU）から IP と TCP のヘッダーの 40 バイトを引いた値。ところが家庭のルーターと ISP の間は PPPoE で、8 バイトのヘッダーの分だけ MTU は 1492 しかない。MSS は両端のことしか表さず、経路のことはまだ誰も知らない。',
+        ja: 'PC とサーバーは、ハンドシェイクでどちらも MSS 1460 を知らせました。1500（Ethernet の MTU）から IP と TCP のヘッダーの 40 バイトを引いた値です。ところが家庭のルーターと ISP の間は PPPoE で、8 バイトのヘッダーの分だけ MTU は 1492 しかありません。MSS は両端のことしか表さず、経路のことはまだ誰も知りません。',
       },
       events: [
         set(PC, PMTU, pmtuTable(LAN_MTU)),
@@ -299,7 +299,7 @@ function buildSteps(options: PmtudOptions): readonly Step[] {
         title: { en: 'A 1500-byte packet without DF', ja: 'DF のない 1500 バイトのパケット' },
         description: {
           en: 'The PC sends a full 1460-byte segment in a 1500-byte packet, without the DF flag. The router may split it.',
-          ja: 'PC は 1460 バイトの満杯のセグメントを、1500 バイトのパケットで DF を立てずに送る。ルーターはこれを分割してよい。',
+          ja: 'PC は 1460 バイトの満杯のセグメントを、1500 バイトのパケットで DF を立てずに送ります。ルーターはこれを分割してよいです。',
         },
         events: [send(firstPacket('send-1500', false))],
       },
@@ -311,7 +311,7 @@ function buildSteps(options: PmtudOptions): readonly Step[] {
         },
         description: {
           en: 'The packet does not fit the 1492-byte link, so the router splits its 1480 bytes of payload. The first fragment carries 1472 bytes (a multiple of 8) and has MF (more fragments) set; the second carries the last 8 bytes at offset 184 (184 × 8 = 1472). Both keep the same Identification. Fragmentation costs work on the router, and losing one fragment loses the whole packet, so modern TCP avoids it with path MTU discovery.',
-          ja: 'パケットは 1492 バイトのリンクに入らないので、ルーターは 1480 バイトのデータを分割する。1 つ目のフラグメントは 1472 バイト（8 の倍数）を運び、MF（続きがある）を立てる。2 つ目は残りの 8 バイトを、オフセット 184（184 × 8 = 1472）で運ぶ。どちらも同じ Identification。フラグメント化はルーターの負担になり、1 つ失われるとパケット全体が失われるので、今の TCP はパス MTU 探索で避ける。',
+          ja: 'パケットは 1492 バイトのリンクに入らないので、ルーターは 1480 バイトのデータを分割します。1 つ目のフラグメントは 1472 バイト（8 の倍数）を運び、MF（続きがある）を立てます。2 つ目は残りの 8 バイトを、オフセット 184（184 × 8 = 1472）で運びます。どちらも同じ Identification です。フラグメント化はルーターの負担になり、1 つ失われるとパケット全体が失われるので、今の TCP はパス MTU 探索で避けます。',
         },
         events: [
           send(fragment('fragment-1', 1, IP_HEADER + FRAGMENT1_DATA, 0, true)),
@@ -326,7 +326,7 @@ function buildSteps(options: PmtudOptions): readonly Step[] {
         },
         description: {
           en: 'The server waits until both fragments with the same Identification have arrived, puts the original packet back together, and acknowledges all 1460 bytes. Only the destination reassembles; routers never do.',
-          ja: 'サーバーは、同じ Identification のフラグメントが両方届くのを待ち、元のパケットを組み立て直して、1460 バイトすべてを確認応答する。組み立て直すのは宛先だけで、ルーターは組み立て直さない。',
+          ja: 'サーバーは、同じ Identification のフラグメントが両方届くのを待ち、元のパケットを組み立て直して、1460 バイトすべてを確認応答します。組み立て直すのは宛先だけで、ルーターは組み立て直しません。',
         },
         events: [
           set(SERVER, RECEIVED, `${String(FIRST_SEQ)}–${String(FIRST_SEQ + MSS - 1)}`),
@@ -342,7 +342,7 @@ function buildSteps(options: PmtudOptions): readonly Step[] {
     title: { en: 'A 1500-byte packet with DF', ja: 'DF の立った 1500 バイトのパケット' },
     description: {
       en: 'The PC sends a full 1460-byte segment: a 1500-byte packet, which fits its own Ethernet link. TCP sets DF (Don’t Fragment) to discover the path MTU. The router cannot forward a 1500-byte packet over the 1492-byte link and must not fragment it, so it drops it.',
-      ja: 'PC は 1460 バイトの満杯のセグメントを送る。1500 バイトのパケットで、自分の Ethernet のリンクには入る。TCP はパス MTU を探すため DF（Don’t Fragment）を立てる。ルーターは 1500 バイトのパケットを 1492 バイトのリンクで転送できず、分割もできないので、捨てる。',
+      ja: 'PC は 1460 バイトの満杯のセグメントを送ります。1500 バイトのパケットで、自分の Ethernet のリンクには入ります。TCP はパス MTU を探すため DF（Don’t Fragment）を立てます。ルーターは 1500 バイトのパケットを 1492 バイトのリンクで転送できず、分割もできないので、捨てます。',
     },
     events: [send(firstPacket('send-1500', true))],
   })
@@ -354,7 +354,7 @@ function buildSteps(options: PmtudOptions): readonly Step[] {
         title: { en: 'The ICMP message is blocked', ja: 'ICMP のメッセージが遮られる' },
         description: {
           en: 'The router sends Fragmentation Needed, but a firewall that drops all ICMP (too strict a rule) discards it. The PC never learns why its packet vanished.',
-          ja: 'ルーターは Fragmentation Needed を送るが、ICMP をすべて捨てるファイアウォール（厳しすぎる設定）がそれを捨てる。PC は、パケットが消えた理由を知ることができない。',
+          ja: 'ルーターは Fragmentation Needed を送りますが、ICMP をすべて捨てるファイアウォール（厳しすぎる設定）がそれを捨てます。PC は、パケットが消えた理由を知ることができません。',
         },
         events: [send(fragNeeded('frag-needed', 'lost'))],
       },
@@ -363,7 +363,7 @@ function buildSteps(options: PmtudOptions): readonly Step[] {
         title: { en: 'Timeout: the same packet again', ja: 'タイムアウト: 同じパケットをもう一度' },
         description: {
           en: 'No ACK arrives, so after the retransmission timeout (1 second) TCP resends the same 1500-byte packet. It meets the same fate.',
-          ja: 'ACK が来ないので、再送タイムアウト（1 秒）のあと、TCP は同じ 1500 バイトのパケットを再送する。結果は同じ。',
+          ja: 'ACK が来ないので、再送タイムアウト（1 秒）のあと、TCP は同じ 1500 バイトのパケットを再送します。結果は同じです。',
         },
         events: [
           rto(RTO_MS),
@@ -376,7 +376,7 @@ function buildSteps(options: PmtudOptions): readonly Step[] {
         title: { en: 'The timeout doubles', ja: 'タイムアウトが倍になる' },
         description: {
           en: 'The timeout doubles to 2 seconds, and the resent packet is dropped again.',
-          ja: 'タイムアウトは 2 秒に倍になり、再送したパケットもまた捨てられる。',
+          ja: 'タイムアウトは 2 秒に倍になり、再送したパケットもまた捨てられます。',
         },
         events: [
           rto(2 * RTO_MS),
@@ -389,7 +389,7 @@ function buildSteps(options: PmtudOptions): readonly Step[] {
         title: { en: 'A path MTU black hole', ja: 'パス MTU のブラックホール' },
         description: {
           en: 'The handshake worked because its packets were small, but every full-sized packet disappears: the page starts loading and then hangs. Fixes: let ICMP type 3 code 4 through, have the router rewrite the MSS in SYNs (MSS clamping), or let the host probe the path itself (PLPMTUD, RFC 4821 / RFC 8899).',
-          ja: 'ハンドシェイクはパケットが小さいので通ったが、満杯の大きさのパケットはどれも消える。ページが読み込み始めたまま止まる。対策は、ICMP の type 3 code 4 を通す、ルーターが SYN の MSS を書き換える（MSS clamping）、ホストが自分で経路を試す（PLPMTUD、RFC 4821 / RFC 8899）。',
+          ja: 'ハンドシェイクはパケットが小さいので通りましたが、満杯の大きさのパケットはどれも消えます。ページが読み込み始めたまま止まります。対策は、ICMP の type 3 code 4 を通す、ルーターが SYN の MSS を書き換える（MSS clamping）、ホストが自分で経路を試す（PLPMTUD、RFC 4821 / RFC 8899）のいずれかです。',
         },
         events: [],
       },
@@ -407,7 +407,7 @@ function buildSteps(options: PmtudOptions): readonly Step[] {
       },
       description: {
         en: 'The router sends ICMP Destination Unreachable, code 4 (fragmentation needed and DF set), with the MTU of the next link: 1492. It includes the start of the dropped packet, so the PC can find the TCP connection.',
-        ja: 'ルーターは ICMP の Destination Unreachable、code 4（分割が必要なのに DF が立っている）を、次のリンクの MTU 1492 を入れて送る。捨てたパケットの先頭も入っているので、PC は TCP の接続を見つけられる。',
+        ja: 'ルーターは ICMP の Destination Unreachable、code 4（分割が必要なのに DF が立っている）を、次のリンクの MTU 1492 を入れて送ります。捨てたパケットの先頭も入っているので、PC は TCP の接続を見つけられます。',
       },
       events: [send(fragNeeded('frag-needed', 'delivered'))],
     },
@@ -416,7 +416,7 @@ function buildSteps(options: PmtudOptions): readonly Step[] {
       title: { en: 'The PC lowers the path MTU and the MSS', ja: 'PC がパス MTU と MSS を下げる' },
       description: {
         en: `The PC records a path MTU of 1492 for this destination, so TCP now sends at most 1492 − 40 = ${String(NEW_MSS)} bytes per segment.`,
-        ja: `PC はこの宛先のパス MTU を 1492 と記録し、TCP は 1 つのセグメントで最大 1492 − 40 = ${String(NEW_MSS)} バイトを送るようになる。`,
+        ja: `PC はこの宛先のパス MTU を 1492 と記録し、TCP は 1 つのセグメントで最大 1492 − 40 = ${String(NEW_MSS)} バイトを送るようになります。`,
       },
       events: [set(PC, PMTU, pmtuTable(WAN_MTU))],
     },
@@ -425,7 +425,7 @@ function buildSteps(options: PmtudOptions): readonly Step[] {
       title: { en: 'The data is resent in smaller packets', ja: '小さなパケットで送り直す' },
       description: {
         en: `TCP resends the same data in segments that fit: ${String(NEW_MSS)} bytes (a 1492-byte packet) and the remaining ${String(rest)} bytes.`,
-        ja: `TCP は同じデータを、入る大きさのセグメントで送り直す。${String(NEW_MSS)} バイト（1492 バイトのパケット）と、残りの ${String(rest)} バイト。`,
+        ja: `TCP は同じデータを、入る大きさのセグメントで送り直します。${String(NEW_MSS)} バイト（1492 バイトのパケット）と、残りの ${String(rest)} バイトです。`,
       },
       events: [
         send(
@@ -462,7 +462,7 @@ function buildSteps(options: PmtudOptions): readonly Step[] {
       title: { en: 'Both packets fit the link', ja: 'どちらのパケットもリンクに入る' },
       description: {
         en: 'The router forwards both packets over the 1492-byte link, decreasing the TTL.',
-        ja: 'ルーターは、TTL を 1 減らして、どちらのパケットも 1492 バイトのリンクで転送する。',
+        ja: 'ルーターは、TTL を 1 減らして、どちらのパケットも 1492 バイトのリンクで転送します。',
       },
       events: [
         send(
@@ -499,7 +499,7 @@ function buildSteps(options: PmtudOptions): readonly Step[] {
       title: { en: 'The server acknowledges', ja: 'サーバーが確認応答する' },
       description: {
         en: 'The server acknowledges all 1460 bytes. From now on, every full segment is 1452 bytes and nothing is dropped. The PC remembers the path MTU for a while (about 10 minutes) and may then try a larger size again.',
-        ja: 'サーバーは 1460 バイトすべてを確認応答する。これからは満杯のセグメントは 1452 バイトになり、捨てられることはない。PC はパス MTU をしばらく（10 分ほど）覚えていて、その後はまた大きい値を試すことがある。',
+        ja: 'サーバーは 1460 バイトすべてを確認応答します。これからは満杯のセグメントは 1452 バイトになり、捨てられることはありません。PC はパス MTU をしばらく（10 分ほど）覚えていて、その後はまた大きい値を試すことがあります。',
       },
       events: [send(ackMessage())],
     },
@@ -559,7 +559,7 @@ function ackMessage(): Message {
     status: 'delivered',
     description: {
       en: 'Drawn as one arrow; it passes the router on the way back.',
-      ja: '1 本の矢印で描いている。戻りもルーターを通る。',
+      ja: '1 本の矢印で描いています。戻りもルーターを通ります。',
     },
     fields: [
       { name: 'IP Src → Dst', value: `${ADDRESSES.server} → ${ADDRESSES.pc}` },
@@ -593,7 +593,7 @@ export const pmtudScenario: Scenario<PmtudOptions> = {
       label: { en: 'ICMP on the way back', ja: '戻りの ICMP' },
       description: {
         en: 'Only has an effect when DF is set.',
-        ja: 'DF を立てたときだけ影響する。',
+        ja: 'DF を立てたときだけ影響します。',
       },
       choices: [
         { value: 'delivered', label: { en: 'Delivered', ja: '届く' } },

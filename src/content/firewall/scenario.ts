@@ -180,19 +180,19 @@ const rules = (policy: FirewallOptions['policy']): StateTable => ({
 const FIELD_TEXT = {
   state: {
     en: 'How the firewall classifies this packet by looking it up in the state table: NEW (no entry), ESTABLISHED (belongs to an entry), RELATED (an error about an entry)',
-    ja: 'ファイアウォールが状態表を引いて、このパケットをどう分類したか。NEW（当てはまるエントリーがない）、ESTABLISHED（エントリーの一部）、RELATED（エントリーについてのエラー）',
+    ja: 'ファイアウォールが状態表を引いて、このパケットをどう分類したかを示します。NEW（当てはまるエントリーがない）、ESTABLISHED（エントリーの一部）、RELATED（エントリーについてのエラー）があります。',
   },
   rule: {
     en: 'The first rule that matches decides what happens to the packet',
-    ja: '最初に当てはまったルールが、パケットをどうするかを決める',
+    ja: '最初に当てはまったルールが、パケットをどうするかを決めます。',
   },
   addresses: {
     en: 'Source and destination address and port. Together with the protocol, these five values (the 5-tuple) identify a connection',
-    ja: '送信元と宛先のアドレスとポート。プロトコルと合わせたこの 5 つの値（5-tuple）で、接続を見分ける',
+    ja: '送信元と宛先のアドレスとポートです。プロトコルと合わせたこの 5 つの値（5-tuple）で、接続を見分けます。',
   },
   icmpAddresses: {
     en: 'Source and destination address. ICMP has no ports; the ports of the flow are inside the original datagram',
-    ja: '送信元と宛先のアドレス。ICMP にはポートがない。流れのポートは、元のデータグラムの中にある',
+    ja: '送信元と宛先のアドレスです。ICMP にはポートがありません。流れのポートは、元のデータグラムの中にあります。',
   },
 } satisfies Record<string, LocalizedText>
 
@@ -265,7 +265,7 @@ function tcpSteps(policy: FirewallOptions['policy']): Step[] {
       title: { en: 'The firewall’s rules', ja: 'ファイアウォールのルール' },
       description: {
         en: `The firewall has three rules, checked from the top. Before the rules, it looks up every packet in its state table (connection tracking) and classifies it as NEW, ESTABLISHED or RELATED (a packet that makes no sense for its connection is INVALID). Rule 1 lets through anything that belongs to a known connection, rule 2 lets the office start connections, and rule 3 ${policy === 'drop' ? 'silently drops' : 'rejects'} every new connection from outside: “default deny inbound”. There is no rule that opens a port for replies.`,
-        ja: `ファイアウォールには 3 つのルールがあり、上から順に確かめる。ルールの前に、どのパケットも状態表（接続の追跡）で引き、NEW、ESTABLISHED、RELATED のどれかに分類する（接続にとって意味をなさないパケットは INVALID）。ルール 1 は既知の接続に属するものを通し、ルール 2 は社内から接続を始めることを許し、ルール 3 は外からの新しい接続をすべて${policy === 'drop' ? '黙って捨てる' : '拒否する'}。「内向きは既定で拒否」。返事のためにポートを開けるルールはない。`,
+        ja: `ファイアウォールには 3 つのルールがあり、上から順に確かめます。ルールの前に、どのパケットも状態表（接続の追跡）で引き、NEW、ESTABLISHED、RELATED のどれかに分類します（接続にとって意味をなさないパケットは INVALID です）。ルール 1 は既知の接続に属するものを通し、ルール 2 は社内から接続を始めることを許し、ルール 3 は外からの新しい接続をすべて${policy === 'drop' ? '黙って捨てます' : '拒否します'}（「内向きは既定で拒否」）。返事のためにポートを開けるルールはありません。`,
       },
       events: [set(FIREWALL, RULES, rules(policy))],
     },
@@ -275,7 +275,7 @@ function tcpSteps(policy: FirewallOptions['policy']): Step[] {
       title: { en: 'The PC opens a connection: SYN', ja: 'PC が接続を開く: SYN' },
       description: {
         en: 'The PC sends a SYN to the web server. No entry in the state table matches, so the packet is NEW. It is going out, so rule 2 accepts it. The firewall records the connection by its protocol, addresses and ports, and forwards the SYN.',
-        ja: 'PC が Web サーバーに SYN を送る。状態表に当てはまるエントリーはないので、このパケットは NEW。外向きなのでルール 2 が通す。ファイアウォールは、プロトコル、アドレスとポートで接続を記録し、SYN を転送する。',
+        ja: 'PC が Web サーバーに SYN を送ります。状態表に当てはまるエントリーはないので、このパケットは NEW です。外向きなのでルール 2 が通します。ファイアウォールは、プロトコル、アドレスとポートで接続を記録し、SYN を転送します。',
       },
       events: [
         send(
@@ -312,7 +312,7 @@ function tcpSteps(policy: FirewallOptions['policy']): Step[] {
       title: { en: 'The reply is let in: ESTABLISHED', ja: '返事は通る: ESTABLISHED' },
       description: {
         en: 'The server’s SYN, ACK comes from outside, and rule 3 blocks new inbound connections. But the firewall first looks it up with source and destination swapped and finds the entry the SYN created. A packet that belongs to an existing entry is ESTABLISHED, and rule 1 accepts it. No rule opens port 49152: remembering what the PC started is what makes the firewall “stateful”.',
-        ja: 'サーバーの SYN, ACK は外から来るので、ルール 3 なら新しい内向きの接続として止められる。しかしファイアウォールは、まず送信元と宛先を入れ替えて状態表を引き、SYN が作ったエントリーを見つける。既存のエントリーに属するパケットは ESTABLISHED で、ルール 1 が通す。49152 番を開けるルールはない。PC が始めたことを覚えているのが「ステートフル」の意味。',
+        ja: 'サーバーの SYN, ACK は外から来るので、ルール 3 なら新しい内向きの接続として止められます。しかしファイアウォールは、まず送信元と宛先を入れ替えて状態表を引き、SYN が作ったエントリーを見つけます。既存のエントリーに属するパケットは ESTABLISHED で、ルール 1 が通します。49152 番を開けるルールはありません。PC が始めたことを覚えているのが「ステートフル」の意味です。',
       },
       events: [
         send(
@@ -351,7 +351,7 @@ function tcpSteps(policy: FirewallOptions['policy']): Step[] {
       },
       description: {
         en: 'The PC’s ACK completes the handshake. From now on every packet in either direction matches the entry. An established TCP entry is kept for a long time even when the connection is idle (RFC 5382 asks a NAT for at least 2 hours 4 minutes). FIN moves it to closing states that expire in minutes. After a RST the entry is kept only briefly (Linux keeps it for 10 seconds; RFC 7857 asks a NAT to wait 4 minutes, because a RST could be forged).',
-        ja: 'PC の ACK でハンドシェイクが完了する。これからは、どちらの向きのパケットもこのエントリーに当てはまる。確立した TCP のエントリーは、接続が黙っていても長く残す（RFC 5382 は NAT に 2 時間 4 分以上を求める）。FIN で閉じる途中の状態になると数分で消える。RST の後は短い間だけ残す（Linux は 10 秒。RFC 7857 は、RST が偽物かもしれないので、NAT に 4 分待つよう求める）。',
+        ja: 'PC の ACK でハンドシェイクが完了します。これからは、どちらの向きのパケットもこのエントリーに当てはまります。確立した TCP のエントリーは、接続が黙っていても長く残します（RFC 5382 は NAT に 2 時間 4 分以上を求めます）。FIN で閉じる途中の状態になると数分で消えます。RST の後は短い間だけ残します（Linux は 10 秒です。RFC 7857 は、RST が偽物かもしれないので、NAT に 4 分待つよう求めます）。',
       },
       events: [
         send(
@@ -401,7 +401,7 @@ function udpSteps(options: FirewallOptions): Step[] {
       },
       description: {
         en: 'UDP has no handshake and no end, but the firewall still makes an entry from the protocol, addresses and ports, so that the answer can come back. The entry is UNREPLIED until a packet comes back the other way. Nothing but an idle timer decides when it goes away.',
-        ja: 'UDP にはハンドシェイクも終わりもないが、ファイアウォールは応答が戻れるように、プロトコル、アドレスとポートからエントリーを作る。逆向きのパケットが来るまでは UNREPLIED。いつ消すかは、アイドルタイマーだけが決める。',
+        ja: 'UDP にはハンドシェイクも終わりもありませんが、ファイアウォールは応答が戻れるように、プロトコル、アドレスとポートからエントリーを作ります。逆向きのパケットが来るまでは UNREPLIED です。いつ消すかは、アイドルタイマーだけが決めます。',
       },
       events: [
         send(
@@ -444,7 +444,7 @@ function udpSteps(options: FirewallOptions): Step[] {
       },
       description: {
         en: 'The answer comes from 198.51.100.53 port 53 to the PC’s port 49153: exactly the query’s addresses and ports, swapped. It belongs to the entry, so it is ESTABLISHED and rule 1 accepts it. The entry is now REPLIED.',
-        ja: '応答は 198.51.100.53 の 53 番から PC の 49153 番に来る。問い合わせのアドレスとポートを入れ替えたものとぴったり同じ。エントリーに属するので ESTABLISHED で、ルール 1 が通す。エントリーは REPLIED になる。',
+        ja: '応答は 198.51.100.53 の 53 番から PC の 49153 番に来ます。問い合わせのアドレスとポートを入れ替えたものとぴったり同じです。エントリーに属するので ESTABLISHED で、ルール 1 が通します。エントリーは REPLIED になります。',
       },
       events: [
         send(
@@ -485,7 +485,7 @@ function udpSteps(options: FirewallOptions): Step[] {
         highlight: true,
         description: {
           en: 'The start of the packet that caused the error, including its UDP ports. This is how the firewall links the error to the entry',
-          ja: 'エラーの原因になったパケットの先頭で、UDP のポートも入っている。ファイアウォールはこれで、エラーをエントリーに結びつける',
+          ja: 'エラーの原因になったパケットの先頭で、UDP のポートも入っています。ファイアウォールはこれで、エラーをエントリーに結びつけます。',
         },
       },
     ]
@@ -499,7 +499,7 @@ function udpSteps(options: FirewallOptions): Step[] {
       },
       description: {
         en: 'Nothing listens on port 53 at that address, so the host answers with ICMP Destination Unreachable, code 3 (port unreachable). The ICMP message is not part of the UDP flow, but it carries the IP header and the first 8 bytes (the UDP ports) of the packet that caused it, so the firewall can match it to the entry: RELATED, accepted by rule 1. The entry stays; an ICMP error does not remove it. A firewall that drops all ICMP would hide this error, and would also break path MTU discovery.',
-        ja: 'そのアドレスの 53 番では何も待ち受けていないので、ホストは ICMP の Destination Unreachable、code 3（port unreachable）を返す。ICMP のメッセージは UDP の流れの一部ではないが、原因になったパケットの IP ヘッダーと先頭の 8 バイト（UDP のポート）を含むので、ファイアウォールはエントリーに結びつけられる。RELATED で、ルール 1 が通す。エントリーは残る（ICMP のエラーでは消さない）。ICMP をすべて捨てるファイアウォールは、このエラーを隠し、パス MTU 探索も壊してしまう。',
+        ja: 'そのアドレスの 53 番では何も待ち受けていないので、ホストは ICMP の Destination Unreachable、code 3（port unreachable）を返します。ICMP のメッセージは UDP の流れの一部ではありませんが、原因になったパケットの IP ヘッダーと先頭の 8 バイト（UDP のポート）を含むので、ファイアウォールはエントリーに結びつけられます。RELATED で、ルール 1 が通します。エントリーは残ります（ICMP のエラーでは消しません）。ICMP をすべて捨てるファイアウォールは、このエラーを隠し、パス MTU 探索も壊してしまいます。',
       },
       events: [
         send(
@@ -540,7 +540,7 @@ function udpSteps(options: FirewallOptions): Step[] {
     },
     description: {
       en: 'UDP has no FIN, so the entry lives only as long as packets keep coming. This page uses 30 seconds. For most UDP flows a NAT or firewall should wait at least 2 minutes (5 minutes by default), but a flow to a well-known port such as DNS on 53 may time out sooner (RFC 4787, RFC 6092).',
-      ja: 'UDP には FIN がないので、エントリーはパケットが来ている間しか残らない。このページでは 30 秒。多くの UDP の流れでは、NAT やファイアウォールは 2 分以上（既定は 5 分）待つべきだが、DNS の 53 番のような既知のポートへの流れは、もっと早く消してよい（RFC 4787、RFC 6092）。',
+      ja: 'UDP には FIN がないので、エントリーはパケットが来ている間しか残りません。このページでは 30 秒にしています。多くの UDP の流れでは、NAT やファイアウォールは 2 分以上（既定は 5 分）待つべきですが、DNS の 53 番のような既知のポートへの流れは、もっと早く消してよいです（RFC 4787、RFC 6092）。',
     },
     events: [
       { kind: 'timer', actorId: FIREWALL, name: 'UDP timeout', durationMs: UDP_TIMEOUT_MS },
@@ -595,11 +595,11 @@ function udpSteps(options: FirewallOptions): Step[] {
         options.policy === 'drop'
           ? {
               en: 'A duplicate answer arrives after the entry has gone. Nothing matches it any more, so it is NEW and inbound: rule 3 drops it without a word.',
-              ja: 'エントリーが消えた後で、重複した応答が届く。もう当てはまるものがないので NEW の内向きのパケットになり、ルール 3 が黙って捨てる。',
+              ja: 'エントリーが消えた後で、重複した応答が届きます。もう当てはまるものがないので NEW の内向きのパケットになり、ルール 3 が黙って捨てます。',
             }
           : {
               en: 'A duplicate answer arrives after the entry has gone. Nothing matches it any more, so it is NEW and inbound: rule 3 rejects it. For UDP, rejecting means answering with ICMP Destination Unreachable, as if the port were closed (port unreachable here; some firewalls use code 13, communication administratively prohibited).',
-              ja: 'エントリーが消えた後で、重複した応答が届く。もう当てはまるものがないので NEW の内向きのパケットになり、ルール 3 が拒否する。UDP の拒否は、ポートが閉じているかのように ICMP の Destination Unreachable で答えること（ここでは port unreachable。code 13 の communication administratively prohibited を使うファイアウォールもある）。',
+              ja: 'エントリーが消えた後で、重複した応答が届きます。もう当てはまるものがないので NEW の内向きのパケットになり、ルール 3 が拒否します。UDP の拒否は、ポートが閉じているかのように ICMP の Destination Unreachable で答えることです（ここでは port unreachable です。code 13 の communication administratively prohibited を使うファイアウォールもあります）。',
             },
       events,
     })
@@ -620,7 +620,7 @@ function inboundSteps(policy: FirewallOptions['policy']): Step[] {
       },
       description: {
         en: 'A host on the Internet, perhaps a scanner, tries to connect to the PC’s SSH port 22. The SYN is not a reply to anything, so no entry matches: NEW and inbound, and rule 3 applies. Whether the PC actually listens on port 22 does not matter: the packet never reaches it.',
-        ja: 'インターネットのホスト（スキャナーかもしれない）が、PC の SSH の 22 番に接続しようとする。この SYN は何の返事でもないので、当てはまるエントリーはない。NEW の内向きのパケットで、ルール 3 が当てはまる。PC が本当に 22 番で待ち受けているかどうかは関係ない。パケットは PC まで届かない。',
+        ja: 'インターネットのホスト（スキャナーかもしれません）が、PC の SSH の 22 番に接続しようとします。この SYN は何の返事でもないので、当てはまるエントリーはありません。NEW の内向きのパケットで、ルール 3 が当てはまります。PC が本当に 22 番で待ち受けているかどうかは関係ありません。パケットは PC まで届きません。',
       },
       events: [
         send(
@@ -650,7 +650,7 @@ function inboundSteps(policy: FirewallOptions['policy']): Step[] {
       },
       description: {
         en: 'The sender hears nothing, so after the retransmission timeout (1 second, then 2, 4, …) it sends the SYN again, and it is dropped again. A port scanner reports such a port as “filtered”. Dropping costs nothing and reveals little, but a legitimate client that tried the wrong address has to wait for its connection attempt to time out.',
-        ja: '送り手には何も返ってこないので、再送タイムアウト（1 秒、次は 2 秒、4 秒…）の後で SYN をもう一度送り、また捨てられる。ポートスキャナーは、このようなポートを「filtered」と報告する。黙って捨てるのは手間がかからず、ほとんど何も明かさないが、アドレスを間違えただけの正当なクライアントは、接続の試みがタイムアウトするまで待たされる。',
+        ja: '送り手には何も返ってこないので、再送タイムアウト（1 秒、次は 2 秒、4 秒…）の後で SYN をもう一度送り、また捨てられます。ポートスキャナーは、このようなポートを「filtered」と報告します。黙って捨てるのは手間がかからず、ほとんど何も明かしませんが、アドレスを間違えただけの正当なクライアントは、接続の試みがタイムアウトするまで待たされます。',
       },
       events: [
         { kind: 'timer', actorId: STRANGER, name: 'RTO', durationMs: RTO_MS },
@@ -681,7 +681,7 @@ function inboundSteps(policy: FirewallOptions['policy']): Step[] {
       },
       description: {
         en: 'The firewall answers on the PC’s behalf with the RST, ACK that a closed port would send: Seq 0 and Ack = the SYN’s Seq + 1, from the PC’s address. The sender gets “connection refused” at once and stops trying, and a port scanner reports the port as “closed”. This page rejects immediately; home gateways following RFC 6092 wait at least 6 seconds (in case both sides are opening the connection at the same time) and answer with an ICMP error instead.',
-        ja: 'ファイアウォールが PC の代わりに、閉じたポートが返すのと同じ RST, ACK で答える。Seq は 0、Ack は SYN の Seq + 1 で、送信元は PC のアドレス。送り手はすぐに「接続の拒否」（connection refused）を受け取って試すのをやめ、ポートスキャナーはこのポートを「closed」と報告する。このページではすぐに拒否する。RFC 6092 に従う家庭のゲートウェイは、両側が同時に接続を開こうとしている場合に備えて 6 秒以上待ち、代わりに ICMP のエラーで答える。',
+        ja: 'ファイアウォールが PC の代わりに、閉じたポートが返すのと同じ RST, ACK で答えます。Seq は 0、Ack は SYN の Seq + 1 で、送信元は PC のアドレスです。送り手はすぐに「接続の拒否」（connection refused）を受け取って試すのをやめ、ポートスキャナーはこのポートを「closed」と報告します。このページではすぐに拒否します。RFC 6092 に従う家庭のゲートウェイは、両側が同時に接続を開こうとしている場合に備えて 6 秒以上待ち、代わりに ICMP のエラーで答えます。',
       },
       events: [
         send(

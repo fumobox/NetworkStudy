@@ -149,35 +149,35 @@ const send = (message: Message): StepEvent => ({ kind: 'message', message })
 const FIELD_TEXT = {
   initiator: {
     en: 'Not a header: which page or action started this request',
-    ja: 'ヘッダーではない。この要求を始めたページや操作',
+    ja: 'ヘッダーではありません。この要求を始めたページや操作を示します',
   },
   origin: {
     en: 'Added by the browser to requests other than GET and HEAD, including form submissions (Fetch Standard). A page cannot change it',
-    ja: 'ブラウザーが GET・HEAD 以外の要求に付ける（フォームの送信も含む。Fetch Standard）。ページからは変えられない',
+    ja: 'ブラウザーが GET・HEAD 以外の要求に付けます（フォームの送信も含みます。Fetch Standard）。ページからは変えられません',
   },
   secFetchSite: {
     en: 'Fetch Metadata: whether the request comes from the same origin, the same site, another site, or the user directly',
-    ja: 'Fetch Metadata。要求が同じオリジン・同じサイト・別のサイトのどこから来たか、利用者が直接始めたか',
+    ja: 'Fetch Metadata です。要求が同じオリジン・同じサイト・別のサイトのどこから来たか、利用者が直接始めたかを示します',
   },
   cookieSent: {
     en: 'The browser attaches the cookie. It proves which browser sent the request, not that Alice meant it',
-    ja: 'ブラウザーが Cookie を付ける。どのブラウザーからの要求かはわかるが、アリスが意図したかどうかはわからない',
+    ja: 'ブラウザーが Cookie を付けます。どのブラウザーからの要求かはわかりますが、アリスが意図したかどうかはわかりません',
   },
   laxWithheld: {
     en: 'SameSite=Lax: withheld, because the request is cross-site and POST is not a safe method (draft-22 §5.8.3)',
-    ja: 'SameSite=Lax: 付けない。サイトをまたぐ要求で、POST は安全なメソッドではないから（草案 -22 §5.8.3）',
+    ja: 'SameSite=Lax: 付けません。サイトをまたぐ要求で、POST は安全なメソッドではないからです（草案 -22 §5.8.3）',
   },
   strictWithheld: {
     en: 'SameSite=Strict: withheld on every request that another site started (draft-22 §5.8.3)',
-    ja: 'SameSite=Strict: 別のサイトが始めた要求には、いつも付けない（草案 -22 §5.8.3）',
+    ja: 'SameSite=Strict: 別のサイトが始めた要求には、いつも付けません（草案 -22 §5.8.3）',
   },
   setCookie: {
     en: 'HttpOnly keeps the cookie from scripts, and Secure sends it only over https. Neither stops CSRF. SameSite decides when other sites’ requests get it',
-    ja: 'HttpOnly はスクリプトから Cookie を隠し、Secure は https でだけ送る。どちらも CSRF は防がない。別のサイトの要求に付けるかは SameSite で決まる',
+    ja: 'HttpOnly はスクリプトから Cookie を隠し、Secure は https でだけ送ります。どちらも CSRF は防ぎません。別のサイトの要求に付けるかは SameSite で決まります',
   },
   csrf: {
     en: 'The CSRF token from bank’s own page. evil.example cannot read bank’s pages, so it cannot copy the token',
-    ja: 'bank 自身のページに埋めた CSRF トークン。evil.example は bank のページを読めないので、トークンを写せない',
+    ja: 'bank 自身のページに埋めた CSRF トークンです。evil.example は bank のページを読めないので、トークンを写せません',
   },
 } satisfies Record<string, LocalizedText>
 
@@ -320,7 +320,7 @@ function openingSteps(situation: Situation): Step[] {
         title: { en: 'Alice logs in to her bank', ja: 'アリスが銀行にログインする' },
         description: {
           en: 'Alice enters her password on bank.example’s login page. The form is sent from bank.example’s own page, so the request is same-origin.',
-          ja: 'アリスは bank.example のログインのページでパスワードを入力する。フォームは bank.example 自身のページから送られるので、同じオリジンの要求になる。',
+          ja: 'アリスは bank.example のログインのページでパスワードを入力します。フォームは bank.example 自身のページから送られるので、同じオリジンの要求になります。',
         },
         events: [
           set(BROWSER, PAGE, `${BANK_URL}/login`),
@@ -348,7 +348,7 @@ function openingSteps(situation: Situation): Step[] {
         },
         description: {
           en: `The password is right, so bank creates a session and sends its ID in a cookie${token ? ', and remembers a random CSRF token for the session' : ''}. From now on the browser sends the cookie with its requests to bank.example, and that is how bank recognizes Alice. The cookie has no Domain attribute, so it goes only to bank.example itself (host-only).`,
-          ja: `パスワードが正しいので、bank はセッションを作り、その ID を Cookie で送る${token ? '。セッションには乱数の CSRF トークンも覚えておく' : ''}。以後ブラウザーは bank.example への要求にこの Cookie を付け、bank はそれでアリスだとわかる。Domain 属性がないので、Cookie は bank.example 自身にだけ送られる（ホストだけ）。`,
+          ja: `パスワードが正しいので、bank はセッションを作り、その ID を Cookie で送ります${token ? '。セッションには乱数の CSRF トークンも覚えておきます' : ''}。以後ブラウザーは bank.example への要求にこの Cookie を付け、bank はそれでアリスだとわかります。Domain 属性がないので、Cookie は bank.example 自身にだけ送られます（ホストだけ）。`,
         },
         events: [
           send(
@@ -373,11 +373,11 @@ function openingSteps(situation: Situation): Step[] {
         description: token
           ? {
               en: `The browser follows the redirect with the cookie, and bank shows Alice’s account. Every form on bank’s pages now carries the session’s CSRF token (${CSRF_TOKEN}) in a hidden field.`,
-              ja: `ブラウザーは Cookie を付けてリダイレクトに従い、bank はアリスの口座を表示する。bank のページのフォームには、セッションの CSRF トークン（${CSRF_TOKEN}）が隠しフィールドで入っている。`,
+              ja: `ブラウザーは Cookie を付けてリダイレクトに従い、bank はアリスの口座を表示します。bank のページのフォームには、セッションの CSRF トークン（${CSRF_TOKEN}）が隠しフィールドで入っています。`,
             }
           : {
               en: 'The browser follows the redirect with the cookie, and bank shows Alice’s account. A GET navigation carries no Origin header.',
-              ja: 'ブラウザーは Cookie を付けてリダイレクトに従い、bank はアリスの口座を表示する。GET のナビゲーションには Origin ヘッダーが付かない。',
+              ja: 'ブラウザーは Cookie を付けてリダイレクトに従い、bank はアリスの口座を表示します。GET のナビゲーションには Origin ヘッダーが付きません。',
             },
         events: [
           send(
@@ -415,7 +415,7 @@ function openingSteps(situation: Situation): Step[] {
         title: { en: 'Alice opens a link from an email', ja: 'アリスがメールのリンクを開く' },
         description: {
           en: 'Later, still logged in, Alice opens a link in her email app: https://evil.example/win. It comes from outside the browser, so no site started it, and browsers send Sec-Fetch-Site: none (the exact cases are left to the browser, Fetch Metadata §4.3). The browser never sends bank’s cookie to evil.example, and evil.example cannot read it either.',
-          ja: 'しばらくして、ログインしたまま、アリスはメールのアプリでリンク https://evil.example/win を開く。ブラウザーの外から開いたので、どのサイトも始めておらず、ブラウザーは Sec-Fetch-Site: none を送る（どの場合がそうなるかはブラウザーに任されている。Fetch Metadata §4.3）。ブラウザーは bank の Cookie を evil.example に送ることはなく、evil.example もそれを読めない。',
+          ja: 'しばらくして、ログインしたまま、アリスはメールのアプリでリンク https://evil.example/win を開きます。ブラウザーの外から開いたので、どのサイトも始めておらず、ブラウザーは Sec-Fetch-Site: none を送ります（どの場合がそうなるかはブラウザーに任されています。Fetch Metadata §4.3）。ブラウザーは bank の Cookie を evil.example に送ることはなく、evil.example もそれを読めません。',
         },
         events: [
           send(
@@ -444,11 +444,11 @@ function openingSteps(situation: Situation): Step[] {
           situation === 'laxGet'
             ? {
                 en: 'The page’s script sends the browser to a bank URL that transfers money. Changing location is a top-level GET navigation.',
-                ja: 'ページのスクリプトは、ブラウザーを送金する bank の URL に移す。location を変えるのは、トップレベルの GET のナビゲーション。',
+                ja: 'ページのスクリプトは、ブラウザーを送金する bank の URL に移します。location を変えるのは、トップレベルの GET のナビゲーションです。',
               }
             : {
                 en: 'The page contains a form that posts to bank.example/transfer, with the attacker’s account and an amount filled in, and a script that submits it as soon as the page loads. A form can be sent to any site; that is ordinary HTML. A form submission is a navigation, not a CORS request, so there is no preflight. (Its three encodings are exactly the Content-Types that CORS allows without a preflight, because forms could always send them.)',
-                ja: 'ページには、攻撃者の口座と金額を入れた bank.example/transfer への POST のフォームと、読み込むとすぐに送信するスクリプトがある。フォームはどのサイトにでも送れる。普通の HTML の働き。フォームの送信はナビゲーションで CORS の要求ではないので、プリフライトはない（フォームの 3 つの形式は、CORS がプリフライトなしで許す Content-Type と同じ。フォームは昔から送れたから）。',
+                ja: 'ページには、攻撃者の口座と金額を入れた bank.example/transfer への POST のフォームと、読み込むとすぐに送信するスクリプトがあります。フォームはどのサイトにでも送れます。普通の HTML の働きです。フォームの送信はナビゲーションで CORS の要求ではないので、プリフライトはありません（フォームの 3 つの形式は、CORS がプリフライトなしで許す Content-Type と同じです。フォームは昔から送れたからです）。',
               },
         events: [
           send(
@@ -525,7 +525,7 @@ function attackSteps(situation: Situation): Step[] {
         title: { en: 'A GET that moves money', ja: 'お金を動かす GET' },
         description: {
           en: 'The cookie is SameSite=Lax, and this is a top-level navigation with GET, a safe method. So the browser attaches the cookie (draft-22 §5.8.3). There is no Origin header on a GET navigation, so an Origin check would not see anything either.',
-          ja: 'Cookie は SameSite=Lax で、これは安全なメソッドの GET によるトップレベルのナビゲーション。そのためブラウザーは Cookie を付ける（草案 -22 §5.8.3）。GET のナビゲーションには Origin ヘッダーがないので、Origin を確かめても何も見えない。',
+          ja: 'Cookie は SameSite=Lax で、これは安全なメソッドの GET によるトップレベルのナビゲーションです。そのためブラウザーは Cookie を付けます（草案 -22 §5.8.3）。GET のナビゲーションには Origin ヘッダーがないので、Origin を確かめても何も見えません。',
         },
         events: [
           send(
@@ -550,7 +550,7 @@ function attackSteps(situation: Situation): Step[] {
         title: { en: 'Transferred anyway', ja: 'それでも送金される' },
         description: {
           en: 'bank sees a valid session and transfers the money. The bug is bank’s: a GET must not change data. RFC 9110 §9.2.1 says a resource whose action is unsafe must not be reachable with a safe method. SameSite=Lax only helps if every change needs POST (or another unsafe method). Sec-Fetch-Site: cross-site would have shown the problem.',
-          ja: 'bank は正しいセッションを見て送金する。問題は bank の側にある。GET でデータを変えてはならない。RFC 9110 §9.2.1 は、安全でない動作を安全なメソッドで行えるようにしてはならないとする。SameSite=Lax が役に立つのは、変更がすべて POST（などの安全でないメソッド）を要するときだけ。Sec-Fetch-Site: cross-site を見れば、問題に気づけた。',
+          ja: 'bank は正しいセッションを見て送金します。問題は bank の側にあります。GET でデータを変えてはなりません。RFC 9110 §9.2.1 は、安全でない動作を安全なメソッドで行えるようにしてはならないとしています。SameSite=Lax が役に立つのは、変更がすべて POST（などの安全でないメソッド）を要するときだけです。Sec-Fetch-Site: cross-site を見れば、問題に気づけました。',
         },
         events: [
           send(response('result', BANK, '200 OK (transfer done)', TRANSFER_DONE)),
@@ -588,45 +588,45 @@ function attackSteps(situation: Situation): Step[] {
   const sendText: Record<Exclude<Situation, 'laxGet'>, LocalizedText> = {
     none: {
       en: 'The form is submitted as soon as the page loads. The cookie is SameSite=None, so the browser attaches it even though evil.example started the request. The Origin and Sec-Fetch-Site headers do say where the request came from, but bank does not look at them.',
-      ja: 'ページを読み込むとすぐにフォームが送信される。Cookie は SameSite=None なので、要求を始めたのが evil.example でも、ブラウザーは Cookie を付ける。Origin と Sec-Fetch-Site のヘッダーは要求の出どころを示しているが、bank はそれを見ていない。',
+      ja: 'ページを読み込むとすぐにフォームが送信されます。Cookie は SameSite=None なので、要求を始めたのが evil.example でも、ブラウザーは Cookie を付けます。Origin と Sec-Fetch-Site のヘッダーは要求の出どころを示していますが、bank はそれを見ていません。',
     },
     lax: {
       en: 'This time the cookie is SameSite=Lax. The request is cross-site and uses POST, which is not a safe method, so the browser sends it without the cookie (draft-22 §5.8.3).',
-      ja: '今回の Cookie は SameSite=Lax。要求はサイトをまたぎ、安全なメソッドではない POST を使うので、ブラウザーは Cookie を付けずに送る（草案 -22 §5.8.3）。',
+      ja: '今回の Cookie は SameSite=Lax です。要求はサイトをまたぎ、安全なメソッドではない POST を使うので、ブラウザーは Cookie を付けずに送ります（草案 -22 §5.8.3）。',
     },
     strict: {
       en: 'The cookie is SameSite=Strict, so the browser sends no cookie with any request that another site started (draft-22 §5.8.3).',
-      ja: 'Cookie は SameSite=Strict なので、別のサイトが始めた要求には、ブラウザーはどれにも Cookie を付けない（草案 -22 §5.8.3）。',
+      ja: 'Cookie は SameSite=Strict なので、別のサイトが始めた要求には、ブラウザーはどれにも Cookie を付けません（草案 -22 §5.8.3）。',
     },
     token: {
       en: 'The cookie is SameSite=None, so it is attached. But the form cannot include the CSRF token: the token is only on bank’s own pages, and evil.example cannot read those, because a page cannot read another origin’s response without CORS. Sending was never the problem; reading is what is blocked.',
-      ja: 'Cookie は SameSite=None なので付く。しかしフォームに CSRF トークンを入れられない。トークンは bank 自身のページにしかなく、evil.example はそれを読めないから。CORS がなければ、ページは別のオリジンの応答を読めない。送ることは止められないが、読むことは止められている。',
+      ja: 'Cookie は SameSite=None なので付きます。しかしフォームに CSRF トークンを入れられません。トークンは bank 自身のページにしかなく、evil.example はそれを読めないからです。CORS がなければ、ページは別のオリジンの応答を読めません。送ることは止められませんが、読むことは止められています。',
     },
     fetchMetadata: {
       en: 'The cookie is SameSite=None, so it is attached. But the browser also says where the request came from: Sec-Fetch-Site: cross-site and Origin: https://evil.example. A page cannot change these headers.',
-      ja: 'Cookie は SameSite=None なので付く。しかしブラウザーは、要求の出どころも伝える。Sec-Fetch-Site: cross-site と Origin: https://evil.example。ページはこれらのヘッダーを変えられない。',
+      ja: 'Cookie は SameSite=None なので付きます。しかしブラウザーは、要求の出どころも伝えます。Sec-Fetch-Site: cross-site と Origin: https://evil.example です。ページはこれらのヘッダーを変えられません。',
     },
   }
   const resultText: Record<Exclude<Situation, 'laxGet'>, LocalizedText> = {
     none: {
       en: 'bank sees a valid session cookie and transfers the money. The cookie only tells bank which browser sent the request, not whether Alice meant it: this is ambient authority (draft-22 §8.2). The attacker never saw the cookie or the response, and did not need to.',
-      ja: 'bank は正しいセッション Cookie を見て送金する。Cookie からわかるのはどのブラウザーからの要求かだけで、アリスが意図したかどうかではない。これが ambient authority（自動で付く権限、草案 -22 §8.2）。攻撃者は Cookie も応答も見ていないし、見る必要もない。',
+      ja: 'bank は正しいセッション Cookie を見て送金します。Cookie からわかるのはどのブラウザーからの要求かだけで、アリスが意図したかどうかではありません。これが ambient authority（自動で付く権限、草案 -22 §8.2）です。攻撃者は Cookie も応答も見ていないし、見る必要もありません。',
     },
     lax: {
       en: 'Without the cookie, bank sees no session and refuses. The cookie was explicitly SameSite=Lax, so the temporary two-minute exception that Chromium-based browsers make for cookies without a SameSite attribute (Lax+POST) does not apply.',
-      ja: 'Cookie がないので、bank にはセッションが見えず、断る。Cookie は明示的に SameSite=Lax なので、SameSite 属性のない Cookie に Chromium 系のブラウザーが一時的に設けている 2 分間の例外（Lax+POST）はかからない。',
+      ja: 'Cookie がないので、bank にはセッションが見えず、断ります。Cookie は明示的に SameSite=Lax なので、SameSite 属性のない Cookie に Chromium 系のブラウザーが一時的に設けている 2 分間の例外（Lax+POST）はかかりません。',
     },
     strict: {
       en: 'Without the cookie, bank sees no session and refuses.',
-      ja: 'Cookie がないので、bank にはセッションが見えず、断る。',
+      ja: 'Cookie がないので、bank にはセッションが見えず、断ります。',
     },
     token: {
       en: 'The session is valid, but the token is missing, so bank refuses. The token must be random, tied to the session, and checked on every request that changes something (OWASP CSRF Prevention Cheat Sheet).',
-      ja: 'セッションは正しいが、トークンがないので bank は断る。トークンは乱数で、セッションと結びつき、変更を伴うすべての要求で確かめる（OWASP の CSRF Prevention Cheat Sheet）。',
+      ja: 'セッションは正しいですが、トークンがないので bank は断ります。トークンは乱数で、セッションと結びつき、変更を伴うすべての要求で確かめます（OWASP の CSRF Prevention Cheat Sheet）。',
     },
     fetchMetadata: {
       en: 'bank’s policy refuses unsafe requests that another site started. This page’s example policy: allow same-origin and none; allow same-site and cross-site only for GET navigations such as links; if Sec-Fetch-Site is missing (older browsers, or a destination that is not potentially trustworthy, such as plain http), allow unsafe methods only when Origin is https://bank.example. The standard does not prescribe a policy.',
-      ja: 'bank の方針は、別のサイトが始めた安全でない要求を断る。このページの例の方針は、same-origin と none は通し、same-site と cross-site はリンクのような GET のナビゲーションだけ通す。Sec-Fetch-Site がなければ（古いブラウザーや、平文の http のような安全でない宛先）、安全でないメソッドは Origin が https://bank.example のときだけ通す。標準は方針を決めていない。',
+      ja: 'bank の方針は、別のサイトが始めた安全でない要求を断ります。このページの例の方針は、same-origin と none は通し、same-site と cross-site はリンクのような GET のナビゲーションだけ通します。Sec-Fetch-Site がなければ（古いブラウザーや、平文の http のような安全でない宛先）、安全でないメソッドは Origin が https://bank.example のときだけ通します。標準は方針を決めていません。',
     },
   }
   const refusal =
@@ -685,11 +685,11 @@ function attackSteps(situation: Situation): Step[] {
             situation === 'lax'
               ? {
                   en: 'Compare: Alice goes back to evil.example and clicks an ordinary link to her bank account. That is a top-level navigation with GET, so Lax sends the cookie and she stays logged in. Lax blocks cross-site POSTs, not links.',
-                  ja: '比べてみる。アリスは evil.example に戻り、自分の銀行の口座への普通のリンクを押す。これは GET によるトップレベルのナビゲーションなので、Lax は Cookie を付け、アリスはログインしたまま。Lax が止めるのはサイトをまたぐ POST で、リンクではない。',
+                  ja: '比べてみます。アリスは evil.example に戻り、自分の銀行の口座への普通のリンクを押します。これは GET によるトップレベルのナビゲーションなので、Lax は Cookie を付け、アリスはログインしたままになります。Lax が止めるのはサイトをまたぐ POST で、リンクではありません。',
                 }
               : {
                   en: 'Compare: Alice goes back to evil.example and clicks an ordinary link to her bank account. Strict withholds the cookie even here, so bank shows the login page. This is the usability cost of Strict (draft-22 §8.8.2); some sites use two cookies, a Lax one for reading and a Strict one for changes.',
-                  ja: '比べてみる。アリスは evil.example に戻り、自分の銀行の口座への普通のリンクを押す。Strict はここでも Cookie を付けないので、bank はログインのページを出す。これが Strict の使い勝手の代償（草案 -22 §8.8.2）。読むための Lax の Cookie と、変更のための Strict の Cookie の 2 つを使うサイトもある。',
+                  ja: '比べてみます。アリスは evil.example に戻り、自分の銀行の口座への普通のリンクを押します。Strict はここでも Cookie を付けないので、bank はログインのページを出します。これが Strict の使い勝手の代償です（草案 -22 §8.8.2）。読むための Lax の Cookie と、変更のための Strict の Cookie の 2 つを使うサイトもあります。',
                 },
           events: [
             set(BROWSER, PAGE, `${EVIL_URL}/win`),

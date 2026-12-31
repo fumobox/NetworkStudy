@@ -137,7 +137,7 @@ function recordField(inner: string): PacketField {
     value: `application_data (inner: ${inner})`,
     description: {
       en: 'After ServerHello every record looks like application_data from the outside; the real type is inside the encrypted part.',
-      ja: 'ServerHello より後のレコードは、外から見るとすべて application_data。本当の種類は暗号化された中身に入っている。',
+      ja: 'ServerHello より後のレコードは、外から見るとすべて application_data です。本当の種類は暗号化された中身に入っています。',
     },
   }
 }
@@ -150,7 +150,7 @@ const clientHello: Message = {
   status: 'delivered',
   description: {
     en: 'The client offers what it supports and sends its half of the key exchange right away.',
-    ja: 'クライアントが対応している方式を示し、鍵交換の自分の分をすぐに送る。',
+    ja: 'クライアントが対応している方式を示し、鍵交換の自分の分をすぐに送ります。',
   },
   fields: [
     {
@@ -158,7 +158,7 @@ const clientHello: Message = {
       value: '0x0303 (TLS 1.2)',
       description: {
         en: 'Kept at TLS 1.2 for compatibility. The real version is negotiated in supported_versions.',
-        ja: '互換性のため TLS 1.2 のまま。本当のバージョンは supported_versions で決める。',
+        ja: '互換性のため TLS 1.2 のままにしています。本当のバージョンは supported_versions で決めます。',
       },
     },
     {
@@ -166,7 +166,7 @@ const clientHello: Message = {
       value: '32 random bytes',
       description: {
         en: 'Fresh random value for this handshake',
-        ja: 'このハンドシェイク用の新しい乱数',
+        ja: 'このハンドシェイク用の新しい乱数です',
       },
     },
     {
@@ -174,14 +174,14 @@ const clientHello: Message = {
       value: 'TLS_AES_128_GCM_SHA256\nTLS_AES_256_GCM_SHA384\nTLS_CHACHA20_POLY1305_SHA256',
       description: {
         en: 'Encryption and hash algorithms the client can use, in order of preference',
-        ja: 'クライアントが使える暗号とハッシュの組み合わせ（希望の順）',
+        ja: 'クライアントが使える暗号とハッシュの組み合わせです（希望の順）',
       },
     },
     {
       name: 'supported_versions',
       value: 'TLS 1.3 (0x0304)',
       highlight: true,
-      description: { en: 'The client asks for TLS 1.3', ja: 'クライアントは TLS 1.3 を希望する' },
+      description: { en: 'The client asks for TLS 1.3', ja: 'クライアントは TLS 1.3 を希望します' },
     },
     {
       name: 'key_share',
@@ -189,7 +189,7 @@ const clientHello: Message = {
       highlight: true,
       description: {
         en: 'The client’s Diffie-Hellman public key, sent in advance so the handshake takes only one round trip',
-        ja: 'クライアントの Diffie-Hellman の公開鍵。前もって送っておくので、ハンドシェイクが 1 往復で済む',
+        ja: 'クライアントの Diffie-Hellman の公開鍵です。前もって送っておくことで、ハンドシェイクが 1 往復で済みます',
       },
     },
     {
@@ -197,7 +197,7 @@ const clientHello: Message = {
       value: 'x25519\nsecp256r1',
       description: {
         en: 'Key exchange groups the client supports. key_share contains a public key for one of them.',
-        ja: 'クライアントが使える鍵交換のグループ。key_share には、そのうちの 1 つの公開鍵が入っている。',
+        ja: 'クライアントが使える鍵交換のグループです。key_share には、そのうちの 1 つの公開鍵が入っています。',
       },
     },
     {
@@ -205,7 +205,7 @@ const clientHello: Message = {
       value: 'ecdsa_secp256r1_sha256\nrsa_pss_rsae_sha256',
       description: {
         en: 'Signature algorithms the client accepts for the server’s CertificateVerify and certificates',
-        ja: 'サーバーの CertificateVerify や証明書で受け入れられる署名の方式',
+        ja: 'サーバーの CertificateVerify や証明書で受け入れられる署名の方式です',
       },
     },
     {
@@ -213,7 +213,7 @@ const clientHello: Message = {
       value: 'h2\nhttp/1.1',
       description: {
         en: 'ALPN: application protocols the client can speak (HTTP/2 or HTTP/1.1)',
-        ja: 'ALPN: クライアントが話せるアプリケーションのプロトコル（HTTP/2 か HTTP/1.1）',
+        ja: 'ALPN: クライアントが話せるアプリケーションのプロトコルです（HTTP/2 か HTTP/1.1）',
       },
     },
     {
@@ -222,7 +222,7 @@ const clientHello: Message = {
       highlight: true,
       description: {
         en: 'SNI: the name the client wants to reach. The server picks the matching certificate, and the client later checks the certificate against this name.',
-        ja: 'SNI: クライアントが接続したい名前。サーバーはそれに合う証明書を選び、クライアントはあとで証明書をこの名前と照らし合わせる。',
+        ja: 'SNI: クライアントが接続したい名前です。サーバーはそれに合う証明書を選び、クライアントはあとで証明書をこの名前と照らし合わせます。',
       },
     },
   ],
@@ -236,20 +236,20 @@ const serverHello: Message = {
   status: 'delivered',
   description: {
     en: 'The server picks the parameters and sends its half of the key exchange. After this, both sides can compute the handshake keys.',
-    ja: 'サーバーが使う方式を選び、鍵交換の自分の分を送る。これで両者はハンドシェイク用の鍵を計算できる。',
+    ja: 'サーバーが使う方式を選び、鍵交換の自分の分を送ります。これで両者はハンドシェイク用の鍵を計算できます。',
   },
   fields: [
     {
       name: 'cipher_suite',
       value: 'TLS_AES_128_GCM_SHA256',
       highlight: true,
-      description: { en: 'The suite chosen by the server', ja: 'サーバーが選んだ組み合わせ' },
+      description: { en: 'The suite chosen by the server', ja: 'サーバーが選んだ組み合わせです' },
     },
     {
       name: 'supported_versions',
       value: 'TLS 1.3 (0x0304)',
       highlight: true,
-      description: { en: 'The server agrees to TLS 1.3', ja: 'サーバーは TLS 1.3 に合意する' },
+      description: { en: 'The server agrees to TLS 1.3', ja: 'サーバーは TLS 1.3 に合意します' },
     },
     {
       name: 'key_share',
@@ -257,7 +257,7 @@ const serverHello: Message = {
       highlight: true,
       description: {
         en: 'The server’s public key. Combined with the client’s, it gives a shared secret that nobody watching can compute.',
-        ja: 'サーバーの公開鍵。クライアントの公開鍵と組み合わせると、盗聴者には計算できない共有の秘密が得られる。',
+        ja: 'サーバーの公開鍵です。クライアントの公開鍵と組み合わせると、盗聴者には計算できない共有の秘密が得られます。',
       },
     },
   ],
@@ -282,7 +282,7 @@ const encryptedExtensions = encrypted({
   inner: 'handshake',
   description: {
     en: 'The rest of the server’s answers to the client’s extensions, now encrypted.',
-    ja: 'クライアントの拡張への残りの答え。ここから暗号化される。',
+    ja: 'クライアントの拡張への残りの答えです。ここから暗号化されます。',
   },
   fields: [
     {
@@ -290,7 +290,7 @@ const encryptedExtensions = encrypted({
       value: 'h2',
       description: {
         en: 'The protocol the server chose from the client’s ALPN list (HTTP/2)',
-        ja: 'クライアントが ALPN で示した候補から、サーバーが選んだプロトコル（HTTP/2）',
+        ja: 'クライアントが ALPN で示した候補から、サーバーが選んだプロトコルです（HTTP/2）',
       },
     },
   ],
@@ -305,13 +305,13 @@ const certificateVerify = encrypted({
   inner: 'handshake',
   description: {
     en: 'A signature that proves the server holds the private key for the certificate it sent.',
-    ja: 'サーバーが、送った証明書の秘密鍵を持っていることを示す署名。',
+    ja: 'サーバーが、送った証明書の秘密鍵を持っていることを示す署名です。',
   },
   fields: [
     {
       name: 'algorithm',
       value: 'ecdsa_secp256r1_sha256',
-      description: { en: 'Signature algorithm', ja: '署名の方式' },
+      description: { en: 'Signature algorithm', ja: '署名の方式です' },
     },
     {
       name: 'signature',
@@ -319,7 +319,7 @@ const certificateVerify = encrypted({
       highlight: true,
       description: {
         en: 'Made with the server’s private key over a hash of all handshake messages so far. The client checks it with the public key in the certificate.',
-        ja: 'ここまでのハンドシェイクのメッセージ全体のハッシュに、サーバーの秘密鍵で署名したもの。クライアントは証明書の公開鍵で確かめる。',
+        ja: 'ここまでのハンドシェイクのメッセージ全体のハッシュに、サーバーの秘密鍵で署名したものです。クライアントは証明書の公開鍵で確かめます。',
       },
     },
   ],
@@ -335,7 +335,7 @@ function finished(from: ActorId): Message {
     inner: 'handshake',
     description: {
       en: 'A MAC over the whole handshake. It proves that both sides saw the same messages and derived the same keys.',
-      ja: 'ハンドシェイク全体に対する MAC。両者が同じメッセージを見て、同じ鍵を導いたことを確かめる。',
+      ja: 'ハンドシェイク全体に対する MAC です。両者が同じメッセージを見て、同じ鍵を導いたことを確かめます。',
     },
     fields: [
       {
@@ -344,7 +344,7 @@ function finished(from: ActorId): Message {
         highlight: true,
         description: {
           en: 'If anyone had changed a handshake message, this value would not match.',
-          ja: 'だれかがハンドシェイクのメッセージを書き換えていれば、この値が一致しない。',
+          ja: 'だれかがハンドシェイクのメッセージを書き換えていれば、この値が一致しません。',
         },
       },
     ],
@@ -433,14 +433,14 @@ const VALIDATION_TEXT = {
     },
     description: {
       en: `The client builds a path from the server certificate to a root it trusts: each certificate must be signed by the next one and valid on ${VALIDATION_DATE}, the server certificate must be issued for ${HOST} (its SAN), and the root must be in the client’s trust store. Every check passes.`,
-      ja: `クライアントは、サーバー証明書から信頼しているルートまでの道筋を組み立てる。各証明書が次の証明書で署名されていて、${VALIDATION_DATE} に有効であること、サーバー証明書が ${HOST} に対して発行されていること（SAN）、ルートが自分の信頼ストアにあることを確かめる。すべて合格。`,
+      ja: `クライアントは、サーバー証明書から信頼しているルートまでの道筋を組み立てます。各証明書が次の証明書で署名されていて、${VALIDATION_DATE} に有効であること、サーバー証明書が ${HOST} に対して発行されていること（SAN）、ルートが自分の信頼ストアにあることを確かめます。すべて合格です。`,
     },
   },
   expired: {
     title: { en: 'The server certificate has expired', ja: 'サーバー証明書の期限が切れている' },
     description: {
       en: `The server certificate was valid only until 2026-08-31, but the check is made on ${VALIDATION_DATE}. An expired certificate cannot be trusted, so the check fails.`,
-      ja: `サーバー証明書の有効期限は 2026-08-31 までだが、確かめているのは ${VALIDATION_DATE}。期限切れの証明書は信頼できないので、検証は失敗する。`,
+      ja: `サーバー証明書の有効期限は 2026-08-31 までですが、確かめているのは ${VALIDATION_DATE} です。期限切れの証明書は信頼できないので、検証は失敗します。`,
     },
   },
   nameMismatch: {
@@ -450,7 +450,7 @@ const VALIDATION_TEXT = {
     },
     description: {
       en: `The certificate is valid and properly signed, but its SAN is other.example.net, not ${HOST} (the name the client asked for in server_name). The client cannot be sure it is talking to the right server, so the check fails.`,
-      ja: `証明書は有効で、署名も正しい。しかし SAN は other.example.net で、クライアントが server_name で求めた ${HOST} ではない。正しい相手と話しているか確かめられないので、検証は失敗する。`,
+      ja: `証明書は有効で、署名も正しいです。しかし SAN は other.example.net で、クライアントが server_name で求めた ${HOST} ではありません。正しい相手と話しているか確かめられないので、検証は失敗します。`,
     },
   },
   unknownCa: {
@@ -460,14 +460,14 @@ const VALIDATION_TEXT = {
     },
     description: {
       en: 'The server sent a chain up to its own root, “Unknown Root CA”, so the client can check every signature and date. But that root is not in the client’s trust store (for example, a CA a company made for itself). Anyone can make a root certificate, so a root the client does not already trust proves nothing, and the check fails.',
-      ja: 'サーバーは自前のルート「Unknown Root CA」までのチェーンを送ってきたので、クライアントは署名と日付をすべて確かめられる。しかし、そのルートはクライアントの信頼ストアにない（会社が自分で作った CA など）。ルート証明書はだれでも作れるので、もともと信頼しているルートでなければ何の証明にもならず、検証は失敗する。',
+      ja: 'サーバーは自前のルート「Unknown Root CA」までのチェーンを送ってきたので、クライアントは署名と日付をすべて確かめられます。しかし、そのルートはクライアントの信頼ストアにありません（会社が自分で作った CA など）。ルート証明書はだれでも作れるので、もともと信頼しているルートでなければ何の証明にもならず、検証は失敗します。',
     },
   },
   missingIntermediate: {
     title: { en: 'The intermediate certificate is missing', ja: '中間証明書が送られてこない' },
     description: {
       en: 'The server sent only its own certificate. The client does not have “Example Intermediate CA”, so it cannot check the signature on the server certificate or build a path to a trusted root. (Some browsers try to fetch the missing certificate on their own, but many clients simply fail.)',
-      ja: 'サーバーは自分の証明書しか送ってこなかった。クライアントは「Example Intermediate CA」を持っていないので、サーバー証明書の署名を確かめられず、信頼できるルートへの道筋も組み立てられない。（足りない証明書を自分で取りに行くブラウザーもあるが、多くのクライアントはそのまま失敗する。）',
+      ja: 'サーバーは自分の証明書しか送ってきませんでした。クライアントは「Example Intermediate CA」を持っていないので、サーバー証明書の署名を確かめられず、信頼できるルートへの道筋も組み立てられません（足りない証明書を自分で取りに行くブラウザーもありますが、多くのクライアントはそのまま失敗します）。',
     },
   },
 } satisfies Record<CertProblem, { title: LocalizedText; description: LocalizedText }>
@@ -482,7 +482,7 @@ function buildSteps(options: TlsOptions): readonly Step[] {
       title: { en: 'The client sends ClientHello', ja: 'クライアントが ClientHello を送る' },
       description: {
         en: 'The TCP connection is already open. The client lists what it supports (TLS 1.3, cipher suites, signature algorithms), the name it wants to reach (SNI), and already includes its key share, guessing that the server will accept x25519.',
-        ja: 'TCP の接続はすでに開いている。クライアントは対応している方式（TLS 1.3、暗号の組み合わせ、署名の方式）と接続したい名前（SNI）を示し、サーバーが x25519 を受け入れると見込んで、鍵交換の自分の分も最初から入れておく。',
+        ja: 'TCP の接続はすでに開いています。クライアントは対応している方式（TLS 1.3、暗号の組み合わせ、署名の方式）と接続したい名前（SNI）を示し、サーバーが x25519 を受け入れると見込んで、鍵交換の自分の分も最初から入れておきます。',
       },
       events: [set(CLIENT, STATE, 'WAIT_SH'), send(clientHello)],
     },
@@ -492,7 +492,7 @@ function buildSteps(options: TlsOptions): readonly Step[] {
       title: { en: 'The server replies with ServerHello', ja: 'サーバーが ServerHello を返す' },
       description: {
         en: 'The server picks TLS 1.3 and TLS_AES_128_GCM_SHA256 and sends its key share. From the two key shares, both sides compute the same shared secret and derive the handshake traffic keys. Everything after this message is encrypted.',
-        ja: 'サーバーは TLS 1.3 と TLS_AES_128_GCM_SHA256 を選び、鍵交換の自分の分を送る。2 つの鍵交換の値から、両者は同じ共有の秘密を計算し、ハンドシェイク用の鍵を導く。このメッセージより後は、すべて暗号化される。',
+        ja: 'サーバーは TLS 1.3 と TLS_AES_128_GCM_SHA256 を選び、鍵交換の自分の分を送ります。2 つの鍵交換の値から、両者は同じ共有の秘密を計算し、ハンドシェイク用の鍵を導きます。このメッセージより後は、すべて暗号化されます。',
       },
       events: [
         set(SERVER, STATE, 'NEGOTIATED'),
@@ -511,7 +511,7 @@ function buildSteps(options: TlsOptions): readonly Step[] {
       title: { en: 'EncryptedExtensions', ja: 'EncryptedExtensions' },
       description: {
         en: 'The server sends the rest of its answers (for example, that HTTP/2 will be used). From the outside, only the size of the encrypted record is visible.',
-        ja: 'サーバーが残りの答え（たとえば HTTP/2 を使うこと）を送る。外から見えるのは、暗号化されたレコードの大きさだけ。',
+        ja: 'サーバーが残りの答え（たとえば HTTP/2 を使うこと）を送ります。外から見えるのは、暗号化されたレコードの大きさだけです。',
       },
       events: [send(encryptedExtensions), set(CLIENT, STATE, 'WAIT_CERT_CR')],
     },
@@ -528,10 +528,10 @@ function buildSteps(options: TlsOptions): readonly Step[] {
               : 'The server sends its own certificate for www.example.com, followed by the intermediate CA certificate that signed it. The root certificate is not sent: the client must already have it.',
         ja:
           problem === 'missingIntermediate'
-            ? 'サーバーは www.example.com の自分の証明書だけを送る。本来は、それに署名した中間 CA の証明書も送るべきだった。'
+            ? 'サーバーは www.example.com の自分の証明書だけを送ります。本来は、それに署名した中間 CA の証明書も送るべきでした。'
             : problem === 'unknownCa'
-              ? 'サーバーは自分の証明書と中間 CA の証明書に加えて、自前の CA のルート証明書も送ってくる。'
-              : 'サーバーは www.example.com の自分の証明書と、それに署名した中間 CA の証明書を送る。ルート証明書は送らない。クライアントがあらかじめ持っているはずだから。',
+              ? 'サーバーは自分の証明書と中間 CA の証明書に加えて、自前の CA のルート証明書も送ってきます。'
+              : 'サーバーは www.example.com の自分の証明書と、それに署名した中間 CA の証明書を送ります。ルート証明書は送りません。クライアントがあらかじめ持っているはずだからです。',
       },
       events: [
         send(
@@ -544,7 +544,7 @@ function buildSteps(options: TlsOptions): readonly Step[] {
             inner: 'handshake',
             description: {
               en: 'The server’s certificate chain (leaf first).',
-              ja: 'サーバーの証明書チェーン（サーバー自身の証明書が先頭）。',
+              ja: 'サーバーの証明書チェーンです（サーバー自身の証明書が先頭）。',
             },
             fields: [
               {
@@ -555,11 +555,11 @@ function buildSteps(options: TlsOptions): readonly Step[] {
                   problem === 'unknownCa'
                     ? {
                         en: 'Each certificate is signed by the next one. Here the server also sends its own root, which proves nothing unless the client already trusts it.',
-                        ja: '各証明書は次の証明書で署名されている。ここではサーバーが自分のルートも送るが、クライアントがもともと信頼していなければ何の証明にもならない。',
+                        ja: '各証明書は次の証明書で署名されています。ここではサーバーが自分のルートも送りますが、クライアントがもともと信頼していなければ何の証明にもなりません。',
                       }
                     : {
                         en: 'Each certificate is signed by the next one. The root is not included.',
-                        ja: '各証明書は次の証明書で署名されている。ルートは含めない。',
+                        ja: '各証明書は次の証明書で署名されています。ルートは含めません。',
                       },
               },
             ],
@@ -591,7 +591,7 @@ function buildSteps(options: TlsOptions): readonly Step[] {
         },
         description: {
           en: 'The server does not wait for the client: it sends CertificateVerify and Finished right after Certificate, switches to the application traffic keys, and waits for the client’s Finished. The client, however, checks the certificate chain before going any further.',
-          ja: 'サーバーはクライアントを待たずに、Certificate に続けて CertificateVerify と Finished を送り、アプリケーション用の鍵に切り替えて、クライアントの Finished を待つ。しかしクライアントは、先に進む前に証明書チェーンを確かめる。',
+          ja: 'サーバーはクライアントを待たずに、Certificate に続けて CertificateVerify と Finished を送り、アプリケーション用の鍵に切り替えて、クライアントの Finished を待ちます。しかしクライアントは、先に進む前に証明書チェーンを確かめます。',
         },
         events: [
           send(certificateVerify),
@@ -610,7 +610,7 @@ function buildSteps(options: TlsOptions): readonly Step[] {
         },
         description: {
           en: `The client sends a fatal alert and closes the connection. It does not process the CertificateVerify and Finished that have already arrived.${problem === 'nameMismatch' ? ' (Which alert is sent for a name mismatch varies between implementations; browsers show an error such as NET::ERR_CERT_COMMON_NAME_INVALID.)' : ''}`,
-          ja: `クライアントは致命的なアラートを送って接続を閉じる。すでに届いている CertificateVerify と Finished は処理しない。${problem === 'nameMismatch' ? '（名前の不一致でどのアラートを送るかは実装によって違う。ブラウザーは NET::ERR_CERT_COMMON_NAME_INVALID のようなエラーを表示する。）' : ''}`,
+          ja: `クライアントは致命的なアラートを送って接続を閉じます。すでに届いている CertificateVerify と Finished は処理しません。${problem === 'nameMismatch' ? '（名前の不一致でどのアラートを送るかは実装によって違います。ブラウザーは NET::ERR_CERT_COMMON_NAME_INVALID のようなエラーを表示します。）' : ''}`,
         },
         events: [
           send(
@@ -623,7 +623,7 @@ function buildSteps(options: TlsOptions): readonly Step[] {
               inner: 'alert',
               description: {
                 en: 'A fatal alert. In TLS 1.3, alerts after ServerHello are encrypted too.',
-                ja: '致命的なアラート。TLS 1.3 では、ServerHello より後のアラートも暗号化される。',
+                ja: '致命的なアラートです。TLS 1.3 では、ServerHello より後のアラートも暗号化されます。',
               },
               fields: [
                 {
@@ -632,7 +632,7 @@ function buildSteps(options: TlsOptions): readonly Step[] {
                   highlight: true,
                   description: {
                     en: 'Why the handshake failed (RFC 9846 §6.2)',
-                    ja: 'ハンドシェイクが失敗した理由（RFC 9846 §6.2）',
+                    ja: 'ハンドシェイクが失敗した理由です（RFC 9846 §6.2）',
                   },
                 },
               ],
@@ -648,7 +648,7 @@ function buildSteps(options: TlsOptions): readonly Step[] {
         title: { en: 'The connection is closed', ja: '接続が閉じられる' },
         description: {
           en: 'The server receives the alert and closes the connection too. No application data was exchanged, and the browser shows a certificate error instead of the page.',
-          ja: 'サーバーもアラートを受け取って接続を閉じる。アプリケーションのデータは一切やり取りされず、ブラウザーはページの代わりに証明書のエラーを表示する。',
+          ja: 'サーバーもアラートを受け取って接続を閉じます。アプリケーションのデータは一切やり取りされず、ブラウザーはページの代わりに証明書のエラーを表示します。',
         },
         events: [set(SERVER, STATE, 'CLOSED')],
       },
@@ -667,7 +667,7 @@ function buildSteps(options: TlsOptions): readonly Step[] {
       },
       description: {
         en: 'A certificate is public, so anyone could send a copy. The server signs the handshake so far with its private key, and the client checks the signature with the public key in the certificate. Now the client knows it is talking to the owner of the certificate.',
-        ja: '証明書は公開情報なので、だれでもコピーを送れてしまう。サーバーはここまでのハンドシェイクに秘密鍵で署名し、クライアントは証明書の公開鍵でその署名を確かめる。これで、証明書の持ち主と話していることがわかる。',
+        ja: '証明書は公開情報なので、だれでもコピーを送れてしまいます。サーバーはここまでのハンドシェイクに秘密鍵で署名し、クライアントは証明書の公開鍵でその署名を確かめます。これで、証明書の持ち主と話していることがわかります。',
       },
       events: [send(certificateVerify), set(CLIENT, STATE, 'WAIT_FINISHED')],
     },
@@ -677,7 +677,7 @@ function buildSteps(options: TlsOptions): readonly Step[] {
       title: { en: 'The server sends Finished', ja: 'サーバーが Finished を送る' },
       description: {
         en: 'The server sends a MAC over the whole handshake and switches to the application traffic keys for sending. It now waits for the client’s Finished.',
-        ja: 'サーバーはハンドシェイク全体に対する MAC を送り、送信に使う鍵をアプリケーション用に切り替える。あとはクライアントの Finished を待つ。',
+        ja: 'サーバーはハンドシェイク全体に対する MAC を送り、送信に使う鍵をアプリケーション用に切り替えます。あとはクライアントの Finished を待ちます。',
       },
       events: [
         send(finished(SERVER)),
@@ -691,7 +691,7 @@ function buildSteps(options: TlsOptions): readonly Step[] {
       title: { en: 'The client sends Finished', ja: 'クライアントが Finished を送る' },
       description: {
         en: 'The client checks the server’s Finished, sends its own (still with the handshake keys), and switches to the application traffic keys. The client is now CONNECTED. This took one round trip from the client’s first message.',
-        ja: 'クライアントはサーバーの Finished を確かめ、自分の Finished を（まだハンドシェイク用の鍵で）送り、アプリケーション用の鍵に切り替える。クライアントは CONNECTED になる。最初のメッセージから 1 往復で済んだ。',
+        ja: 'クライアントはサーバーの Finished を確かめ、自分の Finished を（まだハンドシェイク用の鍵で）送り、アプリケーション用の鍵に切り替えます。クライアントは CONNECTED になります。最初のメッセージから 1 往復で済みました。',
       },
       events: [
         send(finished(CLIENT)),
@@ -708,7 +708,7 @@ function buildSteps(options: TlsOptions): readonly Step[] {
       },
       description: {
         en: 'The server checks the client’s Finished and is CONNECTED too. The browser’s HTTP request now travels encrypted with the application traffic keys.',
-        ja: 'サーバーもクライアントの Finished を確かめて CONNECTED になる。ブラウザーの HTTP の要求は、アプリケーション用の鍵で暗号化されて送られる。',
+        ja: 'サーバーもクライアントの Finished を確かめて CONNECTED になります。ブラウザーの HTTP の要求は、アプリケーション用の鍵で暗号化されて送られます。',
       },
       events: [
         set(SERVER, STATE, 'CONNECTED'),
@@ -722,7 +722,7 @@ function buildSteps(options: TlsOptions): readonly Step[] {
             inner: 'application_data',
             description: {
               en: 'An HTTP/2 request, protected by TLS.',
-              ja: 'TLS で保護された HTTP/2 の要求。',
+              ja: 'TLS で保護された HTTP/2 の要求です。',
             },
             fields: [
               {
@@ -731,7 +731,7 @@ function buildSteps(options: TlsOptions): readonly Step[] {
                 highlight: true,
                 description: {
                   en: 'Only the two endpoints can read this.',
-                  ja: 'これを読めるのは両端の 2 者だけ。',
+                  ja: 'これを読めるのは両端の 2 者だけです。',
                 },
               },
             ],
@@ -753,7 +753,7 @@ export const tlsHandshakeScenario: Scenario<TlsOptions> = {
       label: { en: 'Server certificate', ja: 'サーバーの証明書' },
       description: {
         en: 'See how the client reacts to common certificate problems.',
-        ja: 'よくある証明書の問題に、クライアントがどう反応するかを確かめる。',
+        ja: 'よくある証明書の問題に、クライアントがどう反応するかを確かめます。',
       },
       choices: [
         { value: 'none', label: { en: 'No problem', ja: '問題なし' } },

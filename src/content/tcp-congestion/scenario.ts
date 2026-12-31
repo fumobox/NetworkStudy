@@ -116,7 +116,7 @@ function dataMessage(
     ...extra,
     description: {
       en: 'Data segments sent in this round, summarized as one message.',
-      ja: 'このラウンドで送るデータのセグメント（1 つのメッセージにまとめている）。',
+      ja: 'このラウンドで送るデータのセグメントです（1 つのメッセージにまとめています）。',
     },
     fields: [
       {
@@ -125,7 +125,7 @@ function dataMessage(
         highlight: true,
         description: {
           en: 'Segment numbers (this page counts segments, not bytes)',
-          ja: 'セグメントの番号（このページではバイトではなくセグメントで数える）',
+          ja: 'セグメントの番号です（このページではバイトではなくセグメントで数えます）',
         },
       },
       {
@@ -133,7 +133,7 @@ function dataMessage(
         value: String(count),
         description: {
           en: 'The sender may have at most cwnd segments in flight.',
-          ja: '送信側は、確認応答されていないセグメントを cwnd 個まで送れる。',
+          ja: '送信側は、確認応答されていないセグメントを cwnd 個まで送れます。',
         },
       },
     ],
@@ -155,13 +155,13 @@ function ackMessage(id: string, acks: string, summary: LocalizedText, count: num
         highlight: true,
         description: {
           en: 'The next segment number the receiver expects (cumulative acknowledgment)',
-          ja: '受信側が次に受け取りたいセグメントの番号（累積の確認応答）',
+          ja: '受信側が次に受け取りたいセグメントの番号です（累積の確認応答）',
         },
       },
       {
         name: 'Count',
         value: String(count),
-        description: { en: 'Number of ACKs in this round', ja: 'このラウンドの ACK の数' },
+        description: { en: 'Number of ACKs in this round', ja: 'このラウンドの ACK の数です' },
       },
     ],
   }
@@ -217,11 +217,11 @@ function normalRound(
       description: slowStart
         ? {
             en: `The sender sends ${String(cwnd)} ${cwnd === 1 ? 'segment' : 'segments'}. In slow start, each ACK increases cwnd by one segment, so cwnd doubles every round trip${nextCwnd === ssthresh ? ` until it reaches ssthresh (${String(ssthresh)}). From the next round, the sender switches to congestion avoidance` : ''}.`,
-            ja: `送信側は ${String(cwnd)} 個のセグメントを送る。スロースタートでは ACK が 1 つ届くたびに cwnd が 1 増えるので、cwnd は 1 往復ごとに倍になる${nextCwnd === ssthresh ? `。ssthresh（${String(ssthresh)}）に達したので、次のラウンドからは輻輳回避に移る` : ''}。`,
+            ja: `送信側は ${String(cwnd)} 個のセグメントを送ります。スロースタートでは ACK が 1 つ届くたびに cwnd が 1 増えるので、cwnd は 1 往復ごとに倍になります${nextCwnd === ssthresh ? `。ssthresh（${String(ssthresh)}）に達したので、次のラウンドからは輻輳回避に移ります` : ''}。`,
           }
         : {
             en: 'cwnd has reached ssthresh, so the sender is in congestion avoidance: cwnd grows by only about one segment per round trip, probing carefully for more capacity.',
-            ja: 'cwnd が ssthresh に達しているので、送信側は輻輳回避にいる。cwnd は 1 往復あたり約 1 セグメントしか増やさず、使える帯域を慎重に探る。',
+            ja: 'cwnd が ssthresh に達しているので、送信側は輻輳回避にいます。cwnd は 1 往復あたり約 1 セグメントしか増やさず、使える帯域を慎重に探ります。',
           },
       events: [
         send(dataMessage(`data-${round}`, first, cwnd, 'delivered')),
@@ -231,7 +231,7 @@ function normalRound(
             cwnd === 1 ? String(first + 1) : range(first + 1, cwnd),
             {
               en: 'One ACK for each segment received.',
-              ja: '受け取ったセグメントごとに 1 つの ACK。',
+              ja: '受け取ったセグメントごとに 1 つの ACK を返します。',
             },
             cwnd,
           ),
@@ -258,7 +258,7 @@ function buildSteps(options: TcpCongestionOptions): readonly Step[] {
       },
       description: {
         en: `The connection is established and the sender has plenty of data. It does not know how much the network can carry, so it starts with a congestion window (cwnd) of ${String(INITIAL_CWND)} segment. ssthresh is ${String(INITIAL_SSTHRESH)} on this page (real stacks start it very large and start cwnd at 2 to 10 segments).`,
-        ja: `接続は確立していて、送信側には送るデータがたくさんある。ネットワークがどれだけ運べるかわからないので、輻輳ウィンドウ（cwnd）を ${String(INITIAL_CWND)} セグメントから始める。このページでは ssthresh を ${String(INITIAL_SSTHRESH)} にしている（実際の実装では ssthresh は非常に大きい値から、cwnd は 2〜10 セグメントから始める）。`,
+        ja: `接続は確立していて、送信側には送るデータがたくさんあります。ネットワークがどれだけ運べるかわからないので、輻輳ウィンドウ（cwnd）を ${String(INITIAL_CWND)} セグメントから始めます。このページでは ssthresh を ${String(INITIAL_SSTHRESH)} にしています（実際の実装では ssthresh は非常に大きい値から、cwnd は 2〜10 セグメントから始めます）。`,
       },
       events: [set(CWND, INITIAL_CWND), set(SSTHRESH, INITIAL_SSTHRESH)],
     },
@@ -306,7 +306,7 @@ function buildSteps(options: TcpCongestionOptions): readonly Step[] {
       },
       description: {
         en: `The sender sends ${String(sent)} segments, and segment ${String(lost)} is lost. The receiver acknowledges up to ${String(lost - 1)} normally. Every later segment is out of order, so each one gets a duplicate ACK that asks for ${String(lost)} again.`,
-        ja: `送信側は ${String(sent)} 個のセグメントを送り、セグメント ${String(lost)} が失われる。受信側は ${String(lost - 1)} までは普通に確認応答する。その後のセグメントは順番が抜けているので、どれにも ${String(lost)} をもう一度求める重複 ACK を返す。`,
+        ja: `送信側は ${String(sent)} 個のセグメントを送り、セグメント ${String(lost)} が失われます。受信側は ${String(lost - 1)} までは普通に確認応答します。その後のセグメントは順番が抜けているので、どれにも ${String(lost)} をもう一度求める重複 ACK を返します。`,
       },
       events: [
         send(dataMessage('data-4', first, 2, 'delivered')),
@@ -318,7 +318,7 @@ function buildSteps(options: TcpCongestionOptions): readonly Step[] {
             `${range(first + 1, 2)}, ${String(lost)} ×${String(after)} (dup)`,
             {
               en: `Two normal ACKs, then ${String(after)} duplicate ACKs for segment ${String(lost)}.`,
-              ja: `普通の ACK が 2 つ、続いてセグメント ${String(lost)} を求める重複 ACK が ${String(after)} 個。`,
+              ja: `普通の ACK が 2 つ、続いてセグメント ${String(lost)} を求める重複 ACK が ${String(after)} 個返ります。`,
             },
             2 + after,
           ),
@@ -336,7 +336,7 @@ function buildSteps(options: TcpCongestionOptions): readonly Step[] {
         },
         description: {
           en: `Three duplicate ACKs strongly suggest that one segment was lost while later ones still arrive. Without waiting for the RTO, the sender retransmits segment ${String(lost)} and sets ssthresh to half of the data in flight: segments ${range(lost, flight)} (${String(flight)} segments) are sent but not yet acknowledged, so ${String(flight)} / 2 = ${String(halved)}. It then sets cwnd to ssthresh + 3 = ${String(inflated)} for fast recovery. (Each further duplicate ACK temporarily inflates cwnd by one; this page leaves that out.)`,
-          ja: `重複 ACK が 3 つ届くのは、1 つのセグメントが失われ、後のセグメントは届いているしるし。送信側は RTO を待たずにセグメント ${String(lost)} を再送し、ssthresh を送信中のデータの半分にする。セグメント ${range(lost, flight)}（${String(flight)} 個）が送ったまま確認応答されていないので、${String(flight)} / 2 = ${String(halved)}。そして高速リカバリのため cwnd を ssthresh + 3 = ${String(inflated)} にする（その後の重複 ACK のたびに cwnd を一時的に 1 ずつ増やすが、このページでは省略する）。`,
+          ja: `重複 ACK が 3 つ届くのは、1 つのセグメントが失われ、後のセグメントは届いているしるしです。送信側は RTO を待たずにセグメント ${String(lost)} を再送し、ssthresh を送信中のデータの半分にします。セグメント ${range(lost, flight)}（${String(flight)} 個）が送ったまま確認応答されていないので、${String(flight)} / 2 = ${String(halved)} になります。そして高速リカバリのため cwnd を ssthresh + 3 = ${String(inflated)} にします（その後の重複 ACK のたびに cwnd を一時的に 1 ずつ増やしますが、このページでは省略します）。`,
         },
         events: [
           send(dataMessage('data-rtx', lost, 1, 'delivered', { retransmitOf: 'data-4-lost' })),
@@ -352,7 +352,7 @@ function buildSteps(options: TcpCongestionOptions): readonly Step[] {
         },
         description: {
           en: `The retransmitted segment fills the gap, so the receiver acknowledges everything up to segment ${String(first + sent - 1)} at once. Fast recovery ends and cwnd is set back to ssthresh (${String(halved)}). The sender continues in congestion avoidance, without going back to slow start.`,
-          ja: `再送したセグメントで抜けが埋まったので、受信側はセグメント ${String(first + sent - 1)} までをまとめて確認応答する。高速リカバリが終わり、cwnd は ssthresh（${String(halved)}）に戻る。送信側はスロースタートに戻らず、輻輳回避を続ける。`,
+          ja: `再送したセグメントで抜けが埋まったので、受信側はセグメント ${String(first + sent - 1)} までをまとめて確認応答します。高速リカバリが終わり、cwnd は ssthresh（${String(halved)}）に戻ります。送信側はスロースタートに戻らず、輻輳回避を続けます。`,
         },
         events: [
           send(
@@ -361,7 +361,7 @@ function buildSteps(options: TcpCongestionOptions): readonly Step[] {
               String(first + sent),
               {
                 en: 'A cumulative ACK for everything received so far.',
-                ja: 'ここまでに受け取ったすべてへの累積の ACK。',
+                ja: 'ここまでに受け取ったすべてへの累積の ACK です。',
               },
               1,
             ),
@@ -389,7 +389,7 @@ function buildSteps(options: TcpCongestionOptions): readonly Step[] {
       },
       description: {
         en: `The sender sends ${String(flight)} segments, but all of them are lost (for example, a router’s queue overflowed). No ACK comes back, so there are no duplicate ACKs either.`,
-        ja: `送信側は ${String(flight)} 個のセグメントを送るが、すべて失われる（たとえばルーターのキューがあふれた）。ACK は 1 つも返ってこないので、重複 ACK も届かない。`,
+        ja: `送信側は ${String(flight)} 個のセグメントを送りますが、すべて失われます（たとえばルーターのキューがあふれました）。ACK は 1 つも返ってこないので、重複 ACK も届きません。`,
       },
       events: [
         send(dataMessage('data-4', first, flight, 'lost')),
@@ -404,7 +404,7 @@ function buildSteps(options: TcpCongestionOptions): readonly Step[] {
       },
       description: {
         en: `The retransmission timer expires. The sender takes this as a sign of heavy congestion: it sets ssthresh to half of the data in flight (none of the ${String(flight)} segments was acknowledged, so ${String(flight)} / 2 = ${String(halved)}), drops cwnd to 1 segment, and retransmits the first unacknowledged segment (${String(first)}). It then goes through slow start again, resending segments ${range(first + 1, flight - 1)} before any new data.`,
-        ja: `再送タイマーが満了する。送信側はこれを激しい輻輳のしるしと受け取り、ssthresh を送信中のデータの半分にし（${String(flight)} 個のセグメントがどれも確認応答されていないので ${String(flight)} / 2 = ${String(halved)}）、cwnd を 1 セグメントまで下げて、確認応答されていない最初のセグメント（${String(first)}）を再送する。そこからもう一度スロースタートし、新しいデータより先にセグメント ${range(first + 1, flight - 1)} を送り直す。`,
+        ja: `再送タイマーが満了します。送信側はこれを激しい輻輳のしるしと受け取り、ssthresh を送信中のデータの半分にし（${String(flight)} 個のセグメントがどれも確認応答されていないので ${String(flight)} / 2 = ${String(halved)}）、cwnd を 1 セグメントまで下げて、確認応答されていない最初のセグメント（${String(first)}）を再送します。そこからもう一度スロースタートし、新しいデータより先にセグメント ${range(first + 1, flight - 1)} を送り直します。`,
       },
       events: [
         { kind: 'timer', actorId: SENDER, name: 'RTO', durationMs: RTO_MS },
@@ -413,7 +413,10 @@ function buildSteps(options: TcpCongestionOptions): readonly Step[] {
           ackMessage(
             'ack-rtx',
             String(first + 1),
-            { en: 'The retransmitted segment is acknowledged.', ja: '再送したセグメントの ACK。' },
+            {
+              en: 'The retransmitted segment is acknowledged.',
+              ja: '再送したセグメントの ACK です。',
+            },
             1,
           ),
         ),
@@ -440,7 +443,7 @@ export const tcpCongestionScenario: Scenario<TcpCongestionOptions> = {
       label: { en: 'Segment loss in round 4', ja: 'ラウンド 4 でのセグメントのロス' },
       description: {
         en: 'See how the sender reacts to a single lost segment and to a timeout.',
-        ja: 'セグメントが 1 つ失われたときと、タイムアウトしたときの送信側の反応を確かめる。',
+        ja: 'セグメントが 1 つ失われたときと、タイムアウトしたときの送信側の反応を確かめます。',
       },
       choices: [
         { value: 'none', label: { en: 'No loss', ja: 'ロスしない' } },

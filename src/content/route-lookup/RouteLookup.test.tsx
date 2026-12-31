@@ -114,7 +114,9 @@ describe('RouteLookup', () => {
   it('2 進数でプレフィックスの長さの分を比べる（日本語）', () => {
     renderAt('?dst=192.168.2.5', 'ja')
     expect(
-      screen.getByText('宛先の先頭の 24 ビットが、経路のプレフィックスと同じでなければならない。'),
+      screen.getByText(
+        '宛先の先頭の 24 ビットが、経路のプレフィックスと同じでなければなりません。',
+      ),
     ).toBeInTheDocument()
   })
 })

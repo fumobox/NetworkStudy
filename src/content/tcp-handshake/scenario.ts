@@ -79,18 +79,18 @@ const rto = (actorId: ActorId, durationMs: number): StepEvent => ({
 })
 
 const FIELD_TEXT = {
-  ports: { en: 'Source and destination ports', ja: '送信元と宛先のポート番号' },
+  ports: { en: 'Source and destination ports', ja: '送信元と宛先のポート番号です' },
   seqSyn: {
     en: 'The initial send sequence number (ISS). Real implementations choose a hard-to-guess value (RFC 9293 §3.4.1); this page uses 1000 for readability. The SYN itself uses one sequence number.',
-    ja: '初期送信シーケンス番号（ISS）。実際の実装は推測されにくい値を選ぶ（RFC 9293 §3.4.1）が、ここでは読みやすさのため 1000 にしている。SYN 自体がシーケンス番号を 1 つ消費する。',
+    ja: '初期送信シーケンス番号（ISS）です。実際の実装は推測されにくい値を選びます（RFC 9293 §3.4.1）が、ここでは読みやすさのため 1000 にしています。SYN 自体がシーケンス番号を 1 つ消費します。',
   },
   ackUnused: {
     en: 'Not meaningful because the ACK flag is not set',
-    ja: 'ACK フラグが立っていないので意味を持たない',
+    ja: 'ACK フラグが立っていないので意味を持ちません',
   },
   mss: {
     en: 'Maximum segment size this side can receive',
-    ja: 'この側が受け取れる最大セグメントサイズ',
+    ja: 'この側が受け取れる最大セグメントサイズです',
   },
 } satisfies Record<string, LocalizedText>
 
@@ -126,7 +126,7 @@ const synMessage: Message = {
   status: 'delivered',
   description: {
     en: 'Asks the server to open a connection and tells it the client’s initial sequence number.',
-    ja: 'サーバーに接続の開始を求め、クライアントの初期シーケンス番号を伝える。',
+    ja: 'サーバーに接続の開始を求め、クライアントの初期シーケンス番号を伝えます。',
   },
   fields: tcpSegment([
     ports('client'),
@@ -134,7 +134,7 @@ const synMessage: Message = {
       name: 'Flags',
       value: 'SYN',
       highlight: true,
-      description: { en: 'Synchronize sequence numbers', ja: 'シーケンス番号の同期を求める' },
+      description: { en: 'Synchronize sequence numbers', ja: 'シーケンス番号の同期を求めます' },
     },
     { name: 'Seq', value: String(CLIENT_ISS), highlight: true, description: FIELD_TEXT.seqSyn },
     { name: 'Ack', value: '0', description: FIELD_TEXT.ackUnused },
@@ -150,7 +150,7 @@ const synAckMessage: Message = {
   status: 'delivered',
   description: {
     en: 'Acknowledges the client’s SYN and sends the server’s own initial sequence number.',
-    ja: 'クライアントの SYN を確認応答し、サーバー自身の初期シーケンス番号を送る。',
+    ja: 'クライアントの SYN を確認応答し、サーバー自身の初期シーケンス番号を送ります。',
   },
   fields: tcpSegment([
     ports('server'),
@@ -160,14 +160,14 @@ const synAckMessage: Message = {
       highlight: true,
       description: {
         en: 'Synchronize the server’s sequence numbers and acknowledge the client’s SYN',
-        ja: 'サーバー側のシーケンス番号の同期と、クライアントの SYN の確認応答',
+        ja: 'サーバー側のシーケンス番号の同期と、クライアントの SYN の確認応答を行います',
       },
     },
     {
       name: 'Seq',
       value: String(SERVER_ISS),
       highlight: true,
-      description: { en: 'The server’s ISS', ja: 'サーバーの ISS' },
+      description: { en: 'The server’s ISS', ja: 'サーバーの ISS です' },
     },
     {
       name: 'Ack',
@@ -175,7 +175,7 @@ const synAckMessage: Message = {
       highlight: true,
       description: {
         en: 'Client ISS + 1: the next sequence number the server expects (the SYN used one)',
-        ja: 'クライアントの ISS + 1。サーバーが次に期待するシーケンス番号（SYN が 1 つ消費した）',
+        ja: 'クライアントの ISS + 1 です。サーバーが次に期待するシーケンス番号です（SYN が 1 つ消費しました）',
       },
     },
     { name: 'Options', value: `MSS=${MSS}`, description: FIELD_TEXT.mss },
@@ -190,7 +190,7 @@ const ackMessage: Message = {
   status: 'delivered',
   description: {
     en: 'Acknowledges the server’s SYN. The connection is now established on the client side.',
-    ja: 'サーバーの SYN を確認応答する。これでクライアント側の接続は確立する。',
+    ja: 'サーバーの SYN を確認応答します。これでクライアント側の接続は確立します。',
   },
   fields: tcpSegment([
     ports('client'),
@@ -198,12 +198,12 @@ const ackMessage: Message = {
       name: 'Flags',
       value: 'ACK',
       highlight: true,
-      description: { en: 'Acknowledgment only', ja: '確認応答のみ' },
+      description: { en: 'Acknowledgment only', ja: '確認応答のみです' },
     },
     {
       name: 'Seq',
       value: String(CLIENT_ISS + 1),
-      description: { en: 'Client ISS + 1', ja: 'クライアントの ISS + 1' },
+      description: { en: 'Client ISS + 1', ja: 'クライアントの ISS + 1 です' },
     },
     {
       name: 'Ack',
@@ -211,7 +211,7 @@ const ackMessage: Message = {
       highlight: true,
       description: {
         en: 'Server ISS + 1: the next sequence number the client expects',
-        ja: 'サーバーの ISS + 1。クライアントが次に期待するシーケンス番号',
+        ja: 'サーバーの ISS + 1 です。クライアントが次に期待するシーケンス番号です',
       },
     },
   ]),
@@ -225,7 +225,7 @@ const rstMessage: Message = {
   status: 'delivered',
   description: {
     en: 'No process is listening on the port, so the server refuses the connection with a reset.',
-    ja: 'そのポートで待ち受けているプロセスがないので、サーバーはリセットで接続を拒否する。',
+    ja: 'そのポートで待ち受けているプロセスがないので、サーバーはリセットで接続を拒否します。',
   },
   fields: tcpSegment([
     ports('server'),
@@ -235,7 +235,7 @@ const rstMessage: Message = {
       highlight: true,
       description: {
         en: 'Refuse the connection request with a reset',
-        ja: '接続の要求をリセットで拒否する',
+        ja: '接続の要求をリセットで拒否します',
       },
     },
     {
@@ -243,7 +243,7 @@ const rstMessage: Message = {
       value: '0',
       description: {
         en: 'The SYN had no ACK, so the reset uses sequence number 0',
-        ja: 'SYN に ACK がなかったので、リセットのシーケンス番号は 0',
+        ja: 'SYN に ACK がなかったので、リセットのシーケンス番号は 0 です',
       },
     },
     {
@@ -252,7 +252,7 @@ const rstMessage: Message = {
       highlight: true,
       description: {
         en: 'Acknowledges the SYN so the client can accept the reset',
-        ja: 'SYN を確認応答し、クライアントがリセットを受け入れられるようにする',
+        ja: 'SYN を確認応答し、クライアントがリセットを受け入れられるようにします',
       },
     },
   ]),
@@ -270,7 +270,7 @@ function buildSteps(options: TcpOptions): readonly Step[] {
           title: { en: 'The server waits for connections', ja: 'サーバーが接続を待ち受ける' },
           description: {
             en: 'An application on the server opens port 443 (HTTPS) passively (for example with listen()). The server moves from CLOSED to LISTEN.',
-            ja: 'サーバーのアプリケーションが 443 番ポート（HTTPS）を受動的にオープンする（listen() など）。サーバーは CLOSED から LISTEN に移る。',
+            ja: 'サーバーのアプリケーションが 443 番ポート（HTTPS）を受動的にオープンします（listen() など）。サーバーは CLOSED から LISTEN に移ります。',
           },
           events: [set(SERVER, STATE, 'LISTEN')],
         }
@@ -279,7 +279,7 @@ function buildSteps(options: TcpOptions): readonly Step[] {
           title: { en: 'No one is listening on the port', ja: 'ポートで誰も待ち受けていない' },
           description: {
             en: 'No application has opened port 443 on the server, so the port stays CLOSED.',
-            ja: 'サーバーでは 443 番ポートを開いているアプリケーションがないので、ポートは CLOSED のまま。',
+            ja: 'サーバーでは 443 番ポートを開いているアプリケーションがないので、ポートは CLOSED のままです。',
           },
           events: [],
         },
@@ -306,7 +306,7 @@ function buildSteps(options: TcpOptions): readonly Step[] {
           : { en: 'The client sends a SYN', ja: 'クライアントが SYN を送る' },
         description: {
           en: `The client opens the connection actively, chooses its initial sequence number (ISS = ${String(CLIENT_ISS)}), and sends a SYN. It moves to SYN-SENT and starts the retransmission timer.${lost ? ' The segment is lost on the way to the server.' : ''}`,
-          ja: `クライアントは能動的にオープンし、初期シーケンス番号（ISS = ${String(CLIENT_ISS)}）を決めて SYN を送る。SYN-SENT に移り、再送タイマーを開始する。${lost ? 'このセグメントはサーバーに届く前に失われる。' : ''}`,
+          ja: `クライアントは能動的にオープンし、初期シーケンス番号（ISS = ${String(CLIENT_ISS)}）を決めて SYN を送ります。SYN-SENT に移り、再送タイマーを開始します。${lost ? 'このセグメントはサーバーに届く前に失われます。' : ''}`,
         },
         events: [
           set(CLIENT, STATE, 'SYN-SENT'),
@@ -329,7 +329,7 @@ function buildSteps(options: TcpOptions): readonly Step[] {
             },
         description: {
           en: `No SYN, ACK arrived within the retransmission timeout (${seconds} s), so the client sends the same SYN again with the same sequence number. ${attempt === 1 ? 'The timeout starts at 1 second.' : 'Each time the timer expires, the timeout doubles (exponential backoff).'}`,
-          ja: `再送タイムアウト（${seconds} 秒）以内に SYN, ACK が届かなかったので、クライアントは同じシーケンス番号で同じ SYN をもう一度送る。${attempt === 1 ? 'タイムアウトは最初 1 秒。' : 'タイマーが満了するたびにタイムアウトは倍になる（指数バックオフ）。'}`,
+          ja: `再送タイムアウト（${seconds} 秒）以内に SYN, ACK が届かなかったので、クライアントは同じシーケンス番号で同じ SYN をもう一度送ります。${attempt === 1 ? 'タイムアウトは最初 1 秒です。' : 'タイマーが満了するたびにタイムアウトは倍になります（指数バックオフ）。'}`,
         },
         events: [rto(CLIENT, rtoMs), send(message)],
       })
@@ -344,7 +344,7 @@ function buildSteps(options: TcpOptions): readonly Step[] {
         title: { en: 'The server replies with a reset', ja: 'サーバーがリセットを返す' },
         description: {
           en: 'A SYN arrived for a CLOSED port. The server answers with RST, ACK (Seq 0, Ack = client ISS + 1) instead of SYN, ACK.',
-          ja: 'CLOSED のポートに SYN が届いた。サーバーは SYN, ACK の代わりに RST, ACK（Seq 0、Ack = クライアントの ISS + 1）を返す。',
+          ja: 'CLOSED のポートに SYN が届きました。サーバーは SYN, ACK の代わりに RST, ACK（Seq 0、Ack = クライアントの ISS + 1）を返します。',
         },
         events: [send(rstMessage)],
       },
@@ -353,7 +353,7 @@ function buildSteps(options: TcpOptions): readonly Step[] {
         title: { en: 'The connection is refused', ja: '接続が拒否される' },
         description: {
           en: 'The reset acknowledges the client’s SYN, so the client accepts it, drops the connection, and returns to CLOSED. RFC 9293 calls this “connection reset”; the sockets API reports it as “Connection refused” (ECONNREFUSED).',
-          ja: 'リセットがクライアントの SYN を確認応答しているので、クライアントはそれを受け入れて接続をやめ、CLOSED に戻る。RFC 9293 ではこれを「connection reset」と呼び、ソケット API では「Connection refused」（ECONNREFUSED）として通知される。',
+          ja: 'リセットがクライアントの SYN を確認応答しているので、クライアントはそれを受け入れて接続をやめ、CLOSED に戻ります。RFC 9293 ではこれを「connection reset」と呼び、ソケット API では「Connection refused」（ECONNREFUSED）として通知されます。',
         },
         events: [set(CLIENT, STATE, 'CLOSED'), set(CLIENT, SND_NXT, '-')],
       },
@@ -372,7 +372,7 @@ function buildSteps(options: TcpOptions): readonly Step[] {
       : { en: 'The server replies with a SYN, ACK', ja: 'サーバーが SYN, ACK を返す' },
     description: {
       en: `The server records the client’s sequence number (RCV.NXT = ${String(CLIENT_ISS + 1)}), chooses its own ISS (${String(SERVER_ISS)}), and replies with a SYN, ACK. It moves to SYN-RECEIVED.${options.synAckLost ? ' The segment is lost on the way to the client.' : ''}`,
-      ja: `サーバーはクライアントのシーケンス番号を記録し（RCV.NXT = ${String(CLIENT_ISS + 1)}）、自分の ISS（${String(SERVER_ISS)}）を決めて SYN, ACK を返す。SYN-RECEIVED に移る。${options.synAckLost ? 'このセグメントはクライアントに届く前に失われる。' : ''}`,
+      ja: `サーバーはクライアントのシーケンス番号を記録し（RCV.NXT = ${String(CLIENT_ISS + 1)}）、自分の ISS（${String(SERVER_ISS)}）を決めて SYN, ACK を返します。SYN-RECEIVED に移ります。${options.synAckLost ? 'このセグメントはクライアントに届く前に失われます。' : ''}`,
     },
     events: [
       set(SERVER, STATE, 'SYN-RECEIVED'),
@@ -390,7 +390,7 @@ function buildSteps(options: TcpOptions): readonly Step[] {
       },
       description: {
         en: 'The server’s SYN is not acknowledged within the retransmission timeout (1 s), so the server sends the SYN, ACK again. In practice the client’s own retransmission timer (1 s) expires at about the same time, so the client also retransmits its SYN. Many implementations such as Linux answer that duplicate SYN with another SYN, ACK; following the RFC 9293 procedure literally, the server would reply with a bare ACK, which the client ignores. Either way, the connection is established by the retransmitted SYN, ACK.',
-        ja: 'サーバーの SYN が再送タイムアウト（1 秒）以内に確認応答されなかったので、サーバーは SYN, ACK をもう一度送る。実際にはクライアントの再送タイマー（1 秒）もほぼ同時に満了するので、クライアントも SYN を再送する。Linux など多くの実装は、この重複した SYN にも SYN, ACK を返す（RFC 9293 の手順どおりなら、サーバーは ACK だけを返し、クライアントはそれを無視する）。いずれにしても、再送された SYN, ACK によって接続が確立する。',
+        ja: 'サーバーの SYN が再送タイムアウト（1 秒）以内に確認応答されなかったので、サーバーは SYN, ACK をもう一度送ります。実際にはクライアントの再送タイマー（1 秒）もほぼ同時に満了するので、クライアントも SYN を再送します。Linux など多くの実装は、この重複した SYN にも SYN, ACK を返します（RFC 9293 の手順どおりなら、サーバーは ACK だけを返し、クライアントはそれを無視します）。いずれにしても、再送された SYN, ACK によって接続が確立します。',
       },
       events: [
         rto(SERVER, INITIAL_RTO_MS),
@@ -405,7 +405,7 @@ function buildSteps(options: TcpOptions): readonly Step[] {
       title: { en: 'The client sends an ACK', ja: 'クライアントが ACK を送る' },
       description: {
         en: `The client records the server’s sequence number (RCV.NXT = ${String(SERVER_ISS + 1)}) and acknowledges it. The client is now ESTABLISHED and can start sending data.`,
-        ja: `クライアントはサーバーのシーケンス番号を記録し（RCV.NXT = ${String(SERVER_ISS + 1)}）、確認応答する。クライアントは ESTABLISHED になり、データを送り始められる。`,
+        ja: `クライアントはサーバーのシーケンス番号を記録し（RCV.NXT = ${String(SERVER_ISS + 1)}）、確認応答します。クライアントは ESTABLISHED になり、データを送り始められます。`,
       },
       events: [
         set(CLIENT, STATE, 'ESTABLISHED'),
@@ -418,7 +418,7 @@ function buildSteps(options: TcpOptions): readonly Step[] {
       title: { en: 'The connection is established', ja: '接続が確立する' },
       description: {
         en: 'The ACK acknowledges the server’s SYN, so the server also moves to ESTABLISHED. Both sides now know each other’s sequence numbers.',
-        ja: 'ACK がサーバーの SYN を確認応答しているので、サーバーも ESTABLISHED に移る。これで両者がお互いのシーケンス番号を知っている。',
+        ja: 'ACK がサーバーの SYN を確認応答しているので、サーバーも ESTABLISHED に移ります。これで両者がお互いのシーケンス番号を知っています。',
       },
       events: [set(SERVER, STATE, 'ESTABLISHED')],
     },
@@ -436,7 +436,7 @@ export const tcpHandshakeScenario: Scenario<TcpOptions> = {
       label: { en: 'Lose the client’s SYN', ja: 'クライアントの SYN をロスさせる' },
       description: {
         en: 'See how the retransmission timer and exponential backoff work.',
-        ja: '再送タイマーと指数バックオフの動きを確かめる。',
+        ja: '再送タイマーと指数バックオフの動きを確かめます。',
       },
       choices: [
         { value: 'none', label: { en: 'No loss', ja: 'ロスしない' } },
@@ -450,7 +450,7 @@ export const tcpHandshakeScenario: Scenario<TcpOptions> = {
       label: { en: 'Lose the server’s SYN, ACK', ja: 'サーバーの SYN, ACK をロスさせる' },
       description: {
         en: 'Has no effect when the port is closed.',
-        ja: 'ポートが閉じているときは影響しない。',
+        ja: 'ポートが閉じているときは影響しません。',
       },
       defaultValue: false,
     },

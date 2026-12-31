@@ -118,26 +118,29 @@ const set = (actorId: ActorId, key: StateKey, value: string | StateTable): StepE
 const send = (message: Message): StepEvent => ({ kind: 'message', message })
 
 const FIELD_TEXT = {
-  ethDst: { en: 'Ethernet destination MAC address', ja: 'Ethernet の宛先の MAC アドレス' },
-  ethSrc: { en: 'Ethernet source MAC address', ja: 'Ethernet の送信元の MAC アドレス' },
-  ethType: { en: 'EtherType: 0x0806 is ARP', ja: 'EtherType。0x0806 は ARP' },
-  htype: { en: 'Hardware type: 1 is Ethernet', ja: 'ハードウェアの種類。1 は Ethernet' },
+  ethDst: { en: 'Ethernet destination MAC address', ja: 'Ethernet の宛先の MAC アドレスです' },
+  ethSrc: { en: 'Ethernet source MAC address', ja: 'Ethernet の送信元の MAC アドレスです' },
+  ethType: { en: 'EtherType: 0x0806 is ARP', ja: 'EtherType です。0x0806 は ARP を表します' },
+  htype: {
+    en: 'Hardware type: 1 is Ethernet',
+    ja: 'ハードウェアの種類です。1 は Ethernet を表します',
+  },
   ptype: {
     en: 'Protocol type: 0x0800 is IPv4 (the address being resolved)',
-    ja: 'プロトコルの種類。0x0800 は IPv4（調べるアドレスの種類）',
+    ja: 'プロトコルの種類です。0x0800 は IPv4（調べるアドレスの種類）を表します',
   },
-  hlen: { en: 'Length of a MAC address (bytes)', ja: 'MAC アドレスの長さ（バイト）' },
-  plen: { en: 'Length of an IPv4 address (bytes)', ja: 'IPv4 アドレスの長さ（バイト）' },
-  sha: { en: 'Sender MAC address', ja: '送信元の MAC アドレス' },
-  spa: { en: 'Sender IP address', ja: '送信元の IP アドレス' },
-  tha: { en: 'Target MAC address', ja: '対象の MAC アドレス' },
+  hlen: { en: 'Length of a MAC address (bytes)', ja: 'MAC アドレスの長さ（バイト）です' },
+  plen: { en: 'Length of an IPv4 address (bytes)', ja: 'IPv4 アドレスの長さ（バイト）です' },
+  sha: { en: 'Sender MAC address', ja: '送信元の MAC アドレスです' },
+  spa: { en: 'Sender IP address', ja: '送信元の IP アドレスです' },
+  tha: { en: 'Target MAC address', ja: '対象の MAC アドレスです' },
   thaUnknown: {
     en: 'Target MAC address: unknown yet, so all zeros',
-    ja: '対象の MAC アドレス。まだわからないので 0 を入れる',
+    ja: '対象の MAC アドレスです。まだわからないので 0 を入れます',
   },
   tpa: {
     en: 'Target IP address: whose MAC address is asked for',
-    ja: '対象の IP アドレス（この MAC アドレスを知りたい）',
+    ja: '対象の IP アドレスです（この MAC アドレスを知りたい相手です）',
   },
 } satisfies Record<string, LocalizedText>
 
@@ -161,7 +164,7 @@ function requestMessage(id: string, to: ActorId, target: Host, status: Message['
     status,
     description: {
       en: `An ARP request: “Who has ${target.ip}? Tell ${ADDRESSES.pc.ip}.” It is broadcast, so every device on the LAN receives it.`,
-      ja: `ARP の要求。「${target.ip} を持っているのは誰？ ${ADDRESSES.pc.ip} に教えて」。ブロードキャストなので、LAN のすべての機器に届く。`,
+      ja: `ARP の要求です。「${target.ip} を持っているのは誰？ ${ADDRESSES.pc.ip} に教えて」。ブロードキャストなので、LAN のすべての機器に届きます。`,
     },
     fields: arpLayers([
       { name: 'Eth Dst', value: BROADCAST_MAC, highlight: true, description: FIELD_TEXT.ethDst },
@@ -175,7 +178,7 @@ function requestMessage(id: string, to: ActorId, target: Host, status: Message['
         name: 'OPER',
         value: '1 (request)',
         highlight: true,
-        description: { en: 'Operation: 1 is a request', ja: '操作。1 は要求' },
+        description: { en: 'Operation: 1 is a request', ja: '操作です。1 は要求を表します' },
       },
       { name: 'SHA', value: ADDRESSES.pc.mac, description: FIELD_TEXT.sha },
       { name: 'SPA', value: ADDRESSES.pc.ip, description: FIELD_TEXT.spa },
@@ -194,7 +197,7 @@ function replyMessage(target: Host): Message {
     status: 'delivered',
     description: {
       en: `The ARP reply: “${target.ip} is at ${target.mac}.” It goes only to the PC that asked (unicast), because the replying device already knows the PC’s MAC address from the request (SHA).`,
-      ja: `ARP の応答。「${target.ip} は ${target.mac}」。要求の SHA で尋ねた PC の MAC アドレスがわかっているので、その PC にだけ送る（ユニキャスト）。`,
+      ja: `ARP の応答です。「${target.ip} は ${target.mac}」。要求の SHA で尋ねた PC の MAC アドレスがわかっているので、その PC にだけ送ります（ユニキャスト）。`,
     },
     fields: arpLayers([
       { name: 'Eth Dst', value: ADDRESSES.pc.mac, highlight: true, description: FIELD_TEXT.ethDst },
@@ -208,7 +211,7 @@ function replyMessage(target: Host): Message {
         name: 'OPER',
         value: '2 (reply)',
         highlight: true,
-        description: { en: 'Operation: 2 is a reply', ja: '操作。2 は応答' },
+        description: { en: 'Operation: 2 is a reply', ja: '操作です。2 は応答を表します' },
       },
       {
         name: 'SHA',
@@ -216,7 +219,7 @@ function replyMessage(target: Host): Message {
         highlight: true,
         description: {
           en: 'Sender MAC address: the answer',
-          ja: '送信元の MAC アドレス。これが答え',
+          ja: '送信元の MAC アドレスです。これが答えになります',
         },
       },
       { name: 'SPA', value: target.ip, description: FIELD_TEXT.spa },
@@ -226,7 +229,7 @@ function replyMessage(target: Host): Message {
         value: ADDRESSES.pc.ip,
         description: {
           en: 'Target IP address: the PC that asked',
-          ja: '対象の IP アドレス。尋ねた PC',
+          ja: '対象の IP アドレスです。尋ねた PC を指します',
         },
       },
     ]),
@@ -242,7 +245,7 @@ function ipMessage(target: Host, destinationIp: string): Message {
     status: 'delivered',
     description: {
       en: 'The waiting IP packet, now in an Ethernet frame addressed to the MAC address that ARP found.',
-      ja: '待たせていた IP パケット。ARP で調べた MAC アドレス宛ての Ethernet のフレームに入れて送る。',
+      ja: '待たせていた IP パケットです。ARP で調べた MAC アドレス宛ての Ethernet のフレームに入れて送ります。',
     },
     fields: arpLayers([
       {
@@ -253,7 +256,7 @@ function ipMessage(target: Host, destinationIp: string): Message {
           target.id === ROUTER
             ? {
                 en: 'The router’s MAC address, not the server’s: the frame only goes to the next device on the LAN',
-                ja: 'サーバーではなくルーターの MAC アドレス。フレームが届くのは LAN の次の機器まで',
+                ja: 'サーバーではなくルーターの MAC アドレスです。フレームが届くのは LAN の次の機器までです',
               }
             : FIELD_TEXT.ethDst,
       },
@@ -261,12 +264,15 @@ function ipMessage(target: Host, destinationIp: string): Message {
       {
         name: 'EtherType',
         value: '0x0800',
-        description: { en: 'EtherType: 0x0800 is IPv4', ja: 'EtherType。0x0800 は IPv4' },
+        description: {
+          en: 'EtherType: 0x0800 is IPv4',
+          ja: 'EtherType です。0x0800 は IPv4 を表します',
+        },
       },
       {
         name: 'IP Src',
         value: ADDRESSES.pc.ip,
-        description: { en: 'Source IP address', ja: '送信元の IP アドレス' },
+        description: { en: 'Source IP address', ja: '送信元の IP アドレスです' },
       },
       {
         name: 'IP Dst',
@@ -274,13 +280,13 @@ function ipMessage(target: Host, destinationIp: string): Message {
         highlight: true,
         description: {
           en: 'Destination IP address: the final destination, unchanged',
-          ja: '宛先の IP アドレス。最終的な宛先のまま変わらない',
+          ja: '宛先の IP アドレスです。最終的な宛先のまま変わりません',
         },
       },
       {
         name: 'TTL',
         value: '64',
-        description: { en: 'Time to live', ja: '生存時間（TTL）' },
+        description: { en: 'Time to live', ja: '生存時間（TTL）です' },
       },
     ]),
   }
@@ -309,11 +315,11 @@ function buildSteps(options: ArpOptions): readonly Step[] {
       description: internet
         ? {
             en: `The PC wants to send a packet to ${destinationIp}. ${destinationIp} AND 255.255.255.0 is 192.0.2.0, which is not the PC’s network (192.168.1.0/24), so the packet goes to the default gateway ${target.ip}. The next hop is the router.`,
-            ja: `PC は ${destinationIp} にパケットを送りたい。${destinationIp} と 255.255.255.0 の AND は 192.0.2.0 で、PC のネットワーク（192.168.1.0/24）ではないので、デフォルトゲートウェイ ${target.ip} に送る。ネクストホップはルーター。`,
+            ja: `PC は ${destinationIp} にパケットを送りたいと考えています。${destinationIp} と 255.255.255.0 の AND は 192.0.2.0 で、PC のネットワーク（192.168.1.0/24）ではないので、デフォルトゲートウェイ ${target.ip} に送ります。ネクストホップはルーターです。`,
           }
         : {
             en: `The PC wants to send a packet to ${destinationIp}. ${destinationIp} AND 255.255.255.0 is 192.168.1.0, the PC’s own network, so the packet can go directly to ${destinationIp}.`,
-            ja: `PC は ${destinationIp} にパケットを送りたい。${destinationIp} と 255.255.255.0 の AND は 192.168.1.0 で PC 自身のネットワークなので、${destinationIp} に直接送れる。`,
+            ja: `PC は ${destinationIp} にパケットを送りたいと考えています。${destinationIp} と 255.255.255.0 の AND は 192.168.1.0 で PC 自身のネットワークなので、${destinationIp} に直接送れます。`,
           },
       events: [
         set(PC, NEXT_HOP, target.ip),
@@ -333,7 +339,7 @@ function buildSteps(options: ArpOptions): readonly Step[] {
         },
         description: {
           en: `The ARP cache already has ${target.ip} → ${target.mac} from an earlier exchange, so no ARP request is needed. Old entries are removed after a while (RFC 1122 requires a way to flush stale entries, usually a timeout; the length depends on the OS).`,
-          ja: `ARP キャッシュには、前のやり取りで調べた ${target.ip} → ${target.mac} がすでにあるので、ARP の要求は要らない。古い行はしばらくすると消える（RFC 1122 は古い行を消す仕組みを求めている。多くは有効期限で、長さは OS による）。`,
+          ja: `ARP キャッシュには、前のやり取りで調べた ${target.ip} → ${target.mac} がすでにあるので、ARP の要求は要りません。古い行はしばらくすると消えます（RFC 1122 は古い行を消す仕組みを求めています。多くは有効期限で、長さは OS によります）。`,
         },
         events: [],
       },
@@ -350,7 +356,7 @@ function buildSteps(options: ArpOptions): readonly Step[] {
     },
     description: {
       en: `To put the packet in an Ethernet frame, the PC needs the MAC address of ${target.ip}. The ARP cache has no entry, so the PC keeps the packet waiting and asks with ARP.`,
-      ja: `パケットを Ethernet のフレームに入れるには、${target.ip} の MAC アドレスが要る。ARP キャッシュに行がないので、PC はパケットを待たせて ARP で尋ねる。`,
+      ja: `パケットを Ethernet のフレームに入れるには、${target.ip} の MAC アドレスが要ります。ARP キャッシュに行がないので、PC はパケットを待たせて ARP で尋ねます。`,
     },
     events: [set(PC, CACHE, table([[target.ip, '(incomplete)']]))],
   })
@@ -377,7 +383,7 @@ function buildSteps(options: ArpOptions): readonly Step[] {
     title: { en: 'The PC broadcasts an ARP request', ja: 'PC が ARP の要求をブロードキャストする' },
     description: {
       en: `The request goes to the broadcast MAC address ff:ff:ff:ff:ff:ff, so ${answered ? 'both the router and the other PC receive it' : 'every device on the LAN that is turned on receives it'}. ${bystander.id === PC2 ? 'The other PC' : 'The router'} is not the target (TPA is not its address), so it ignores the request and does not add the PC to its cache.${answered ? '' : ` ${target.id === ROUTER ? 'The router' : 'The other PC'} is turned off, so nobody answers.`}`,
-      ja: `要求はブロードキャストの MAC アドレス ff:ff:ff:ff:ff:ff 宛てなので、${answered ? 'ルーターと別の PC の両方に届く' : '電源の入っている LAN のすべての機器に届く'}。${bystander.id === PC2 ? '別の PC は' : 'ルーターは'}対象ではない（TPA が自分のアドレスではない）ので、要求を無視し、PC をキャッシュに加えない。${answered ? '' : `${target.id === ROUTER ? 'ルーターは' : '別の PC は'}電源が切れていて、誰も答えない。`}`,
+      ja: `要求はブロードキャストの MAC アドレス ff:ff:ff:ff:ff:ff 宛てなので、${answered ? 'ルーターと別の PC の両方に届きます' : '電源の入っている LAN のすべての機器に届きます'}。${bystander.id === PC2 ? '別の PC は' : 'ルーターは'}対象ではない（TPA が自分のアドレスではない）ので、要求を無視し、PC をキャッシュに加えません。${answered ? '' : `${target.id === ROUTER ? 'ルーターは' : '別の PC は'}電源が切れていて、誰も答えません。`}`,
     },
     events: requestEvents('', false),
   })
@@ -392,7 +398,7 @@ function buildSteps(options: ArpOptions): readonly Step[] {
         },
         description: {
           en: 'No reply came within one second, so the PC broadcasts the same request again. How many times and how often to retry is up to the OS; this example follows Linux (3 tries, 1 second apart).',
-          ja: '1 秒以内に応答がなかったので、PC は同じ要求をもう一度ブロードキャストする。再送の回数と間隔は OS が決める。この例は Linux にならう（1 秒おきに 3 回）。',
+          ja: '1 秒以内に応答がなかったので、PC は同じ要求をもう一度ブロードキャストします。再送の回数と間隔は OS が決めます。この例は Linux にならっています（1 秒おきに 3 回）。',
         },
         events: [
           { kind: 'timer', actorId: PC, name: 'ARP retry', durationMs: RETRY_MS },
@@ -405,7 +411,7 @@ function buildSteps(options: ArpOptions): readonly Step[] {
       title: { en: 'ARP fails: the packet is dropped', ja: 'ARP に失敗: パケットを捨てる' },
       description: {
         en: `One second after the third request, still without a reply, the PC gives up. It marks the entry as failed, drops the waiting packet, and the application gets an error such as “Destination Host Unreachable”.`,
-        ja: '3 回目の要求から 1 秒たっても応答がないので、PC はあきらめる。行を失敗として記録し、待たせていたパケットを捨てる。アプリケーションには「Destination Host Unreachable」などのエラーが返る。',
+        ja: '3 回目の要求から 1 秒たっても応答がないので、PC はあきらめます。行を失敗として記録し、待たせていたパケットを捨てます。アプリケーションには「Destination Host Unreachable」などのエラーが返ります。',
       },
       events: [
         { kind: 'timer', actorId: PC, name: 'ARP retry', durationMs: RETRY_MS },
@@ -425,7 +431,7 @@ function buildSteps(options: ArpOptions): readonly Step[] {
       },
       description: {
         en: `The request is for its own address, so it first adds the PC (${ADDRESSES.pc.ip} → ${ADDRESSES.pc.mac}) to its own cache — it will probably need to answer the PC soon — and then replies directly to the PC.`,
-        ja: `要求は自分のアドレス宛てなので、まず PC（${ADDRESSES.pc.ip} → ${ADDRESSES.pc.mac}）を自分のキャッシュに加え（すぐに PC に返事をすることになるため）、それから PC に直接答える。`,
+        ja: `要求は自分のアドレス宛てなので、まず PC（${ADDRESSES.pc.ip} → ${ADDRESSES.pc.mac}）を自分のキャッシュに加え（すぐに PC に返事をすることになるため）、それから PC に直接答えます。`,
       },
       events: [
         set(target.id, CACHE, table([[ADDRESSES.pc.ip, ADDRESSES.pc.mac]])),
@@ -437,7 +443,7 @@ function buildSteps(options: ArpOptions): readonly Step[] {
       title: { en: 'The PC stores the answer', ja: 'PC が答えを覚える' },
       description: {
         en: `The PC adds ${target.ip} → ${target.mac} to its ARP cache, so the next packets to the same next hop need no ARP.`,
-        ja: `PC は ${target.ip} → ${target.mac} を ARP キャッシュに加える。同じネクストホップへの次のパケットでは、ARP は要らない。`,
+        ja: `PC は ${target.ip} → ${target.mac} を ARP キャッシュに加えます。同じネクストホップへの次のパケットでは、ARP は要りません。`,
       },
       events: [set(PC, CACHE, known)],
     },
@@ -454,11 +460,11 @@ function sendStep(target: Host, destinationIp: string): Step {
       target.id === ROUTER
         ? {
             en: `The frame is addressed to the router’s MAC address, while the IP packet inside still says ${destinationIp}. The router will look at the IP header and send the packet on toward the server in a new frame.`,
-            ja: `フレームはルーターの MAC アドレス宛てで、中の IP パケットの宛先は ${destinationIp} のまま。ルーターは IP のヘッダーを見て、新しいフレームに入れてサーバーの方へ送る。`,
+            ja: `フレームはルーターの MAC アドレス宛てで、中の IP パケットの宛先は ${destinationIp} のままです。ルーターは IP のヘッダーを見て、新しいフレームに入れてサーバーの方へ送ります。`,
           }
         : {
             en: 'The frame is addressed to the other PC’s MAC address and arrives directly.',
-            ja: 'フレームは別の PC の MAC アドレス宛てで、直接届く。',
+            ja: 'フレームは別の PC の MAC アドレス宛てで、直接届きます。',
           },
     events: [send(ipMessage(target, destinationIp)), set(PC, PENDING, 'sent')],
   }
@@ -500,7 +506,7 @@ export const arpScenario: Scenario<ArpOptions> = {
       label: { en: 'The target device', ja: '対象の機器' },
       description: {
         en: 'Has no effect when the MAC address is cached.',
-        ja: 'MAC アドレスがキャッシュにあるときは影響しない。',
+        ja: 'MAC アドレスがキャッシュにあるときは影響しません。',
       },
       choices: [
         { value: 'ok', label: { en: 'Is on and answers', ja: '電源が入っていて答える' } },

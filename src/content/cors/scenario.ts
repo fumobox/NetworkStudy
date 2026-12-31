@@ -103,15 +103,15 @@ const send = (message: Message): StepEvent => ({ kind: 'message', message })
 
 const ORIGIN_TEXT: LocalizedText = {
   en: 'The origin (scheme, host and port) of the page that made the request. The browser adds it; the script cannot change it',
-  ja: '要求したページのオリジン（スキーム・ホスト・ポート）。ブラウザーが付け、スクリプトは変えられない',
+  ja: '要求したページのオリジン（スキーム・ホスト・ポート）です。ブラウザーが付け、スクリプトは変えられません',
 }
 const ACAO_TEXT: LocalizedText = {
   en: 'Which origin may read the response. The browser compares it with the page’s origin',
-  ja: 'どのオリジンが応答を読んでよいか。ブラウザーはページのオリジンと比べる',
+  ja: 'どのオリジンが応答を読んでよいかを示します。ブラウザーはページのオリジンと比べます',
 }
 const ACAC_TEXT: LocalizedText = {
   en: 'Allows the page to read responses to requests sent with cookies',
-  ja: 'Cookie 付きの要求への応答を、ページが読んでよいことを示す',
+  ja: 'Cookie 付きの要求への応答を、ページが読んでよいことを示します',
 }
 
 /** サーバーが CORS の応答に付けるヘッダー。notAllowed なら付けない */
@@ -124,7 +124,7 @@ function allowHeaders(policy: ServerPolicy): PacketField[] {
         highlight: true,
         description: {
           en: 'The server does not allow other origins, so it sends no CORS headers',
-          ja: 'サーバーはほかのオリジンを許していないので、CORS のヘッダーを付けない',
+          ja: 'サーバーはほかのオリジンを許していないので、CORS のヘッダーを付けません',
         },
       },
     ]
@@ -137,7 +137,7 @@ function allowHeaders(policy: ServerPolicy): PacketField[] {
         highlight: true,
         description: {
           en: 'Any origin may read the response, but only for requests without cookies',
-          ja: 'どのオリジンでも応答を読んでよい。ただし Cookie のない要求に限る',
+          ja: 'どのオリジンでも応答を読んでよいです。ただし Cookie のない要求に限ります',
         },
       },
     ]
@@ -159,7 +159,7 @@ function allowHeaders(policy: ServerPolicy): PacketField[] {
       value: 'Origin',
       description: {
         en: 'The answer depends on Origin, so caches must not reuse it for another origin',
-        ja: '応答が Origin によって変わるので、キャッシュはほかのオリジンに使い回してはいけない',
+        ja: '応答が Origin によって変わるので、キャッシュはほかのオリジンに使い回してはいけません',
       },
     },
   ]
@@ -193,11 +193,11 @@ function buildSteps(options: CorsOptions): readonly Step[] {
       description: post
         ? {
             en: 'application/json is not one of the Content-Type values allowed without a preflight',
-            ja: 'application/json は、プリフライトなしで送れる Content-Type ではない',
+            ja: 'application/json は、プリフライトなしで送れる Content-Type ではありません',
           }
         : {
             en: 'No extra headers: a GET like this can be sent without a preflight',
-            ja: '追加のヘッダーはない。このような GET はプリフライトなしで送れる',
+            ja: '追加のヘッダーはありません。このような GET はプリフライトなしで送れます',
           },
     },
     {
@@ -206,11 +206,11 @@ function buildSteps(options: CorsOptions): readonly Step[] {
       description: credentials
         ? {
             en: 'Send cookies for api.example.com even though it is another origin',
-            ja: '別のオリジンでも、api.example.com の Cookie を送る',
+            ja: '別のオリジンでも、api.example.com の Cookie を送ります',
           }
         : {
             en: 'Cookies are sent only to the page’s own origin, so none go to api.example.com',
-            ja: 'Cookie はページと同じオリジンにだけ送るので、api.example.com には送らない',
+            ja: 'Cookie はページと同じオリジンにだけ送るので、api.example.com には送りません',
           },
     },
   ]
@@ -228,11 +228,11 @@ function buildSteps(options: CorsOptions): readonly Step[] {
       description: post
         ? {
             en: `The page at ${PAGE_ORIGIN} wants to POST JSON to ${API_ORIGIN}. The host differs, so this is a cross-origin request. Because of the JSON Content-Type, the browser must ask the server first: a preflight.`,
-            ja: `${PAGE_ORIGIN} のページが、${API_ORIGIN} に JSON を POST したい。ホストが違うので、オリジンをまたぐ要求になる。Content-Type が JSON なので、ブラウザーは先にサーバーに尋ねる。これがプリフライト。`,
+            ja: `${PAGE_ORIGIN} のページが、${API_ORIGIN} に JSON を POST しようとしています。ホストが違うので、オリジンをまたぐ要求になります。Content-Type が JSON なので、ブラウザーは先にサーバーに尋ねます。これがプリフライトです。`,
           }
         : {
             en: `The page at ${PAGE_ORIGIN} wants to GET data from ${API_ORIGIN}, another origin. A plain GET with no extra headers can be sent without a preflight, but the browser will still check the response.`,
-            ja: `${PAGE_ORIGIN} のページが、別のオリジンの ${API_ORIGIN} からデータを GET したい。追加のヘッダーのない GET はプリフライトなしで送れるが、それでもブラウザーは応答を確かめる。`,
+            ja: `${PAGE_ORIGIN} のページが、別のオリジンの ${API_ORIGIN} からデータを GET しようとしています。追加のヘッダーのない GET はプリフライトなしで送れますが、それでもブラウザーは応答を確かめます。`,
           },
       events: [
         send({
@@ -257,7 +257,7 @@ function buildSteps(options: CorsOptions): readonly Step[] {
       },
       description: {
         en: `The CORS check failed, so the browser reports a network error. The script gets a TypeError and cannot see the status or the reason; the reason is only shown in the browser’s developer console.${atPreflight ? ` The ${method} itself was never sent.` : ' Note that the server did receive and handle the GET: CORS only stops the page from reading the response.'}`,
-        ja: `CORS のチェックに通らなかったので、ブラウザーはネットワークエラーとして扱う。スクリプトには TypeError が返るだけで、ステータスも理由もわからない。理由はブラウザーの開発者ツールのコンソールにだけ出る。${atPreflight ? `${method} そのものは送られていない。` : 'サーバーは GET を受け取って処理していることに注意。CORS が止めるのは、ページが応答を読むことだけ。'}`,
+        ja: `CORS のチェックに通らなかったので、ブラウザーはネットワークエラーとして扱います。スクリプトには TypeError が返るだけで、ステータスも理由もわかりません。理由はブラウザーの開発者ツールのコンソールにだけ出ます。${atPreflight ? `${method} そのものは送られていません。` : 'サーバーは GET を受け取って処理していることに注意してください。CORS が止めるのは、ページが応答を読むことだけです。'}`,
       },
       events: [
         send({
@@ -277,11 +277,11 @@ function buildSteps(options: CorsOptions): readonly Step[] {
     failure === '* with credentials'
       ? {
           en: 'The request is sent with cookies, but the server answered Access-Control-Allow-Origin: *. With credentials, * is not accepted: the server must name the origin and send Access-Control-Allow-Credentials: true. The check fails.',
-          ja: '要求は Cookie 付きなのに、サーバーは Access-Control-Allow-Origin: * を返した。資格情報付きの要求では * は認められず、オリジンを名指しして Access-Control-Allow-Credentials: true を付ける必要がある。チェックに通らない。',
+          ja: '要求は Cookie 付きなのに、サーバーは Access-Control-Allow-Origin: * を返しました。資格情報付きの要求では * は認められず、オリジンを名指しして Access-Control-Allow-Credentials: true を付ける必要があります。チェックに通りません。',
         }
       : {
           en: 'The response has no Access-Control-Allow-Origin, so nothing allows the page’s origin to read it. The check fails.',
-          ja: '応答に Access-Control-Allow-Origin がないので、ページのオリジンに読むことを許すものがない。チェックに通らない。',
+          ja: '応答に Access-Control-Allow-Origin がないので、ページのオリジンに読むことを許すものがありません。チェックに通りません。',
         }
 
   if (post) {
@@ -295,7 +295,7 @@ function buildSteps(options: CorsOptions): readonly Step[] {
         highlight: true,
         description: {
           en: 'The method the page wants to use',
-          ja: 'ページが使いたいメソッド',
+          ja: 'ページが使いたいメソッドです',
         },
       },
       {
@@ -304,7 +304,7 @@ function buildSteps(options: CorsOptions): readonly Step[] {
         highlight: true,
         description: {
           en: 'The headers the page wants to send that need permission (lower case)',
-          ja: 'ページが送りたい、許可の要るヘッダー（小文字）',
+          ja: 'ページが送りたい、許可の要るヘッダー（小文字）です',
         },
       },
     ]
@@ -314,7 +314,7 @@ function buildSteps(options: CorsOptions): readonly Step[] {
         value: '(not sent)',
         description: {
           en: 'A preflight never carries cookies, even when the actual request will',
-          ja: '本番の要求が Cookie 付きでも、プリフライトには Cookie を付けない',
+          ja: '本番の要求が Cookie 付きでも、プリフライトには Cookie を付けません',
         },
       })
     }
@@ -326,7 +326,7 @@ function buildSteps(options: CorsOptions): readonly Step[] {
       },
       description: {
         en: 'Before sending the POST, the browser asks the server whether this origin may use POST with a Content-Type header. The request has no body; the page’s script cannot see or change it.',
-        ja: 'POST を送る前に、このオリジンが Content-Type ヘッダー付きの POST を使ってよいかをサーバーに尋ねる。本文はなく、ページのスクリプトからは見えないし変えられない。',
+        ja: 'POST を送る前に、このオリジンが Content-Type ヘッダー付きの POST を使ってよいかをサーバーに尋ねます。本文はなく、ページのスクリプトからは見えないし変えられません。',
       },
       events: [
         send({
@@ -354,7 +354,7 @@ function buildSteps(options: CorsOptions): readonly Step[] {
           value: MAX_AGE,
           description: {
             en: 'The browser may reuse this answer for 600 seconds without another preflight',
-            ja: 'ブラウザーは 600 秒のあいだ、プリフライトなしでこの答えを使い回してよい',
+            ja: 'ブラウザーは 600 秒のあいだ、プリフライトなしでこの答えを使い回してよいです',
           },
         },
       )
@@ -369,7 +369,7 @@ function buildSteps(options: CorsOptions): readonly Step[] {
         failure === null
           ? {
               en: `The answer allows ${serverPolicy === 'wildcard' ? 'any origin (*)' : 'the page’s origin'}, POST and Content-Type. The browser remembers it in the preflight cache for 600 seconds and goes on to send the real request.`,
-              ja: `答えは、${serverPolicy === 'wildcard' ? 'すべてのオリジン（*）' : 'ページのオリジン'}と POST と Content-Type を許している。ブラウザーはそれを 600 秒のあいだプリフライトのキャッシュに覚え、本番の要求を送る。`,
+              ja: `答えは、${serverPolicy === 'wildcard' ? 'すべてのオリジン（*）' : 'ページのオリジン'}と POST と Content-Type を許しています。ブラウザーはそれを 600 秒のあいだプリフライトのキャッシュに覚え、本番の要求を送ります。`,
             }
           : failureText,
       events: [
@@ -413,7 +413,7 @@ function buildSteps(options: CorsOptions): readonly Step[] {
       highlight: true,
       description: {
         en: 'Sent because the page asked for credentials: include',
-        ja: 'ページが credentials: include を指定したので付く',
+        ja: 'ページが credentials: include を指定したので付きます',
       },
     })
   }
@@ -427,11 +427,11 @@ function buildSteps(options: CorsOptions): readonly Step[] {
     description: post
       ? {
           en: 'Now the real POST goes out, again with Origin. The server creates the item.',
-          ja: 'ここで本番の POST を送る。これにも Origin が付く。サーバーは項目を作る。',
+          ja: 'ここで本番の POST を送ります。これにも Origin が付きます。サーバーは項目を作ります。',
         }
       : {
           en: 'The GET goes straight to the server with an Origin header. The server handles it like any other request.',
-          ja: 'GET は Origin ヘッダーを付けて、そのままサーバーに届く。サーバーはほかの要求と同じように処理する。',
+          ja: 'GET は Origin ヘッダーを付けて、そのままサーバーに届きます。サーバーはほかの要求と同じように処理します。',
         },
     events: [
       send({
@@ -457,7 +457,7 @@ function buildSteps(options: CorsOptions): readonly Step[] {
       failure === null
         ? {
             en: `The response carries Access-Control-Allow-Origin${serverPolicy === 'wildcard' ? ': *, and the request had no cookies' : ` naming ${PAGE_ORIGIN}${credentials ? ', and Access-Control-Allow-Credentials: true for the cookies' : ''}`}. The browser lets the page read it.`,
-            ja: `応答には Access-Control-Allow-Origin が付いている（${serverPolicy === 'wildcard' ? '* で、要求に Cookie はない' : `${PAGE_ORIGIN} を名指ししている${credentials ? '。Cookie のために Access-Control-Allow-Credentials: true もある' : ''}`}）。ブラウザーはページに応答を読ませる。`,
+            ja: `応答には Access-Control-Allow-Origin が付いています（${serverPolicy === 'wildcard' ? '* で、要求に Cookie はありません' : `${PAGE_ORIGIN} を名指ししています${credentials ? '。Cookie のために Access-Control-Allow-Credentials: true もあります' : ''}`}）。ブラウザーはページに応答を読ませます。`,
           }
         : failureText,
     events: [
@@ -487,7 +487,7 @@ function buildSteps(options: CorsOptions): readonly Step[] {
     title: { en: 'The script gets the response', ja: 'スクリプトが応答を受け取る' },
     description: {
       en: 'fetch() resolves with the response, and the script can read the JSON body.',
-      ja: 'fetch() が応答で完了し、スクリプトは JSON の本文を読める。',
+      ja: 'fetch() が応答で完了し、スクリプトは JSON の本文を読めます。',
     },
     events: [
       send({

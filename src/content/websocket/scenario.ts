@@ -166,27 +166,27 @@ const timer = (name: string, durationMs: number): StepEvent => ({
 const TEXT = {
   fin: {
     en: 'FIN = 1: the last (or only) frame of the message. FIN = 0: more frames of this message follow',
-    ja: 'FIN = 1: メッセージの最後の（または唯一の）フレーム。FIN = 0: このメッセージのフレームがまだ続く',
+    ja: 'FIN = 1 はメッセージの最後の（または唯一の）フレーム、FIN = 0 はこのメッセージのフレームがまだ続くことを表します',
   },
   opcode: {
     en: '0x0 continuation, 0x1 text, 0x2 binary, 0x8 close, 0x9 ping, 0xA pong',
-    ja: '0x0 継続、0x1 テキスト、0x2 バイナリー、0x8 Close、0x9 Ping、0xA Pong',
+    ja: '0x0 継続、0x1 テキスト、0x2 バイナリー、0x8 Close、0x9 Ping、0xA Pong を表します',
   },
   masked: {
     en: 'MASK = 1: every frame from the client is masked, even over TLS, so that a script cannot choose the exact bytes on the wire, which a proxy that does not understand WebSocket could mistake for HTTP and use to poison its cache. Masking is not encryption: the key is in the frame',
-    ja: 'MASK = 1: クライアントからのフレームは、TLS の上でもすべてマスクする。スクリプトが通信路のバイト列を思いどおりに作れると、WebSocket を知らないプロキシが HTTP と取り違えて、キャッシュを汚しうるため。マスクは暗号化ではない。キーはフレームの中にある',
+    ja: 'MASK = 1 です。クライアントからのフレームは、TLS の上でもすべてマスクします。スクリプトが通信路のバイト列を思いどおりに作れると、WebSocket を知らないプロキシが HTTP と取り違えて、キャッシュを汚しうるためです。マスクは暗号化ではありません。キーはフレームの中にあります',
   },
   unmasked: {
     en: 'MASK = 0: frames from the server are never masked',
-    ja: 'MASK = 0: サーバーからのフレームはマスクしない',
+    ja: 'MASK = 0 です。サーバーからのフレームはマスクしません',
   },
   maskingKey: {
     en: 'A new 4-byte key for every frame. Byte i of the payload is XORed with byte i mod 4 of the key',
-    ja: 'フレームごとに新しい 4 バイトのキー。ペイロードの i 番目のバイトを、キーの i mod 4 番目のバイトと XOR する',
+    ja: 'フレームごとに新しい 4 バイトのキーを使います。ペイロードの i 番目のバイトを、キーの i mod 4 番目のバイトと XOR します',
   },
   length: {
     en: '0–125: the length itself. 126: the next 2 bytes hold it. 127: the next 8 bytes hold it. The shortest form must be used',
-    ja: '0〜125: その値が長さ。126: 次の 2 バイトが長さ。127: 次の 8 バイトが長さ。いちばん短い表し方を使う',
+    ja: '0〜125 はその値が長さ、126 は次の 2 バイトが長さ、127 は次の 8 バイトが長さを表します。いちばん短い表し方を使います',
   },
 } satisfies Record<string, LocalizedText>
 
@@ -262,7 +262,7 @@ function tcpFin(id: string, from: ActorId, status: Message['status'] = 'delivere
     status,
     description: {
       en: 'A TCP segment with the FIN flag, not a WebSocket frame. The ACKs are left out (see the TCP closing theme).',
-      ja: 'FIN フラグの立った TCP のセグメントで、WebSocket のフレームではない。ACK は省いている（TCP の接続の終了のテーマを参照）。',
+      ja: 'FIN フラグの立った TCP のセグメントで、WebSocket のフレームではありません。ACK は省いています（TCP の接続の終了のテーマを参照してください）。',
     },
     fields: [{ name: 'TCP flags', value: 'FIN, ACK' }],
   }
@@ -303,7 +303,7 @@ function handshakeSteps(badAccept: boolean): Step[] {
       },
       description: {
         en: 'The page calls new WebSocket("wss://chat.example.com/chat"). The browser sends an ordinary HTTP/1.1 GET with Upgrade: websocket and Connection: Upgrade, a random key, version 13, and the page’s Origin. Cookies for chat.example.com are sent too. There is no same-origin check and no CORS: the server has to check Origin itself.',
-        ja: 'ページが new WebSocket("wss://chat.example.com/chat") を呼ぶ。ブラウザーは、Upgrade: websocket と Connection: Upgrade、乱数のキー、版の 13、ページの Origin を付けた、ふつうの HTTP/1.1 の GET を送る。chat.example.com の Cookie も送る。同一オリジンの確認も CORS もないので、Origin はサーバーが自分で確かめる。',
+        ja: 'ページが new WebSocket("wss://chat.example.com/chat") を呼びます。ブラウザーは、Upgrade: websocket と Connection: Upgrade、乱数のキー、版の 13、ページの Origin を付けた、ふつうの HTTP/1.1 の GET を送ります。chat.example.com の Cookie も送ります。同一オリジンの確認も CORS もないので、Origin はサーバーが自分で確かめます。',
       },
       events: [
         send({
@@ -321,7 +321,7 @@ function handshakeSteps(badAccept: boolean): Step[] {
               highlight: true,
               description: {
                 en: 'The protocol to switch to',
-                ja: '切り替えたいプロトコル',
+                ja: '切り替えたいプロトコルです',
               },
             },
             {
@@ -329,7 +329,7 @@ function handshakeSteps(badAccept: boolean): Step[] {
               value: 'Upgrade',
               description: {
                 en: 'Upgrade is a hop-by-hop header, so it must be listed in Connection',
-                ja: 'Upgrade は区間ごとのヘッダーなので、Connection に並べなければならない',
+                ja: 'Upgrade は区間ごとのヘッダーなので、Connection に並べなければなりません',
               },
             },
             {
@@ -338,7 +338,7 @@ function handshakeSteps(badAccept: boolean): Step[] {
               highlight: true,
               description: {
                 en: 'Base64 of 16 random bytes, new for every connection (this page uses the example from RFC 6455)',
-                ja: '16 バイトの乱数の base64 で、接続ごとに新しくする（このページでは RFC 6455 の例を使う）',
+                ja: '16 バイトの乱数の base64 で、接続ごとに新しくします（このページでは RFC 6455 の例を使います）',
               },
             },
             { name: 'Sec-WebSocket-Version', value: '13' },
@@ -347,7 +347,7 @@ function handshakeSteps(badAccept: boolean): Step[] {
               value: ORIGIN_VALUE,
               description: {
                 en: 'The page that opened the connection. Browsers must send it; other clients can write anything',
-                ja: '接続を開いたページ。ブラウザーは必ず送る。ブラウザー以外のクライアントは何でも書ける',
+                ja: '接続を開いたページです。ブラウザーは必ず送ります。ブラウザー以外のクライアントは何でも書けます',
               },
             },
             { name: 'Cookie', value: 'session=…' },
@@ -369,11 +369,11 @@ function handshakeSteps(badAccept: boolean): Step[] {
       description: badAccept
         ? {
             en: 'The server forgot to append the GUID, so its Accept value is the hash of the key alone. The server thinks the connection is open. The browser computes the value itself, and it does not match: the browser must fail the connection.',
-            ja: 'サーバーは GUID を付け忘れたので、Accept の値はキーだけのハッシュになった。サーバーは接続が開いたと思っている。ブラウザーも自分で値を計算するが、一致しない。ブラウザーは接続を失敗にしなければならない。',
+            ja: 'サーバーは GUID を付け忘れたので、Accept の値はキーだけのハッシュになりました。サーバーは接続が開いたと思っています。ブラウザーも自分で値を計算しますが、一致しません。ブラウザーは接続を失敗にしなければなりません。',
           }
         : {
             en: 'The server accepts the Origin, appends the fixed GUID to the key as a string (it does not decode it), takes the SHA-1 hash and encodes it in base64. The browser does the same and compares: they match, so the connection is open. The value only proves that the server understood a WebSocket handshake; it is not authentication, and SHA-1’s security does not matter here. 101 is the only status that means success.',
-            ja: 'サーバーは Origin を認め、キーに決まった GUID を文字列のままつなげ（base64 を戻さない）、SHA-1 のハッシュを取って base64 にする。ブラウザーも同じ計算をして比べる。一致するので接続が開く。この値は、サーバーが WebSocket のハンドシェイクを理解したことを示すだけで、認証ではない。SHA-1 の安全性もここでは関係ない。成功を表すのは 101 だけ。',
+            ja: 'サーバーは Origin を認め、キーに決まった GUID を文字列のままつなげ（base64 を戻しません）、SHA-1 のハッシュを取って base64 にします。ブラウザーも同じ計算をして比べます。一致するので接続が開きます。この値は、サーバーが WebSocket のハンドシェイクを理解したことを示すだけで、認証ではありません。SHA-1 の安全性もここでは関係ありません。成功を表すのは 101 だけです。',
           },
       events: [
         send({
@@ -392,7 +392,7 @@ function handshakeSteps(badAccept: boolean): Step[] {
               highlight: true,
               description: {
                 en: 'base64(SHA-1(key + 258EAFA5-E914-47DA-95CA-C5AB0DC85B11))',
-                ja: 'base64(SHA-1(キー + 258EAFA5-E914-47DA-95CA-C5AB0DC85B11))',
+                ja: 'base64(SHA-1(キー + 258EAFA5-E914-47DA-95CA-C5AB0DC85B11)) の計算結果です。',
               },
             },
           ],
@@ -422,7 +422,7 @@ function failStep(): Step {
     },
     description: {
       en: 'Because the connection was never established, the browser does not send a Close frame; it just closes TCP. readyState goes straight from CONNECTING to CLOSED, and the page gets an error event and then a close event with code 1006 (closed abnormally). For security, the browser does not tell the script why; only the developer console shows it. The server learns nothing except that TCP was closed.',
-      ja: '接続は一度も確立していないので、ブラウザーは Close フレームを送らず、TCP を閉じるだけ。readyState は CONNECTING からそのまま CLOSED になり、ページには error、続いてコード 1006（異常な終了）の close のイベントが届く。安全のため、ブラウザーはスクリプトに理由を伝えない。開発者ツールのコンソールにだけ出る。サーバーにわかるのは、TCP が閉じたことだけ。',
+      ja: '接続は一度も確立していないので、ブラウザーは Close フレームを送らず、TCP を閉じるだけです。readyState は CONNECTING からそのまま CLOSED になり、ページには error、続いてコード 1006（異常な終了）の close のイベントが届きます。安全のため、ブラウザーはスクリプトに理由を伝えません。開発者ツールのコンソールにだけ出ます。サーバーにわかるのは、TCP が閉じたことだけです。',
     },
     events: [
       send(tcpFin('fail-fin-browser', BROWSER)),
@@ -447,7 +447,7 @@ function messageSteps(fragment: boolean): Step[] {
       },
       description: {
         en: 'ws.send("Hello") becomes one text frame: FIN = 1, opcode 0x1, MASK = 1 and a length of 5 in the second byte (0x85 = mask bit + 5), then the 4-byte masking key and the masked payload. These are exactly the bytes of the example in RFC 6455.',
-        ja: 'ws.send("Hello") は 1 つのテキストフレームになる。FIN = 1、opcode 0x1、2 バイト目に MASK = 1 と長さ 5（0x85 = マスクのビット + 5）、続いて 4 バイトのマスクキーと、マスクしたペイロード。RFC 6455 の例とまったく同じバイト列。',
+        ja: 'ws.send("Hello") は 1 つのテキストフレームになります。FIN = 1、opcode 0x1、2 バイト目に MASK = 1 と長さ 5（0x85 = マスクのビット + 5）、続いて 4 バイトのマスクキーと、マスクしたペイロードが入ります。RFC 6455 の例とまったく同じバイト列です。',
       },
       events: [
         send(
@@ -473,7 +473,7 @@ function messageSteps(fragment: boolean): Step[] {
       },
       description: {
         en: 'Once the connection is open, either side can send at any time. The server pushes a chat message without being asked: something plain HTTP can only imitate with polling. Frames from the server are not masked, so the header is just 2 bytes.',
-        ja: '接続が開いたら、どちらの側もいつでも送れる。サーバーは頼まれずにチャットのメッセージを送る。ふつうの HTTP では、ポーリングでまねるしかない。サーバーからのフレームはマスクしないので、ヘッダーは 2 バイトだけ。',
+        ja: '接続が開いたら、どちらの側もいつでも送れます。サーバーは頼まれずにチャットのメッセージを送ります。ふつうの HTTP では、ポーリングでまねるしかありません。サーバーからのフレームはマスクしないので、ヘッダーは 2 バイトだけです。',
       },
       events: [
         send(
@@ -501,7 +501,7 @@ function messageSteps(fragment: boolean): Step[] {
       },
       description: {
         en: 'The photo is a binary frame (opcode 0x2). 100,000 does not fit in 7 bits or in 16 bits, so the length byte is 127 and the next 8 bytes hold the real length. The page gets one message event with a Blob (the default binaryType).',
-        ja: '写真はバイナリーのフレーム（opcode 0x2）。100,000 は 7 ビットにも 16 ビットにも入らないので、長さのバイトは 127 で、次の 8 バイトに本当の長さが入る。ページには、Blob（binaryType の既定）の message のイベントが 1 回届く。',
+        ja: '写真はバイナリーのフレーム（opcode 0x2）です。100,000 は 7 ビットにも 16 ビットにも入らないので、長さのバイトは 127 で、次の 8 バイトに本当の長さが入ります。ページには、Blob（binaryType の既定）の message のイベントが 1 回届きます。',
       },
       events: [
         send(
@@ -545,16 +545,16 @@ function messageSteps(fragment: boolean): Step[] {
         i === 0
           ? {
               en: 'The server sends the photo as it reads it, in pieces. The first frame carries the real opcode (0x2 binary) with FIN = 0. 40,000 fits in 16 bits, so the length byte is 126 and the next 2 bytes hold it. The page gets nothing yet.',
-              ja: 'サーバーは写真を読みながら、分けて送る。最初のフレームは本当の opcode（0x2 バイナリー）で、FIN = 0。40,000 は 16 ビットに入るので、長さのバイトは 126 で、次の 2 バイトに長さが入る。ページにはまだ何も届かない。',
+              ja: 'サーバーは写真を読みながら、分けて送ります。最初のフレームは本当の opcode（0x2 バイナリー）で、FIN = 0 です。40,000 は 16 ビットに入るので、長さのバイトは 126 で、次の 2 バイトに長さが入ります。ページにはまだ何も届きません。',
             }
           : last
             ? {
                 en: 'The last piece has FIN = 1. Only now does the browser put the pieces together and fire a single message event. Fragments of different messages are never interleaved, but a control frame such as Ping may come between them.',
-                ja: '最後の部分は FIN = 1。ここで初めてブラウザーは部分を組み立て、message のイベントを 1 回だけ出す。別のメッセージのフラグメントが混ざることはないが、Ping のような制御フレームは間に入ってよい。',
+                ja: '最後の部分は FIN = 1 です。ここで初めてブラウザーは部分を組み立て、message のイベントを 1 回だけ出します。別のメッセージのフラグメントが混ざることはありませんが、Ping のような制御フレームは間に入ってよいことになっています。',
               }
             : {
                 en: 'The next piece is a continuation frame: opcode 0x0, FIN = 0. The browser keeps collecting.',
-                ja: '次の部分は継続フレーム。opcode 0x0、FIN = 0。ブラウザーは集め続ける。',
+                ja: '次の部分は継続フレームで、opcode 0x0、FIN = 0 です。ブラウザーは集め続けます。',
               },
       events: [
         send(
@@ -597,11 +597,11 @@ function pingStep(lost: boolean): Step {
     description: lost
       ? {
           en: 'The browser’s Wi-Fi went out of range. Nothing tells either side: TCP only notices when it tries to send. The server’s Ping is lost on the way.',
-          ja: 'ブラウザーの Wi-Fi が届かなくなった。どちらの側にも知らせは来ない。TCP は送ろうとしたときにしか気づかない。サーバーの Ping は途中で失われる。',
+          ja: 'ブラウザーの Wi-Fi が届かなくなりました。どちらの側にも知らせは来ません。TCP は送ろうとしたときにしか気づきません。サーバーの Ping は途中で失われます。',
         }
       : {
           en: 'The connection has been quiet for 30 seconds, so the server sends a Ping (a control frame, opcode 0x9) with a short payload. Control frames carry at most 125 bytes and are never fragmented. The interval is up to the application; RFC 6455 does not set one.',
-          ja: '接続が 30 秒黙っていたので、サーバーは短いペイロードの Ping（制御フレーム、opcode 0x9）を送る。制御フレームは 125 バイト以下で、分割しない。間隔はアプリケーションが決める。RFC 6455 は決めていない。',
+          ja: '接続が 30 秒黙っていたので、サーバーは短いペイロードの Ping（制御フレーム、opcode 0x9）を送ります。制御フレームは 125 バイト以下で、分割しません。間隔はアプリケーションが決めます。RFC 6455 は決めていません。',
         },
     events: [
       timer('Ping interval', PING_INTERVAL_MS),
@@ -629,7 +629,7 @@ function pongStep(): Step {
     title: { en: 'The browser answers by itself: Pong', ja: 'ブラウザーが自動で答える: Pong' },
     description: {
       en: 'The browser answers the Ping with a Pong carrying the same payload, masked like every frame it sends. The page is not involved and sees no event: the WebSocket API in browsers cannot send or observe Ping and Pong.',
-      ja: 'ブラウザーは Ping に、同じペイロードの Pong で答える。送るフレームはどれも同じくマスクする。ページはかかわらず、イベントも届かない。ブラウザーの WebSocket の API では、Ping と Pong を送ることも見ることもできない。',
+      ja: 'ブラウザーは Ping に、同じペイロードの Pong で答えます。送るフレームはどれも同じくマスクします。ページはかかわらず、イベントも届きません。ブラウザーの WebSocket の API では、Ping と Pong を送ることも見ることもできません。',
     },
     events: [
       send(
@@ -659,7 +659,7 @@ function pongTimeoutStep(): Step {
     },
     description: {
       en: 'No Pong arrives within 10 seconds (the timeout is the application’s choice). The server decides the connection is dead and closes it without a Close frame, since the browser probably cannot receive one; for the server the result is 1006. The browser still shows OPEN: nothing reached it. It only finds out when it next sends something and TCP gives up after retransmitting, or when the OS reports the network change, then fails the connection (error, then close with 1006), and the page should reconnect.',
-      ja: '10 秒待っても Pong が来ない（待ち時間はアプリケーションが決める）。サーバーは接続が切れたと判断し、ブラウザーは受け取れないだろうから、Close フレームなしで閉じる。サーバーにとっての結果は 1006。ブラウザーは OPEN のまま。何も届いていないから。次に何かを送って TCP が再送の末にあきらめるか、OS がネットワークの変化を知らせたときに初めて接続を失敗にし（error、続いて 1006 の close）、ページはつなぎ直すべき。',
+      ja: '10 秒待っても Pong が来ません（待ち時間はアプリケーションが決めます）。サーバーは接続が切れたと判断し、ブラウザーは受け取れないだろうから、Close フレームなしで閉じます。サーバーにとっての結果は 1006 です。ブラウザーは OPEN のままです。何も届いていないからです。次に何かを送って TCP が再送の末にあきらめるか、OS がネットワークの変化を知らせたときに初めて接続を失敗にし（error、続いて 1006 の close）、ページはつなぎ直すべきです。',
     },
     events: [
       timer('Pong timeout', PONG_TIMEOUT_MS),
@@ -683,7 +683,7 @@ function closeSteps(): Step[] {
       },
       description: {
         en: 'The user leaves the chat and the page calls ws.close(1000). The browser sends a Close frame (opcode 0x8) whose payload is the 2-byte status code 1000, normal closure. After sending Close it sends no more data. (A page may only use 1000 or 3000–4999; close() with no code sends a Close with no body.)',
-        ja: 'ユーザーがチャットを離れ、ページが ws.close(1000) を呼ぶ。ブラウザーは、ペイロードが 2 バイトのステータスコード 1000（正常な終了）の Close フレーム（opcode 0x8）を送る。Close を送った後は、もうデータを送らない（ページが使えるのは 1000 か 3000〜4999 だけ。コードなしの close() は、本文のない Close を送る）。',
+        ja: 'ユーザーがチャットを離れ、ページが ws.close(1000) を呼びます。ブラウザーは、ペイロードが 2 バイトのステータスコード 1000（正常な終了）の Close フレーム（opcode 0x8）を送ります。Close を送った後は、もうデータを送りません（ページが使えるのは 1000 か 3000〜4999 だけです。コードなしの close() は、本文のない Close を送ります）。',
       },
       events: [
         send(
@@ -708,7 +708,7 @@ function closeSteps(): Step[] {
       title: { en: 'The server answers: Close 1000', ja: 'サーバーが答える: Close 1000' },
       description: {
         en: 'The server answers with its own Close, echoing the code 1000. It has now both sent and received a Close, so it considers the WebSocket connection closed and must close the TCP connection right away (its state shows CLOSING until TCP is closed).',
-        ja: 'サーバーは、コード 1000 をそのまま返す自分の Close で答える。これで Close を送りも受け取りもしたので、サーバーは WebSocket の接続が閉じたとみなし、すぐに TCP の接続を閉じなければならない（TCP を閉じるまで、状態は CLOSING のまま）。',
+        ja: 'サーバーは、コード 1000 をそのまま返す自分の Close で答えます。これで Close を送りも受け取りもしたので、サーバーは WebSocket の接続が閉じたとみなし、すぐに TCP の接続を閉じなければなりません（TCP を閉じるまで、状態は CLOSING のままです）。',
       },
       events: [
         send(
@@ -733,7 +733,7 @@ function closeSteps(): Step[] {
       },
       description: {
         en: 'The server sends the first TCP FIN, so it is the server that waits in TIME-WAIT, not the browser. The browser answers with its own FIN. The page gets a close event with code 1000 and wasClean true. Codes such as 1005, 1006 and 1015 are never sent in a Close frame; they only describe what happened locally.',
-        ja: 'サーバーが最初の TCP の FIN を送るので、TIME-WAIT で待つのはブラウザーではなくサーバー。ブラウザーは自分の FIN で答える。ページには、コード 1000、wasClean が true の close のイベントが届く。1005、1006、1015 のようなコードは Close フレームで送らない。手元で起きたことを表すだけ。',
+        ja: 'サーバーが最初の TCP の FIN を送るので、TIME-WAIT で待つのはブラウザーではなくサーバーです。ブラウザーは自分の FIN で答えます。ページには、コード 1000、wasClean が true の close のイベントが届きます。1005、1006、1015 のようなコードは Close フレームで送りません。手元で起きたことを表すだけです。',
       },
       events: [
         send(tcpFin('close-fin-server', SERVER)),
@@ -790,7 +790,7 @@ export const webSocketScenario: Scenario<WebSocketOptions> = {
       label: { en: 'Send the photo in fragments', ja: '写真をフラグメントに分けて送る' },
       description: {
         en: 'Has no effect when the handshake fails.',
-        ja: 'ハンドシェイクが失敗するときは影響しない。',
+        ja: 'ハンドシェイクが失敗するときは影響しません。',
       },
       defaultValue: false,
     },

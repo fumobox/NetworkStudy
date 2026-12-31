@@ -137,21 +137,27 @@ const SOA_ROW: Row = [
 
 const AUTHORITATIVE_FLAGS: LocalizedText = {
   en: 'QR: a response. AA: the answer comes from the server responsible for example.com.',
-  ja: 'QR: 応答。AA: example.com を担当するサーバーからの答えである。',
+  ja: 'QR: 応答です。AA: example.com を担当するサーバーからの答えです。',
 }
 
 const TEXT = {
-  udpPort: { en: 'DNS usually uses UDP port 53', ja: 'DNS はふつう UDP の 53 番ポートを使う' },
-  ipDst: { en: 'The address of the server being asked', ja: '問い合わせるサーバーのアドレス' },
+  udpPort: {
+    en: 'DNS usually uses UDP port 53',
+    ja: 'DNS はふつう UDP の 53 番ポートを使います。',
+  },
+  ipDst: {
+    en: 'The address of the server being asked',
+    ja: '問い合わせるサーバーのアドレスです。',
+  },
   ipSrc: {
     en: 'The address of the server that answers. The receiver accepts a response only from the address it sent the query to',
-    ja: '答えるサーバーのアドレス。受け取る側は、問い合わせを送ったアドレスからの応答だけを受け入れる',
+    ja: '答えるサーバーのアドレスです。受け取る側は、問い合わせを送ったアドレスからの応答だけを受け入れます。',
   },
   id: {
     en: 'Chosen by the sender. The response carries the same ID so the sender can match it. Real resolvers pick hard-to-guess random IDs; this page uses readable values.',
-    ja: '送信側が選ぶ番号。応答にも同じ ID が入り、送信側はそれで問い合わせと対応づける。実際のリゾルバーは推測されにくい乱数にするが、ここでは読みやすい値にしている。',
+    ja: '送信側が選ぶ番号です。応答にも同じ ID が入り、送信側はそれで問い合わせと対応づけます。実際のリゾルバーは推測されにくい乱数にしますが、ここでは読みやすい値にしています。',
   },
-  question: { en: 'The name and type being asked for', ja: '問い合わせる名前とタイプ' },
+  question: { en: 'The name and type being asked for', ja: '問い合わせる名前とタイプです。' },
 } satisfies Record<string, LocalizedText>
 
 const set = (actorId: ActorId, key: StateKey, value: string | StateTable): StepEvent => ({
@@ -210,11 +216,11 @@ function query(options: {
         description: options.recursive
           ? {
               en: 'RD (recursion desired): “please resolve it all the way for me”',
-              ja: 'RD（再帰要求）: 「最後まで解決してほしい」という依頼',
+              ja: 'RD（再帰要求）: 「最後まで解決してほしい」という依頼です。',
             }
           : {
               en: 'No RD: the resolver asks iteratively and follows referrals itself',
-              ja: 'RD なし: リゾルバーは反復問い合わせをし、委任を自分でたどる',
+              ja: 'RD なし: リゾルバーは反復問い合わせをし、委任を自分でたどります。',
             },
       },
       {
@@ -232,8 +238,11 @@ function query(options: {
     label: `Query A ${options.qname}`,
     status: options.lost === true ? 'lost' : 'delivered',
     description: options.recursive
-      ? { en: 'A recursive query to the resolver.', ja: 'リゾルバーへの再帰問い合わせ。' }
-      : { en: 'An iterative query to a name server.', ja: 'ネームサーバーへの反復問い合わせ。' },
+      ? { en: 'A recursive query to the resolver.', ja: 'リゾルバーへの再帰問い合わせです。' }
+      : {
+          en: 'An iterative query to a name server.',
+          ja: 'ネームサーバーへの反復問い合わせです。',
+        },
     fields,
   }
 }
@@ -297,16 +306,19 @@ function response(options: {
             options.rcode === 'NXDOMAIN'
               ? {
                   en: 'Name error: the name does not exist',
-                  ja: '名前のエラー: その名前は存在しない',
+                  ja: '名前のエラー: その名前は存在しません。',
                 }
-              : { en: 'No error', ja: 'エラーなし' },
+              : { en: 'No error', ja: 'エラーなしです。' },
         },
         { name: 'Question', value: `${options.qname} IN A`, description: TEXT.question },
         {
           name: 'Answer',
           value: records(options.answer),
           highlight: options.answer !== undefined && options.answer.length > 0,
-          description: { en: 'Records that answer the question', ja: '質問への答えになるレコード' },
+          description: {
+            en: 'Records that answer the question',
+            ja: '質問への答えになるレコードです。',
+          },
         },
         {
           name: 'Authority',
@@ -314,7 +326,7 @@ function response(options: {
           highlight: options.answer === undefined || options.answer.length === 0,
           description: {
             en: 'Name servers to ask next (a referral), or the SOA for a negative answer',
-            ja: '次に聞くべきネームサーバー（委任）、または否定応答のための SOA',
+            ja: '次に聞くべきネームサーバー（委任）、または否定応答のための SOA です。',
           },
         },
         {
@@ -322,7 +334,7 @@ function response(options: {
           value: records(options.additional),
           description: {
             en: 'Extra records such as the addresses of those name servers (glue)',
-            ja: 'それらのネームサーバーのアドレス（glue）などの補足のレコード',
+            ja: 'それらのネームサーバーのアドレス（glue）などの補足のレコードです。',
           },
         },
       ]),
@@ -361,11 +373,11 @@ function buildSteps(options: DnsOptions): readonly Step[] {
         options.cache === 'answer'
           ? {
               en: 'An earlier lookup of www.example.com left the delegations for com. and example.com. and the address of www.example.com. in the cache. Each record stays until its TTL runs out: the www record was cached 55 seconds ago, so 245 of its 300 seconds remain.',
-              ja: '以前に www.example.com を解決したので、com. と example.com. の委任と、www.example.com. のアドレスがキャッシュに残っている。各レコードは TTL が切れるまで残る。www のレコードは 55 秒前にキャッシュしたので、300 秒のうち残りは 245 秒。',
+              ja: '以前に www.example.com を解決したので、com. と example.com. の委任と、www.example.com. のアドレスがキャッシュに残っています。各レコードは TTL が切れるまで残ります。www のレコードは 55 秒前にキャッシュしたので、300 秒のうち残りは 245 秒です。',
             }
           : {
               en: 'An earlier lookup of another name in example.com left the delegations for com. and example.com. in the cache, so the resolver already knows the example.com servers.',
-              ja: '以前に example.com の別の名前を解決したので、com. と example.com. の委任がキャッシュに残っている。リゾルバーは example.com のサーバーをすでに知っている。',
+              ja: '以前に example.com の別の名前を解決したので、com. と example.com. の委任がキャッシュに残っています。リゾルバーは example.com のサーバーをすでに知っています。',
             },
       events: [set(RESOLVER, CACHE, cacheOf(preloaded))],
     })
@@ -376,7 +388,7 @@ function buildSteps(options: DnsOptions): readonly Step[] {
     title: { en: 'Your PC asks the resolver', ja: 'PC がリゾルバーに問い合わせる' },
     description: {
       en: `An application wants the address of ${qname}. The stub resolver in your PC sends a recursive query (RD set) to the full-service resolver it is configured to use, and waits for the final answer.`,
-      ja: `アプリケーションが ${qname} のアドレスを必要としている。PC のスタブリゾルバーは、設定されているフルサービスリゾルバーに再帰問い合わせ（RD あり）を送り、最終的な答えを待つ。`,
+      ja: `アプリケーションが ${qname} のアドレスを必要としています。PC のスタブリゾルバーは、設定されているフルサービスリゾルバーに再帰問い合わせ（RD あり）を送り、最終的な答えを待ちます。`,
     },
     events: [
       send(
@@ -405,7 +417,7 @@ function buildSteps(options: DnsOptions): readonly Step[] {
           },
           description: {
             en: 'The cache is empty, so the resolver starts from the root. It knows the root servers’ addresses from its built-in list (root hints). (Many resolvers send only “com.” here to reveal less, known as QNAME minimisation; this page sends the full name for simplicity.)',
-            ja: 'キャッシュが空なので、リゾルバーはルートから始める。ルートサーバーのアドレスは、あらかじめ持っている一覧（ルートヒント）で知っている。（多くのリゾルバーは、ここで「com.」だけを送って余計な情報を渡さない。QNAME minimisation と呼ぶ。このページでは簡単のため名前全体を送っている。）',
+            ja: 'キャッシュが空なので、リゾルバーはルートから始めます。ルートサーバーのアドレスは、あらかじめ持っている一覧（ルートヒント）で知っています。（多くのリゾルバーは、ここで「com.」だけを送って余計な情報を渡さないようにします。これを QNAME minimisation と呼びます。このページでは簡単のため名前全体を送っています。）',
           },
           events: [
             send(
@@ -429,7 +441,7 @@ function buildSteps(options: DnsOptions): readonly Step[] {
           },
           description: {
             en: 'The root does not know the answer, but it knows who is responsible for com. It replies with a referral: NS records for com. in the Authority section and their addresses (glue) in the Additional section. The resolver caches them.',
-            ja: 'ルートは答えを知らないが、com. を担当するサーバーは知っている。Authority セクションに com. の NS レコード、Additional セクションにそのアドレス（glue）を入れた委任の応答を返す。リゾルバーはそれをキャッシュする。',
+            ja: 'ルートは答えを知りませんが、com. を担当するサーバーは知っています。Authority セクションに com. の NS レコード、Additional セクションにそのアドレス（glue）を入れた委任の応答を返します。リゾルバーはそれをキャッシュします。',
           },
           events: [
             send(
@@ -447,11 +459,11 @@ function buildSteps(options: DnsOptions): readonly Step[] {
                 additional: [ROWS.tldGlue],
                 description: {
                   en: 'A referral to the com. servers.',
-                  ja: 'com. のサーバーへの委任。',
+                  ja: 'com. のサーバーへの委任です。',
                 },
                 flagsDescription: {
                   en: 'QR: this is a response. No AA: the root is not authoritative for this name.',
-                  ja: 'QR: 応答であることを示す。AA なし: ルートはこの名前の権威を持たない。',
+                  ja: 'QR: 応答であることを示します。AA なし: ルートはこの名前の権威を持ちません。',
                 },
               }),
             ),
@@ -466,7 +478,7 @@ function buildSteps(options: DnsOptions): readonly Step[] {
           },
           description: {
             en: `The resolver sends the same question to ${TLD_SERVER} (${TLD_ADDRESS}), the address it just learned from the glue.`,
-            ja: `リゾルバーは、glue で知ったばかりのアドレス ${TLD_ADDRESS}（${TLD_SERVER}）に同じ質問を送る。`,
+            ja: `リゾルバーは、glue で知ったばかりのアドレス ${TLD_ADDRESS}（${TLD_SERVER}）に同じ質問を送ります。`,
           },
           events: [
             send(
@@ -490,7 +502,7 @@ function buildSteps(options: DnsOptions): readonly Step[] {
           },
           description: {
             en: 'The .com server replies with another referral: the name servers for example.com. (ns1 and ns2) and their addresses. Because those servers are inside example.com. itself, the glue addresses are needed to reach them. (The real example.com is served by other name servers; this page puts them inside the zone to show why glue exists.)',
-            ja: '.com のサーバーは、example.com. のネームサーバー（ns1 と ns2）とそのアドレスを入れた委任の応答を返す。これらのサーバーは example.com. の中にあるので、たどり着くには glue のアドレスが必要になる。（実際の example.com は別のネームサーバーが担当している。このページでは glue の役割を見せるため、ゾーンの中に置いている。）',
+            ja: '.com のサーバーは、example.com. のネームサーバー（ns1 と ns2）とそのアドレスを入れた委任の応答を返します。これらのサーバーは example.com. の中にあるので、たどり着くには glue のアドレスが必要になります。（実際の example.com は別のネームサーバーが担当しています。このページでは glue の役割を見せるため、ゾーンの中に置いています。）',
           },
           events: [
             send(
@@ -508,11 +520,11 @@ function buildSteps(options: DnsOptions): readonly Step[] {
                 additional: [ROWS.ns1Glue, ROWS.ns2Glue],
                 description: {
                   en: 'A referral to the example.com. servers.',
-                  ja: 'example.com. のサーバーへの委任。',
+                  ja: 'example.com. のサーバーへの委任です。',
                 },
                 flagsDescription: {
                   en: 'QR: a response. No AA: the .com server delegates example.com. and is not authoritative for its names.',
-                  ja: 'QR: 応答。AA なし: .com のサーバーは example.com. を委任しており、その中の名前の権威は持たない。',
+                  ja: 'QR: 応答です。AA なし: .com のサーバーは example.com. を委任しており、その中の名前の権威は持ちません。',
                 },
               }),
             ),
@@ -529,7 +541,7 @@ function buildSteps(options: DnsOptions): readonly Step[] {
         },
         description: {
           en: 'The delegation for example.com. is still in the cache, so the resolver skips the root and .com and goes straight to the example.com servers.',
-          ja: 'example.com. の委任がまだキャッシュにあるので、リゾルバーはルートと .com を飛ばして、example.com のサーバーに直接問い合わせる。',
+          ja: 'example.com. の委任がまだキャッシュにあるので、リゾルバーはルートと .com を飛ばして、example.com のサーバーに直接問い合わせます。',
         },
         events: [],
       })
@@ -546,7 +558,7 @@ function buildSteps(options: DnsOptions): readonly Step[] {
           },
           description: {
             en: 'The resolver sends the question to ns1.example.com. The server is down (or the packet is lost), so no reply comes back.',
-            ja: 'リゾルバーは ns1.example.com に質問を送る。サーバーが止まっている（またはパケットが失われた）ので、応答は返ってこない。',
+            ja: 'リゾルバーは ns1.example.com に質問を送ります。サーバーが止まっている（またはパケットが失われた）ので、応答は返ってきません。',
           },
           events: [
             send(
@@ -571,7 +583,7 @@ function buildSteps(options: DnsOptions): readonly Step[] {
           },
           description: {
             en: 'The resolver gives up waiting for ns1 and sends the same question to the other name server, ns2.example.com. Having more than one name server per zone is what makes this possible. How long to wait depends on the implementation and on the round-trip times it has measured; this page uses 1.5 seconds as an example.',
-            ja: 'リゾルバーは ns1 の応答を待つのをやめ、もう 1 台のネームサーバー ns2.example.com に同じ質問を送る。ゾーンごとにネームサーバーを複数置くのは、このためでもある。どれだけ待つかは、実装や計測した往復時間によって変わる。このページでは例として 1.5 秒にしている。',
+            ja: 'リゾルバーは ns1 の応答を待つのをやめ、もう 1 台のネームサーバー ns2.example.com に同じ質問を送ります。ゾーンごとにネームサーバーを複数置くのは、このためでもあります。どれだけ待つかは、実装や計測した往復時間によって変わります。このページでは例として 1.5 秒にしています。',
           },
           events: [
             { kind: 'timer', actorId: RESOLVER, name: 'timeout', durationMs: QUERY_TIMEOUT_MS },
@@ -598,7 +610,7 @@ function buildSteps(options: DnsOptions): readonly Step[] {
         },
         description: {
           en: `The resolver sends the question to ${NS1} (${NS1_ADDRESS}), one of the authoritative servers for example.com.`,
-          ja: `リゾルバーは example.com の権威サーバーの 1 つ、${NS1}（${NS1_ADDRESS}）に質問を送る。`,
+          ja: `リゾルバーは example.com の権威サーバーの 1 つ、${NS1}（${NS1_ADDRESS}）に質問を送ります。`,
         },
         events: [
           send(
@@ -623,7 +635,7 @@ function buildSteps(options: DnsOptions): readonly Step[] {
         title: { en: 'The name does not exist (NXDOMAIN)', ja: '名前が存在しない（NXDOMAIN）' },
         description: {
           en: `The authoritative server answers with RCODE NXDOMAIN and puts the zone’s SOA record in the Authority section. The resolver caches this negative answer for min(SOA TTL, SOA MINIMUM) = ${NEGATIVE_TTL} seconds, so it will not ask again for a while. The cache entry means “this name does not exist for any type”; NXDOMAIN is a response code, not a record type.`,
-          ja: `権威サーバーは RCODE NXDOMAIN で応え、Authority セクションにゾーンの SOA レコードを入れる。リゾルバーはこの否定応答を min(SOA の TTL, SOA の MINIMUM) = ${NEGATIVE_TTL} 秒のあいだキャッシュし、しばらくは同じ問い合わせをしない。キャッシュの行は「この名前はどのタイプでも存在しない」という意味で、NXDOMAIN はレコードのタイプではなく応答コード。`,
+          ja: `権威サーバーは RCODE NXDOMAIN で応え、Authority セクションにゾーンの SOA レコードを入れます。リゾルバーはこの否定応答を min(SOA の TTL, SOA の MINIMUM) = ${NEGATIVE_TTL} 秒のあいだキャッシュし、しばらくは同じ問い合わせをしません。キャッシュの行は「この名前はどのタイプでも存在しない」という意味で、NXDOMAIN はレコードのタイプではなく応答コードです。`,
         },
         events: [
           send(
@@ -640,7 +652,7 @@ function buildSteps(options: DnsOptions): readonly Step[] {
               authority: [SOA_ROW],
               description: {
                 en: 'An authoritative negative answer.',
-                ja: '権威のある否定応答。',
+                ja: '権威のある否定応答です。',
               },
               flagsDescription: AUTHORITATIVE_FLAGS,
             }),
@@ -660,11 +672,11 @@ function buildSteps(options: DnsOptions): readonly Step[] {
           options.name === 'alias'
             ? {
                 en: `${ALIAS} is an alias: its CNAME points to ${WWW}. Because that name is in the same zone, the server also includes its A record, so the resolver does not need to ask again. Both records are cached.`,
-                ja: `${ALIAS} は別名で、CNAME が ${WWW} を指している。その名前は同じゾーンにあるので、サーバーは A レコードも一緒に返し、リゾルバーは改めて問い合わせなくて済む。両方のレコードがキャッシュされる。`,
+                ja: `${ALIAS} は別名で、CNAME が ${WWW} を指しています。その名前は同じゾーンにあるので、サーバーは A レコードも一緒に返し、リゾルバーは改めて問い合わせなくて済みます。両方のレコードがキャッシュされます。`,
               }
             : {
                 en: `The authoritative server knows the answer: ${WWW} A ${WWW_ADDRESS}. The AA flag says this comes from the server responsible for the zone. The resolver caches it for its TTL (${ANSWER_TTL} seconds).`,
-                ja: `権威サーバーは答えを知っている: ${WWW} A ${WWW_ADDRESS}。AA フラグは、ゾーンを担当するサーバーからの答えであることを示す。リゾルバーはこれを TTL（${ANSWER_TTL} 秒）のあいだキャッシュする。`,
+                ja: `権威サーバーは答えを知っています（${WWW} A ${WWW_ADDRESS}）。AA フラグは、ゾーンを担当するサーバーからの答えであることを示します。リゾルバーはこれを TTL（${ANSWER_TTL} 秒）のあいだキャッシュします。`,
               },
         events: [
           send(
@@ -679,7 +691,7 @@ function buildSteps(options: DnsOptions): readonly Step[] {
               flags: 'QR AA',
               rcode: 'NOERROR',
               answer,
-              description: { en: 'An authoritative answer.', ja: '権威のある答え。' },
+              description: { en: 'An authoritative answer.', ja: '権威のある答えです。' },
               flagsDescription: AUTHORITATIVE_FLAGS,
             }),
           ),
@@ -709,16 +721,16 @@ function buildSteps(options: DnsOptions): readonly Step[] {
     description: cachedAnswer
       ? {
           en: 'The answer is still in the cache, so the resolver replies immediately without asking any other server. The TTL it passes on is the time remaining (245 of the original 300 seconds). No AA flag: the answer comes from a cache, not from the zone’s own server.',
-          ja: '答えがまだキャッシュにあるので、リゾルバーは他のサーバーに聞かずにすぐ応答する。渡す TTL は残り時間（元の 300 秒のうち 245 秒）。AA フラグはない: ゾーンのサーバーではなく、キャッシュからの答えだから。',
+          ja: '答えがまだキャッシュにあるので、リゾルバーは他のサーバーに聞かずにすぐ応答します。渡す TTL は残り時間（元の 300 秒のうち 245 秒）です。AA フラグはありません。ゾーンのサーバーではなく、キャッシュからの答えだからです。',
         }
       : options.name === 'missing'
         ? {
             en: 'The resolver passes NXDOMAIN on to your PC. The application sees an error such as “host not found”.',
-            ja: 'リゾルバーは NXDOMAIN を PC に伝える。アプリケーションには「ホストが見つからない」などのエラーとして見える。',
+            ja: 'リゾルバーは NXDOMAIN を PC に伝えます。アプリケーションには「ホストが見つからない」などのエラーとして見えます。',
           }
         : {
             en: 'The resolver sends the final answer to your PC (RA: recursion available). The application can now connect to the address.',
-            ja: 'リゾルバーは最終的な答えを PC に送る（RA: 再帰が使える）。アプリケーションは、そのアドレスに接続できるようになる。',
+            ja: 'リゾルバーは最終的な答えを PC に送ります（RA: 再帰が使える）。アプリケーションは、そのアドレスに接続できるようになります。',
           },
     events: [
       send(
@@ -739,10 +751,10 @@ function buildSteps(options: DnsOptions): readonly Step[] {
           rcode: options.name === 'missing' ? 'NXDOMAIN' : 'NOERROR',
           answer: finalAnswer,
           ...(options.name === 'missing' ? { authority: [SOA_ROW] } : {}),
-          description: { en: 'The final answer for your PC.', ja: 'PC への最終的な答え。' },
+          description: { en: 'The final answer for your PC.', ja: 'PC への最終的な答えです。' },
           flagsDescription: {
             en: 'QR: a response. RD is copied from the query. RA: the resolver offers recursion. No AA: the resolver is not authoritative.',
-            ja: 'QR: 応答。RD は問い合わせからそのまま写す。RA: リゾルバーが再帰を引き受ける。AA なし: リゾルバーは権威を持たない。',
+            ja: 'QR: 応答です。RD は問い合わせからそのまま写します。RA: リゾルバーが再帰を引き受けます。AA なし: リゾルバーは権威を持ちません。',
           },
         }),
       ),
@@ -762,7 +774,7 @@ export const dnsResolutionScenario: Scenario<DnsOptions> = {
       label: { en: 'Resolver cache', ja: 'リゾルバーのキャッシュ' },
       description: {
         en: 'What the resolver already remembers from earlier lookups.',
-        ja: '以前の名前解決で、リゾルバーがすでに覚えているもの。',
+        ja: '以前の名前解決で、リゾルバーがすでに覚えているものです。',
       },
       choices: [
         { value: 'empty', label: { en: 'Empty', ja: '空' } },
@@ -804,7 +816,7 @@ export const dnsResolutionScenario: Scenario<DnsOptions> = {
       },
       description: {
         en: 'Has no effect when the answer comes from the cache.',
-        ja: '答えがキャッシュにあるときは影響しない。',
+        ja: '答えがキャッシュにあるときは影響しません。',
       },
       defaultValue: false,
     },

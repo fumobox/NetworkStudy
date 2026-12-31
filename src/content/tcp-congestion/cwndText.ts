@@ -10,7 +10,7 @@ export const CWND_TEXT = {
   ssthresh: { en: 'ssthresh (slow start threshold)', ja: 'ssthresh（スロースタートのしきい値）' },
   empty: {
     en: 'No round has been sent yet.',
-    ja: 'まだどのラウンドも送っていない。',
+    ja: 'まだどのラウンドも送っていません。',
   },
   tableCaption: {
     en: 'cwnd and ssthresh in each round',

@@ -168,7 +168,7 @@ function csrFields(host: string): readonly PacketField[] {
       highlight: true,
       description: {
         en: 'Only the public key goes into the CSR. The private key stays on the server.',
-        ja: 'CSR に入るのは公開鍵だけ。秘密鍵はサーバーの手元から出ない。',
+        ja: 'CSR に入るのは公開鍵だけです。秘密鍵はサーバーの手元から出ません。',
       },
     },
     {
@@ -177,7 +177,7 @@ function csrFields(host: string): readonly PacketField[] {
       highlight: true,
       description: {
         en: 'Requested Subject Alternative Name. Browsers match the hostname against SAN (RFC 9525).',
-        ja: '希望する Subject Alternative Name（SAN）。ブラウザーはホスト名を SAN と照合する（RFC 9525）。',
+        ja: '希望する Subject Alternative Name（SAN）です。ブラウザーはホスト名を SAN と照合します（RFC 9525）。',
       },
     },
     {
@@ -185,7 +185,7 @@ function csrFields(host: string): readonly PacketField[] {
       value: 'sig(server private key)',
       description: {
         en: 'Proof of possession: proves the requester holds the private key matching the public key (RFC 2986).',
-        ja: '所持証明（Proof of Possession）。公開鍵に対応する秘密鍵を申請者が持っていることを示す（RFC 2986）。',
+        ja: '所持証明（Proof of Possession）です。公開鍵に対応する秘密鍵を申請者が持っていることを示します（RFC 2986）。',
       },
     },
   ]
@@ -198,7 +198,7 @@ function csrStep(situation: Situation): Step {
     title: { en: 'Server creates key pair and sends CSR', ja: 'サーバーが鍵ペアを作り CSR を送る' },
     description: {
       en: `The server generates an EC P-256 key pair, keeps the private key locally, and sends a PKCS #10 CSR for ${host} to the CA.`,
-      ja: `サーバーが EC P-256 の鍵ペアを作り、秘密鍵を手元に残したまま、${host} 用の PKCS #10 CSR を CA へ送る。`,
+      ja: `サーバーが EC P-256 の鍵ペアを作り、秘密鍵を手元に残したまま、${host} 用の PKCS #10 CSR を CA へ送ります。`,
     },
     events: [
       ...(situation === 'privateCaTrusted'
@@ -227,7 +227,7 @@ function csrStep(situation: Situation): Step {
         fields: csrFields(host),
         description: {
           en: 'Certificate Signing Request (RFC 2986)',
-          ja: '証明書署名要求（RFC 2986）',
+          ja: '証明書署名要求です（RFC 2986）。',
         },
       }),
     ],
@@ -246,7 +246,7 @@ function issueCertStep(situation: Situation): Step {
     },
     description: {
       en: `The CA verifies the CSR signature, builds an X.509 certificate signed by ${intermediate} (itself signed by ${root}), and returns the chain.`,
-      ja: `CA は CSR の署名を確かめ、${intermediate}（${root} が署名）で署名した X.509 証明書を作り、中間証明書と一緒に返す。`,
+      ja: `CA は CSR の署名を確かめ、${intermediate}（${root} が署名）で署名した X.509 証明書を作り、中間証明書と一緒に返します。`,
     },
     events: [
       stateChange(CA, LEDGER, table(LEDGER_COLUMNS, [[SERIAL, host, 'valid']])),
@@ -264,7 +264,7 @@ function issueCertStep(situation: Situation): Step {
             highlight: true,
             description: {
               en: 'Unique identifier assigned by the CA, used later for OCSP and CRL lookups.',
-              ja: 'CA が割り当てる一意な番号。後の OCSP や CRL での失効確認に使う。',
+              ja: 'CA が割り当てる一意な番号です。後の OCSP や CRL での失効確認に使います。',
             },
           },
           {
@@ -281,7 +281,7 @@ function issueCertStep(situation: Situation): Step {
             value: 'CA:FALSE / serverAuth',
             description: {
               en: 'Marks this as an end-entity TLS server certificate, not a CA certificate (RFC 5280).',
-              ja: 'CA ではなく末端の TLS サーバー証明書であることを示す（RFC 5280）。',
+              ja: 'CA ではなく末端の TLS サーバー証明書であることを示します（RFC 5280）。',
             },
           },
           {
@@ -289,7 +289,7 @@ function issueCertStep(situation: Situation): Step {
             value: 'ocsp.ca.example / crl.ca.example',
             description: {
               en: 'Where clients can check whether this certificate was revoked.',
-              ja: 'クライアントが失効を確認するための問い合わせ先（OCSP / CRL）。',
+              ja: 'クライアントが失効を確認するための問い合わせ先（OCSP / CRL）です。',
             },
           },
         ],
@@ -305,7 +305,7 @@ function selfSignedCreateStep(): Step {
     title: { en: 'Server signs its own certificate', ja: 'サーバーが自分自身で証明書に署名する' },
     description: {
       en: 'Instead of sending a CSR to a CA, the server creates a self-signed certificate where Issuer equals Subject and signs it with its own private key.',
-      ja: 'CA に CSR を送らず、サーバーが自分の秘密鍵で自分の証明書に署名する（Issuer と Subject が同じ自己署名証明書）。',
+      ja: 'CA に CSR を送らず、サーバーが自分の秘密鍵で自分の証明書（Issuer と Subject が同じ自己署名証明書）に署名します。',
     },
     events: [
       stateChange(
@@ -329,7 +329,7 @@ function revokeStep(situation: Situation): Step {
     },
     description: {
       en: `The server’s private key is compromised. The CA marks ${SERIAL} as revoked (reason: keyCompromise) and publishes the revocation to ${mechanism}.`,
-      ja: `サーバーの秘密鍵が漏洩したため、CA は ${SERIAL} を失効（理由: keyCompromise）とし、${mechanism} に反映する。`,
+      ja: `サーバーの秘密鍵が漏洩したため、CA は ${SERIAL} を失効（理由: keyCompromise）とし、${mechanism} に反映します。`,
     },
     events: [
       stateChange(CA, LEDGER, table(LEDGER_COLUMNS, [[SERIAL, host, 'revoked (keyCompromise)']])),
@@ -356,8 +356,8 @@ function presentChainStep(situation: Situation): Step {
         ? 'When the client connects, the server sends its self-signed certificate.'
         : 'When the client connects, the server sends its leaf certificate along with the intermediate CA certificate.',
       ja: isSelfSigned
-        ? 'クライアントが接続すると、サーバーは自己署名証明書を送る。'
-        : 'クライアントが接続すると、サーバーはサーバー証明書と中間 CA の証明書を送る。',
+        ? 'クライアントが接続すると、サーバーは自己署名証明書を送ります。'
+        : 'クライアントが接続すると、サーバーはサーバー証明書と中間 CA の証明書を送ります。',
     },
     events: [
       messageEvent({
@@ -393,8 +393,8 @@ function chainFailureStep(situation: 'selfSigned' | 'privateCa'): Step {
         ? `No CA in the client’s trust store signed ${PUBLIC_HOST}. Anyone can make a self-signed certificate for any name, so the client aborts.`
         : `The chain leads to ${PRIVATE_ROOT}, which is not in the client’s trust store. Without installing the root CA, the client cannot trust it.`,
       ja: isSelf
-        ? `クライアントの信頼ストアに ${PUBLIC_HOST} を署名した CA がない。自己署名証明書は誰でも作れるため、クライアントは接続を止める。`
-        : `チェーンの終端である ${PRIVATE_ROOT} がクライアントの信頼ストアに入っていない。ルート証明書を事前配布していないため拒否される。`,
+        ? `クライアントの信頼ストアに ${PUBLIC_HOST} を署名した CA がありません。自己署名証明書は誰でも作れるため、クライアントは接続を止めます。`
+        : `チェーンの終端である ${PRIVATE_ROOT} がクライアントの信頼ストアに入っていません。ルート証明書を事前配布していないため拒否されます。`,
     },
     events: [
       stateChange(
@@ -419,7 +419,7 @@ function ocspSteps(revoked: boolean, situation: Situation): readonly Step[] {
       },
       description: {
         en: `The signature chain up to ${root} is valid. Next, the client sends an OCSP request for serial ${SERIAL} to check whether it is still valid.`,
-        ja: `${root} までの署名チェーンは正しい。続いてクライアントは、シリアル番号 ${SERIAL} が失効していないかを OCSP で問い合わせる。`,
+        ja: `${root} までの署名チェーンは正しいです。続いてクライアントは、シリアル番号 ${SERIAL} が失効していないかを OCSP で問い合わせます。`,
       },
       events: [
         messageEvent({
@@ -434,7 +434,7 @@ function ocspSteps(revoked: boolean, situation: Situation): readonly Step[] {
           ],
           description: {
             en: 'Online Certificate Status Protocol request (RFC 6960)',
-            ja: 'OCSP による失効状態の問い合わせ（RFC 6960）',
+            ja: 'OCSP による失効状態の問い合わせです（RFC 6960）。',
           },
         }),
       ],
@@ -454,8 +454,8 @@ function ocspSteps(revoked: boolean, situation: Situation): readonly Step[] {
           ? 'The OCSP responder returns certStatus: revoked. Even though the signature and dates are valid, the client rejects the certificate.'
           : 'The OCSP responder returns certStatus: good (signed by the CA). The client accepts the certificate and proceeds.',
         ja: revoked
-          ? 'OCSP レスポンダーが certStatus: revoked を返す。署名や有効期限が正しくても、クライアントはこの証明書を拒否する。'
-          : 'OCSP レスポンダーが certStatus: good（CA の署名付き）を返す。クライアントは証明書を受け入れて通信を続ける。',
+          ? 'OCSP レスポンダーが certStatus: revoked を返します。署名や有効期限が正しくても、クライアントはこの証明書を拒否します。'
+          : 'OCSP レスポンダーが certStatus: good（CA の署名付き）を返します。クライアントは証明書を受け入れて通信を続けます。',
       },
       events: [
         messageEvent({
@@ -494,7 +494,7 @@ function crlSteps(): readonly Step[] {
       },
       description: {
         en: 'Following the CRLDistributionPoints URL in the certificate, the client downloads the signed Certificate Revocation List.',
-        ja: '証明書の CRLDistributionPoints に書かれた URL から、CA が署名した失効リスト（CRL）をダウンロードする。',
+        ja: '証明書の CRLDistributionPoints に書かれた URL から、CA が署名した失効リスト（CRL）をダウンロードします。',
       },
       events: [
         messageEvent({
@@ -527,7 +527,7 @@ function crlSteps(): readonly Step[] {
       },
       description: {
         en: `The client verifies the CRL signature, finds ${SERIAL} in the revoked list, and rejects the connection.`,
-        ja: `クライアントは CRL の署名を確かめたうえで ${SERIAL} が含まれていることを見つけ、接続を拒否する。`,
+        ja: `クライアントは CRL の署名を確かめたうえで ${SERIAL} が含まれていることを見つけ、接続を拒否します。`,
       },
       events: [stateChange(CLIENT, VERIFICATION, `rejected: ${SERIAL} listed in CRL`)],
     },

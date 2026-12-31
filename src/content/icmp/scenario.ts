@@ -174,7 +174,7 @@ function packetFields(packet: PacketKind): PacketField[] {
       value: `${IDENTIFIER} / ${String(seq)}`,
       description: {
         en: 'Chosen by ping to match replies to requests; the reply carries the same values',
-        ja: 'ping が要求と応答を対応づけるための値。応答にも同じ値が入る',
+        ja: 'ping が要求と応答を対応づけるための値です。応答にも同じ値が入ります。',
       },
     },
   ]
@@ -183,19 +183,19 @@ function packetFields(packet: PacketKind): PacketField[] {
     value: 'IP header + at least 8 bytes',
     description: {
       en: 'The start of the packet that caused the error, so the sender can tell which one it was. RFC 792 requires the IP header and the first 8 bytes of its data; RFC 1812 asks routers to include as much as fits without the whole ICMP datagram (including its IP header) exceeding 576 bytes',
-      ja: 'エラーの原因になったパケットの先頭。送った側が、どのパケットのことかわかるようにする。RFC 792 は IP のヘッダーと、データの先頭の 8 バイトを求める。RFC 1812 はルーターに、IP のヘッダーを含めた ICMP のデータグラムが 576 バイトを超えない範囲で、できるだけ多く入れるよう求める',
+      ja: 'エラーの原因になったパケットの先頭です。送った側が、どのパケットのことかわかるようにします。RFC 792 は IP のヘッダーと、データの先頭の 8 バイトを求めます。RFC 1812 はルーターに、IP のヘッダーを含めた ICMP のデータグラムが 576 バイトを超えない範囲で、できるだけ多く入れるよう求めます。',
     },
   }
   switch (packet.kind) {
     case 'echo':
       return [
-        ...typeCode(8, 0, { en: 'Echo Request', ja: 'エコー要求' }),
+        ...typeCode(8, 0, { en: 'Echo Request', ja: 'エコー要求です。' }),
         ...idSeq(packet.seq),
         { name: 'Data', value: '56 bytes' },
       ]
     case 'echoReply':
       return [
-        ...typeCode(0, 0, { en: 'Echo Reply', ja: 'エコー応答' }),
+        ...typeCode(0, 0, { en: 'Echo Reply', ja: 'エコー応答です。' }),
         ...idSeq(packet.seq),
         { name: 'Data', value: '56 bytes' },
       ]
@@ -207,7 +207,7 @@ function packetFields(packet: PacketKind): PacketField[] {
           highlight: true,
           description: {
             en: 'A high port where nothing is likely to listen; traceroute adds 1 for each probe',
-            ja: '誰も待ち受けていないはずの大きい番号のポート。traceroute はプローブごとに 1 ずつ増やす',
+            ja: '誰も待ち受けていないはずの大きい番号のポートです。traceroute はプローブごとに 1 ずつ増やします。',
           },
         },
       ]
@@ -215,7 +215,7 @@ function packetFields(packet: PacketKind): PacketField[] {
       return [
         ...typeCode(11, 0, {
           en: 'Time Exceeded: TTL reached 0 while forwarding',
-          ja: 'Time Exceeded。転送中に TTL が 0 になった',
+          ja: 'Time Exceeded です。転送中に TTL が 0 になりました。',
         }),
         original,
       ]
@@ -227,11 +227,11 @@ function packetFields(packet: PacketKind): PacketField[] {
           packet.code === 1
             ? {
                 en: 'Destination Unreachable: host unreachable',
-                ja: 'Destination Unreachable。ホストに届けられない',
+                ja: 'Destination Unreachable です。ホストに届けられません。',
               }
             : {
                 en: 'Destination Unreachable: port unreachable',
-                ja: 'Destination Unreachable。ポートが待ち受けていない',
+                ja: 'Destination Unreachable です。ポートが待ち受けていません。',
               },
         ),
         original,
@@ -259,15 +259,15 @@ function hopMessage(spec: HopSpec): Message {
     label: labelOf(spec.packet),
     status: spec.status ?? 'delivered',
     description: isRequest
-      ? { en: 'The probe on its way to the server.', ja: 'サーバーへ向かうプローブ。' }
-      : { en: 'The answer on its way back to the PC.', ja: 'PC へ戻る答え。' },
+      ? { en: 'The probe on its way to the server.', ja: 'サーバーへ向かうプローブです。' }
+      : { en: 'The answer on its way back to the PC.', ja: 'PC へ戻る答えです。' },
     fields: icmpLayers([
       {
         name: 'IP Src → Dst',
         value: `${ADDRESSES[spec.source]} → ${ADDRESSES[spec.destination]}`,
         description: {
           en: 'IP source and destination (unchanged along the path; the home router’s NAT is not shown here, see the NAT theme)',
-          ja: 'IP の送信元と宛先（途中では変わらない。家庭のルーターの NAT はここでは描いていない。NAT のテーマを参照）',
+          ja: 'IP の送信元と宛先です（途中では変わりません。家庭のルーターの NAT はここでは描いていないため、NAT のテーマを参照してください）。',
         },
       },
       {
@@ -276,13 +276,13 @@ function hopMessage(spec: HopSpec): Message {
         highlight: true,
         description: {
           en: 'Time to live: each router decreases it by 1 when forwarding',
-          ja: '生存時間。ルーターは転送するたびに 1 減らす',
+          ja: '生存時間です。ルーターは転送するたびに 1 減らします。',
         },
       },
       {
         name: 'Protocol',
         value: spec.packet.kind === 'udp' ? '17 (UDP)' : '1 (ICMP)',
-        description: { en: 'What the IP packet carries', ja: 'IP パケットが運んでいるもの' },
+        description: { en: 'What the IP packet carries', ja: 'IP パケットが運んでいるものです。' },
       },
       ...packetFields(spec.packet),
     ]),
@@ -334,11 +334,11 @@ function outboundSteps(idBase: string, packet: PacketKind, ttl: number, stopAt: 
         i === 0
           ? {
               en: `The destination is ${ADDRESSES.server}, not on the PC’s network, so the packet goes to the default gateway first. (In a real home network the router would also translate the PC’s private address with NAT; this page leaves that out.)`,
-              ja: `宛先 ${ADDRESSES.server} は PC のネットワークにないので、パケットはまずデフォルトゲートウェイに送る（実際の家庭のネットワークでは、ルーターが PC のプライベートアドレスを NAT で変換する。このページでは省略する）。`,
+              ja: `宛先 ${ADDRESSES.server} は PC のネットワークにないので、パケットはまずデフォルトゲートウェイに送ります（実際の家庭のネットワークでは、ルーターが PC のプライベートアドレスを NAT で変換します。このページでは省略しています）。`,
             }
           : {
               en: `${capitalize(NAMES[from].en)} looks up the destination, decreases TTL by 1, and sends the packet to the next hop, ${NAMES[to].en}.`,
-              ja: `${NAMES[from].ja}は宛先を調べ、TTL を 1 減らして、次のホップ（${NAMES[to].ja}）に送る。`,
+              ja: `${NAMES[from].ja}は宛先を調べ、TTL を 1 減らして、次のホップ（${NAMES[to].ja}）に送ります。`,
             },
       ),
     )
@@ -384,11 +384,11 @@ function returnSteps(
         i === first
           ? {
               en: `The answer is a new IP packet from ${ADDRESSES[responder]} to the PC, starting with TTL ${String(INITIAL_TTL)}.`,
-              ja: `答えは、${ADDRESSES[responder]} から PC への新しい IP パケットで、TTL ${String(INITIAL_TTL)} から始まる。`,
+              ja: `答えは、${ADDRESSES[responder]} から PC への新しい IP パケットで、TTL ${String(INITIAL_TTL)} から始まります。`,
             }
           : {
               en: `${capitalize(NAMES[from].en)} forwards the answer toward the PC and decreases TTL by 1.`,
-              ja: `${NAMES[from].ja}は答えを PC の方へ転送し、TTL を 1 減らす。`,
+              ja: `${NAMES[from].ja}は答えを PC の方へ転送し、TTL を 1 減らします。`,
             },
         arrives
           ? [{ kind: 'stateChange', actorId: PC, key: RESULTS, value: table(resultRows) }]
@@ -416,11 +416,11 @@ function startStep(options: IcmpOptions): Step {
     description: ping
       ? {
           en: 'ping checks whether a host is reachable: it sends ICMP Echo Requests and waits for Echo Replies.',
-          ja: 'ping は、ホストに届くかを確かめる。ICMP の Echo Request を送り、Echo Reply を待つ。',
+          ja: 'ping は、ホストに届くかを確かめます。ICMP の Echo Request を送り、Echo Reply を待ちます。',
         }
       : {
           en: 'traceroute finds the routers on the way. It sends probes with TTL 1, 2, 3 …; each router where TTL runs out answers with Time Exceeded, which reveals its address.',
-          ja: 'traceroute は途中のルーターを調べる。TTL を 1、2、3…にしてプローブを送ると、TTL が尽きたルーターが Time Exceeded で答えるので、そのアドレスがわかる。',
+          ja: 'traceroute は途中のルーターを調べます。TTL を 1、2、3…にしてプローブを送ると、TTL が尽きたルーターが Time Exceeded で答えるので、そのアドレスがわかります。',
         },
     events: [],
   }
@@ -438,7 +438,7 @@ function pingSteps(options: IcmpOptions): Step[] {
     )
     return withNote(steps, 'unreach-isp', {
       en: 'The ISP router cannot deliver the packet to 192.0.2.10 (for example, ARP for that address got no answer), so it drops the packet and reports it with Destination Unreachable, code 1 (host unreachable). The error comes from the ISP router’s own address.',
-      ja: 'ISP のルーターは 192.0.2.10 にパケットを届けられない（たとえば、そのアドレスへの ARP に答えがない）ので、パケットを捨てて Destination Unreachable の code 1（host unreachable）で知らせる。エラーの送信元は ISP のルーター自身のアドレス。',
+      ja: 'ISP のルーターは 192.0.2.10 にパケットを届けられない（たとえば、そのアドレスへの ARP に答えがない）ので、パケットを捨てて Destination Unreachable の code 1（host unreachable）で知らせます。エラーの送信元は ISP のルーター自身のアドレスです。',
     })
   }
   const lost = options.outcome === 'noReply'
@@ -454,7 +454,7 @@ function pingSteps(options: IcmpOptions): Step[] {
         },
         description: {
           en: 'The server sends an Echo Reply, but it is lost on the way (for example, on a congested link).',
-          ja: 'サーバーは Echo Reply を送るが、途中で失われる（たとえば、混んでいるリンクで捨てられる）。',
+          ja: 'サーバーは Echo Reply を送りますが、途中で失われます（たとえば、混んでいるリンクで捨てられます）。',
         },
         events: reply.events.map((event) =>
           event.kind === 'message'
@@ -468,7 +468,7 @@ function pingSteps(options: IcmpOptions): Step[] {
       title: { en: 'No reply for seq=1', ja: 'seq=1 に応答がない' },
       description: {
         en: 'No reply arrived before the next request is due, so ping reports that seq=1 got no answer and sends the next request (seq=2). One lost reply does not mean the host is down.',
-        ja: '次の要求を送る時刻までに応答が来なかったので、ping は seq=1 に答えがなかったことを示し、次の要求（seq=2）を送る。1 回失われただけでは、ホストが止まっているとは限らない。',
+        ja: '次の要求を送る時刻までに応答が来なかったので、ping は seq=1 に答えがなかったことを示し、次の要求（seq=2）を送ります。1 回失われただけでは、ホストが止まっているとは限りません。',
       },
       events: [
         timer('interval', PING_INTERVAL_MS),
@@ -509,7 +509,7 @@ function withNote(steps: Step[], id: string, description: LocalizedText): Step[]
 function tracerouteSteps(options: IcmpOptions): Step[] {
   return withNote(tracerouteHops(options), 'exceeded1-router', {
     en: 'The home router receives the probe with TTL 1. Decreasing it gives 0, so the router must not forward the packet: it drops it and sends Time Exceeded back from its own address, 192.168.1.1.',
-    ja: '家庭のルーターは TTL 1 のプローブを受け取る。1 減らすと 0 になるので転送してはならず、捨てて、自分のアドレス 192.168.1.1 から Time Exceeded を返す。',
+    ja: '家庭のルーターは TTL 1 のプローブを受け取ります。1 減らすと 0 になるので転送してはならず、捨てて、自分のアドレス 192.168.1.1 から Time Exceeded を返します。',
   })
 }
 
@@ -542,7 +542,7 @@ function tracerouteHops(options: IcmpOptions): Step[] {
       title: { en: 'Hop 2 does not answer: *', ja: '2 ホップ目が答えない: *' },
       description: {
         en: 'The ISP router drops the probe but sends no Time Exceeded (routers may rate-limit ICMP errors, and some are configured not to send them). After waiting 5 seconds, traceroute prints * and moves on. The path itself still works.',
-        ja: 'ISP のルーターはプローブを捨てるが、Time Exceeded を返さない（ルーターは ICMP のエラーの量を制限してよく、送らないように設定されていることもある）。traceroute は 5 秒待ってから * を表示し、次へ進む。経路そのものは使える。',
+        ja: 'ISP のルーターはプローブを捨てますが、Time Exceeded を返しません（ルーターは ICMP のエラーの量を制限してよく、送らないように設定されていることもあります）。traceroute は 5 秒待ってから * を表示し、次へ進みます。経路そのものは使えます。',
       },
       events: [
         timer('timeout', PROBE_TIMEOUT_MS),
@@ -640,7 +640,7 @@ export const icmpScenario: Scenario<IcmpOptions> = {
       label: { en: 'traceroute probes', ja: 'traceroute のプローブ' },
       description: {
         en: 'Only has an effect on traceroute. Windows tracert uses ICMP; Linux traceroute uses UDP by default.',
-        ja: 'traceroute のときだけ影響する。Windows の tracert は ICMP、Linux の traceroute は既定で UDP を使う。',
+        ja: 'traceroute のときだけ影響します。Windows の tracert は ICMP、Linux の traceroute は既定で UDP を使います。',
       },
       choices: [
         { value: 'icmp', label: { en: 'ICMP Echo', ja: 'ICMP の Echo' } },

@@ -24,7 +24,7 @@ const steps: readonly Step[] = [
     title: { en: 'The server returns the page', ja: 'サーバーがページを返す' },
     description: {
       en: 'The server answers the request with status 200 (OK) and the HTML of the page, encrypted with application traffic keys from the same handshake (each direction has its own keys).',
-      ja: 'サーバーは要求に、ステータス 200（OK）とページの HTML で応える。これも、同じハンドシェイクで導いたアプリケーション用の鍵で暗号化される（鍵は向きごとに別）。',
+      ja: 'サーバーは要求に、ステータス 200（OK）とページの HTML で応えます。これも、同じハンドシェイクで導いたアプリケーション用の鍵で暗号化されます（鍵は向きごとに別です）。',
     },
     events: [
       {
@@ -38,7 +38,7 @@ const steps: readonly Step[] = [
           encrypted: true,
           description: {
             en: 'The HTTP/2 response, protected by TLS.',
-            ja: 'TLS で保護された HTTP/2 の応答。',
+            ja: 'TLS で保護された HTTP/2 の応答です。',
           },
           fields: [
             {
@@ -46,7 +46,7 @@ const steps: readonly Step[] = [
               value: 'application_data',
               description: {
                 en: 'From the outside, this looks like any other encrypted record.',
-                ja: '外からは、ほかの暗号化されたレコードと同じに見える。',
+                ja: '外からは、ほかの暗号化されたレコードと同じに見えます。',
               },
             },
             {
@@ -56,7 +56,7 @@ const steps: readonly Step[] = [
               highlight: true,
               description: {
                 en: 'The status and headers come in a HEADERS frame and the page itself in DATA frames. Only the two endpoints can read them.',
-                ja: 'ステータスとヘッダーは HEADERS フレーム、ページの本体は DATA フレームで送られる。読めるのは両端の 2 者だけ。',
+                ja: 'ステータスとヘッダーは HEADERS フレーム、ページの本体は DATA フレームで送られます。読めるのは両端の 2 者だけです。',
               },
             },
           ],
@@ -69,7 +69,7 @@ const steps: readonly Step[] = [
     title: { en: 'The browser shows the page', ja: 'ブラウザーがページを表示する' },
     description: {
       en: 'The browser decrypts the response and displays the page. Images and scripts from the same server are fetched over the same connection, without another DNS lookup or handshake.',
-      ja: 'ブラウザーは応答を復号してページを表示する。同じサーバーにある画像やスクリプトは同じ接続で取得するので、名前解決やハンドシェイクをやり直す必要はない。',
+      ja: 'ブラウザーは応答を復号してページを表示します。同じサーバーにある画像やスクリプトは同じ接続で取得するので、名前解決やハンドシェイクをやり直す必要はありません。',
     },
     events: [],
   },

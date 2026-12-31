@@ -80,22 +80,22 @@ const timer = (actorId: ActorId, name: string, durationMs: number): StepEvent =>
 })
 
 const FIELD_TEXT = {
-  ports: { en: 'Source and destination ports', ja: '送信元と宛先のポート番号' },
+  ports: { en: 'Source and destination ports', ja: '送信元と宛先のポート番号です' },
   seqFin: {
     en: 'The FIN takes one sequence number, just like a byte of data, so the other side acknowledges it with this value + 1.',
-    ja: 'FIN はデータの 1 バイトと同じようにシーケンス番号を 1 つ消費する。そのため相手はこの値 + 1 で確認応答する。',
+    ja: 'FIN はデータの 1 バイトと同じようにシーケンス番号を 1 つ消費します。そのため相手はこの値 + 1 で確認応答します。',
   },
   seqAck: {
     en: 'A bare ACK carries no data and takes no sequence number.',
-    ja: 'データを含まない ACK は、シーケンス番号を消費しない。',
+    ja: 'データを含まない ACK は、シーケンス番号を消費しません。',
   },
   ackFin: {
     en: 'Acknowledges everything up to and including the other side’s FIN.',
-    ja: '相手の FIN までを受け取ったことを示す。',
+    ja: '相手の FIN までを受け取ったことを示します。',
   },
   ackNoFin: {
     en: 'The other side’s FIN has not arrived yet, so this acknowledges only the data received so far.',
-    ja: '相手の FIN はまだ届いていないので、それまでに受け取った分だけを確認応答する。',
+    ja: '相手の FIN はまだ届いていないので、それまでに受け取った分だけを確認応答します。',
   },
 } satisfies Record<string, LocalizedText>
 
@@ -128,11 +128,11 @@ function finMessage(
     description: ackOfFin
       ? {
           en: 'Says “I have no more data to send.” The other side has already closed its direction, so this closes the connection in both directions.',
-          ja: '「もう送るデータはない」と伝える。相手はすでに自分の向きを閉じているので、これで両方の向きが閉じる。',
+          ja: '「もう送るデータはない」と伝えます。相手はすでに自分の向きを閉じているので、これで両方の向きが閉じます。',
         }
       : {
           en: 'Says “I have no more data to send.” The sender can still receive data until the other side closes too.',
-          ja: '「もう送るデータはない」と伝える。送った側も、相手が閉じるまではデータを受け取れる。',
+          ja: '「もう送るデータはない」と伝えます。送った側も、相手が閉じるまではデータを受け取れます。',
         },
     fields: [
       ports(from),
@@ -142,7 +142,7 @@ function finMessage(
         highlight: true,
         description: {
           en: 'Finish (no more data from the sender)',
-          ja: '送信の終了（これ以上データを送らない）',
+          ja: '送信の終了です（これ以上データを送りません）。',
         },
       },
       { name: 'Seq', value: String(seq), highlight: true, description: FIELD_TEXT.seqFin },
@@ -165,14 +165,14 @@ function ackMessage(id: string, from: ActorId, seq: number, ack: number): Messag
     status: 'delivered',
     description: {
       en: 'Acknowledges the other side’s FIN.',
-      ja: '相手の FIN を確認応答する。',
+      ja: '相手の FIN を確認応答します。',
     },
     fields: [
       ports(from),
       {
         name: 'Flags',
         value: 'ACK',
-        description: { en: 'Acknowledgment', ja: '確認応答' },
+        description: { en: 'Acknowledgment', ja: '確認応答です。' },
       },
       { name: 'Seq', value: String(seq), description: FIELD_TEXT.seqAck },
       { name: 'Ack', value: String(ack), highlight: true, description: FIELD_TEXT.ackFin },
@@ -185,7 +185,7 @@ const establishedStep: Step = {
   title: { en: 'The connection is established', ja: '接続が確立している' },
   description: {
     en: `The three-way handshake has finished and both sides are ESTABLISHED. The client’s next sequence number is ${String(CLIENT_SEQ)} and the server’s is ${String(SERVER_SEQ)}. Each direction of the connection is closed separately.`,
-    ja: `3 ウェイハンドシェイクが終わり、両者とも ESTABLISHED。クライアントが次に送るシーケンス番号は ${String(CLIENT_SEQ)}、サーバーは ${String(SERVER_SEQ)}。接続は送信の向きごとに別々に閉じる。`,
+    ja: `3 ウェイハンドシェイクが終わり、両者とも ESTABLISHED です。クライアントが次に送るシーケンス番号は ${String(CLIENT_SEQ)}、サーバーは ${String(SERVER_SEQ)} です。接続は送信の向きごとに別々に閉じます。`,
   },
   events: [
     set(CLIENT, STATE, 'ESTABLISHED'),
@@ -205,7 +205,7 @@ const timeWaitExpiresStep = (actorIds: readonly ActorId[]): Step => ({
   },
   description: {
     en: 'After waiting twice the maximum segment lifetime (MSL is 2 minutes in RFC 9293, so 4 minutes), any old segments of this connection have disappeared from the network, and the connection is finally CLOSED. Many implementations use a shorter wait; Linux, for example, waits 60 seconds.',
-    ja: 'セグメントの最大生存時間（MSL。RFC 9293 では 2 分）の 2 倍（4 分）待つと、この接続の古いセグメントはネットワークから消えている。これでようやく CLOSED になる。実装ではもっと短いことが多く、たとえば Linux は 60 秒待つ。',
+    ja: 'セグメントの最大生存時間（MSL。RFC 9293 では 2 分）の 2 倍（4 分）待つと、この接続の古いセグメントはネットワークから消えています。これでようやく CLOSED になります。実装ではもっと短いことが多く、たとえば Linux は 60 秒待ちます。',
   },
   // 両者が TIME-WAIT のとき（同時クローズ）も、タイマーはほぼ同時に満了するので 1 つだけ示す（経過時間を二重に数えない）
   events: [
@@ -228,7 +228,7 @@ function normalClose(lastAckLost: boolean): Step[] {
       title: { en: 'The client sends a FIN', ja: 'クライアントが FIN を送る' },
       description: {
         en: 'The client application closes the connection (for example with close()). The client has no more data to send, so it sends a FIN and moves to FIN-WAIT-1.',
-        ja: 'クライアントのアプリケーションが接続を閉じる（close() など）。もう送るデータはないので、クライアントは FIN を送って FIN-WAIT-1 に移る。',
+        ja: 'クライアントのアプリケーションが接続を閉じます（close() など）。もう送るデータはないので、クライアントは FIN を送って FIN-WAIT-1 に移ります。',
       },
       events: [
         set(CLIENT, STATE, 'FIN-WAIT-1'),
@@ -244,7 +244,7 @@ function normalClose(lastAckLost: boolean): Step[] {
       },
       description: {
         en: `The server acknowledges the FIN (Ack = ${String(CLIENT_SEQ + 1)}) and moves to CLOSE-WAIT. It tells its application that the client has finished sending (end of file). When the ACK arrives, the client moves to FIN-WAIT-2. The connection is now half-closed: the server can still send data to the client.`,
-        ja: `サーバーは FIN を確認応答し（Ack = ${String(CLIENT_SEQ + 1)}）、CLOSE-WAIT に移る。アプリケーションには、クライアントの送信が終わったこと（ファイルの終わり）を伝える。ACK が届くと、クライアントは FIN-WAIT-2 に移る。これで接続は半分だけ閉じた状態（ハーフクローズ）で、サーバーはまだクライアントにデータを送れる。`,
+        ja: `サーバーは FIN を確認応答し（Ack = ${String(CLIENT_SEQ + 1)}）、CLOSE-WAIT に移ります。アプリケーションには、クライアントの送信が終わったこと（ファイルの終わり）を伝えます。ACK が届くと、クライアントは FIN-WAIT-2 に移ります。これで接続は半分だけ閉じた状態（ハーフクローズ）になり、サーバーはまだクライアントにデータを送れます。`,
       },
       events: [
         set(SERVER, STATE, 'CLOSE-WAIT'),
@@ -258,7 +258,7 @@ function normalClose(lastAckLost: boolean): Step[] {
       title: { en: 'The server sends its FIN', ja: 'サーバーも FIN を送る' },
       description: {
         en: 'When the server application has finished and closes its side too, the server sends its own FIN and moves to LAST-ACK. If the application never closes, the server stays in CLOSE-WAIT.',
-        ja: 'サーバーのアプリケーションも処理を終えて閉じると、サーバーは自分の FIN を送って LAST-ACK に移る。アプリケーションが閉じなければ、サーバーは CLOSE-WAIT のまま残る。',
+        ja: 'サーバーのアプリケーションも処理を終えて閉じると、サーバーは自分の FIN を送って LAST-ACK に移ります。アプリケーションが閉じなければ、サーバーは CLOSE-WAIT のまま残ります。',
       },
       events: [
         set(SERVER, STATE, 'LAST-ACK'),
@@ -276,7 +276,7 @@ function normalClose(lastAckLost: boolean): Step[] {
         : { en: 'The client acknowledges the FIN', ja: 'クライアントが FIN を確認応答する' },
       description: {
         en: `The client acknowledges the server’s FIN (Ack = ${String(SERVER_SEQ + 1)}) and moves to TIME-WAIT. It starts a timer of twice the maximum segment lifetime (2MSL).${lastAckLost ? ' The ACK is lost on the way to the server.' : ''}`,
-        ja: `クライアントはサーバーの FIN を確認応答し（Ack = ${String(SERVER_SEQ + 1)}）、TIME-WAIT に移る。セグメントの最大生存時間の 2 倍（2MSL）のタイマーを開始する。${lastAckLost ? 'この ACK はサーバーに届く前に失われる。' : ''}`,
+        ja: `クライアントはサーバーの FIN を確認応答し（Ack = ${String(SERVER_SEQ + 1)}）、TIME-WAIT に移ります。セグメントの最大生存時間の 2 倍（2MSL）のタイマーを開始します。${lastAckLost ? 'この ACK はサーバーに届く前に失われます。' : ''}`,
       },
       events: [
         set(CLIENT, STATE, 'TIME-WAIT'),
@@ -294,7 +294,7 @@ function normalClose(lastAckLost: boolean): Step[] {
       },
       description: {
         en: 'The server’s FIN was not acknowledged within the retransmission timeout, so the server sends it again. The client is still in TIME-WAIT, so it can acknowledge the FIN again and restarts its 2MSL timer. This is one reason for TIME-WAIT: without it, the client would have forgotten the connection and answered the FIN with a reset.',
-        ja: 'サーバーの FIN が再送タイムアウト以内に確認応答されなかったので、サーバーは FIN をもう一度送る。クライアントはまだ TIME-WAIT にいるので、もう一度確認応答でき、2MSL のタイマーをやり直す。これが TIME-WAIT がある理由の 1 つで、TIME-WAIT がなければクライアントは接続を忘れていて、FIN にリセット（RST）を返してしまう。',
+        ja: 'サーバーの FIN が再送タイムアウト以内に確認応答されなかったので、サーバーは FIN をもう一度送ります。クライアントはまだ TIME-WAIT にいるので、もう一度確認応答でき、2MSL のタイマーをやり直します。これが TIME-WAIT がある理由の 1 つで、TIME-WAIT がなければクライアントは接続を忘れていて、FIN にリセット（RST）を返してしまいます。',
       },
       events: [
         timer(SERVER, 'RTO', RTO_MS),
@@ -309,7 +309,7 @@ function normalClose(lastAckLost: boolean): Step[] {
       title: { en: 'The server closes the connection', ja: 'サーバーが接続を閉じる' },
       description: {
         en: 'The ACK of its FIN has arrived, so the server deletes the connection and returns to CLOSED right away.',
-        ja: '自分の FIN への ACK が届いたので、サーバーは接続を削除し、すぐに CLOSED に戻る。',
+        ja: '自分の FIN への ACK が届いたので、サーバーは接続を削除し、すぐに CLOSED に戻ります。',
       },
       events: [set(SERVER, STATE, 'CLOSED'), set(SERVER, SND_NXT, '-'), set(SERVER, RCV_NXT, '-')],
     },
@@ -325,7 +325,7 @@ function simultaneousClose(): Step[] {
       title: { en: 'Both sides send a FIN at the same time', ja: '両者が同時に FIN を送る' },
       description: {
         en: 'Both applications close the connection at about the same time. Each side sends a FIN before receiving the other’s, and moves to FIN-WAIT-1.',
-        ja: '両方のアプリケーションがほぼ同時に接続を閉じる。どちらも相手の FIN を受け取る前に自分の FIN を送り、FIN-WAIT-1 に移る。',
+        ja: '両方のアプリケーションがほぼ同時に接続を閉じます。どちらも相手の FIN を受け取る前に自分の FIN を送り、FIN-WAIT-1 に移ります。',
       },
       events: [
         set(CLIENT, STATE, 'FIN-WAIT-1'),
@@ -344,7 +344,7 @@ function simultaneousClose(): Step[] {
       },
       description: {
         en: 'Each side receives a FIN while still in FIN-WAIT-1, so it acknowledges the FIN and moves to CLOSING (waiting for the ACK of its own FIN).',
-        ja: 'どちらも FIN-WAIT-1 のまま相手の FIN を受け取るので、FIN を確認応答して CLOSING に移る（自分の FIN への ACK を待つ）。',
+        ja: 'どちらも FIN-WAIT-1 のまま相手の FIN を受け取るので、FIN を確認応答して CLOSING に移ります（自分の FIN への ACK を待ちます）。',
       },
       events: [
         set(CLIENT, STATE, 'CLOSING'),
@@ -360,7 +360,7 @@ function simultaneousClose(): Step[] {
       title: { en: 'Both sides enter TIME-WAIT', ja: '両者とも TIME-WAIT に入る' },
       description: {
         en: 'When the ACK of its own FIN arrives, each side moves from CLOSING to TIME-WAIT. In a simultaneous close, both sides wait for 2MSL.',
-        ja: '自分の FIN への ACK が届くと、どちらも CLOSING から TIME-WAIT に移る。同時クローズでは、両者とも 2MSL 待つ。',
+        ja: '自分の FIN への ACK が届くと、どちらも CLOSING から TIME-WAIT に移ります。同時クローズでは、両者とも 2MSL 待ちます。',
       },
       events: [set(CLIENT, STATE, 'TIME-WAIT'), set(SERVER, STATE, 'TIME-WAIT')],
     },
@@ -375,7 +375,7 @@ function abortClose(): Step[] {
       title: { en: 'The client aborts with a reset', ja: 'クライアントがリセットで中断する' },
       description: {
         en: 'The client application aborts the connection instead of closing it (for example close() with SO_LINGER set to 0). The client sends a reset (RST) and deletes the connection at once, without waiting for anything.',
-        ja: 'クライアントのアプリケーションが、接続を閉じる代わりに中断する（SO_LINGER を 0 にした close() など）。クライアントはリセット（RST）を送り、何も待たずにすぐ接続を削除する。',
+        ja: 'クライアントのアプリケーションが、接続を閉じる代わりに中断します（SO_LINGER を 0 にした close() など）。クライアントはリセット（RST）を送り、何も待たずにすぐ接続を削除します。',
       },
       events: [
         set(CLIENT, STATE, 'CLOSED'),
@@ -389,7 +389,7 @@ function abortClose(): Step[] {
           status: 'delivered',
           description: {
             en: 'Aborts the connection. No acknowledgment is expected, and data not yet delivered is discarded.',
-            ja: '接続を中断する。確認応答は求めず、まだ届けていないデータは捨てられる。',
+            ja: '接続を中断します。確認応答は求めず、まだ届けていないデータは捨てられます。',
           },
           fields: [
             ports(CLIENT),
@@ -397,14 +397,14 @@ function abortClose(): Step[] {
               name: 'Flags',
               value: 'RST',
               highlight: true,
-              description: { en: 'Reset the connection', ja: '接続のリセット' },
+              description: { en: 'Reset the connection', ja: '接続のリセットです。' },
             },
             {
               name: 'Seq',
               value: String(CLIENT_SEQ),
               description: {
                 en: 'SND.NXT. The receiver accepts the reset only if this number is within its receive window.',
-                ja: 'SND.NXT。受け取った側は、この番号が受信ウィンドウの中にあるときだけリセットを受け入れる。',
+                ja: 'SND.NXT です。受け取った側は、この番号が受信ウィンドウの中にあるときだけリセットを受け入れます。',
               },
             },
           ],
@@ -416,7 +416,7 @@ function abortClose(): Step[] {
       title: { en: 'The server drops the connection', ja: 'サーバーが接続を捨てる' },
       description: {
         en: 'The server accepts the reset and goes straight to CLOSED. Its application is told that the connection was reset (ECONNRESET). There is no TIME-WAIT, so old segments may still be in the network.',
-        ja: 'サーバーはリセットを受け入れ、そのまま CLOSED になる。アプリケーションには接続がリセットされたこと（ECONNRESET）が伝えられる。TIME-WAIT はないので、古いセグメントがネットワークに残っているかもしれない。',
+        ja: 'サーバーはリセットを受け入れ、そのまま CLOSED になります。アプリケーションには接続がリセットされたこと（ECONNRESET）が伝えられます。TIME-WAIT はないので、古いセグメントがネットワークに残っているかもしれません。',
       },
       events: [set(SERVER, STATE, 'CLOSED'), set(SERVER, SND_NXT, '-'), set(SERVER, RCV_NXT, '-')],
     },
@@ -463,7 +463,7 @@ export const tcpCloseScenario: Scenario<TcpCloseOptions> = {
       label: { en: 'Lose the client’s last ACK', ja: 'クライアントの最後の ACK をロスさせる' },
       description: {
         en: 'See why TIME-WAIT is needed. Only has an effect when the client closes first.',
-        ja: 'TIME-WAIT が必要な理由を確かめる。クライアントが先に閉じるときだけ影響する。',
+        ja: 'TIME-WAIT が必要な理由を確かめます。クライアントが先に閉じるときだけ影響します。',
       },
       defaultValue: false,
     },

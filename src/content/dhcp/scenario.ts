@@ -137,32 +137,32 @@ const OPT = {
 const SERVER_PARAMETERS = [OPT.serverId, OPT.lease, OPT.t1, OPT.t2, OPT.mask, OPT.router, OPT.dns]
 
 const OPTION_TEXT: Readonly<Record<number, LocalizedText>> = {
-  53: { en: 'Which DHCP message this is', ja: 'DHCP のどのメッセージか' },
+  53: { en: 'Which DHCP message this is', ja: 'DHCP のどのメッセージかを示します。' },
   61: {
     en: 'Identifies the client (type 1 = Ethernet, then its MAC address)',
-    ja: 'クライアントを見分ける値（1 = Ethernet、続けて MAC アドレス）',
+    ja: 'クライアントを見分ける値です（1 = Ethernet、続けて MAC アドレス）。',
   },
   55: {
     en: 'Settings the client wants: 1 subnet mask, 3 router, 6 DNS server',
-    ja: 'クライアントが欲しい設定。1 はサブネットマスク、3 はルーター、6 は DNS サーバー',
+    ja: 'クライアントが欲しい設定です。1 はサブネットマスク、3 はルーター、6 は DNS サーバーです。',
   },
-  50: { en: 'The address the client asks for', ja: 'クライアントが求めるアドレス' },
+  50: { en: 'The address the client asks for', ja: 'クライアントが求めるアドレスです。' },
   54: {
     en: 'Which server this is about (the server’s own address)',
-    ja: 'どのサーバーとのやり取りか（サーバー自身のアドレス）',
+    ja: 'どのサーバーとのやり取りかを示します（サーバー自身のアドレス）。',
   },
-  51: { en: 'How long the address may be used', ja: 'アドレスを使ってよい期間' },
+  51: { en: 'How long the address may be used', ja: 'アドレスを使ってよい期間です。' },
   58: {
     en: 'When to start renewing (half of the lease)',
-    ja: '更新を始める時刻（リースの半分）',
+    ja: '更新を始める時刻です（リースの半分）。',
   },
   59: {
     en: 'When to ask any server if renewal fails (7/8 of the lease)',
-    ja: '更新できないとき、どのサーバーにでも尋ね始める時刻（リースの 8 分の 7）',
+    ja: '更新できないとき、どのサーバーにでも尋ね始める時刻です（リースの 8 分の 7）。',
   },
-  1: { en: 'Subnet mask to use', ja: '使うサブネットマスク' },
-  3: { en: 'Default gateway', ja: 'デフォルトゲートウェイ' },
-  6: { en: 'DNS resolver', ja: 'DNS のリゾルバー' },
+  1: { en: 'Subnet mask to use', ja: '使うサブネットマスクです。' },
+  3: { en: 'Default gateway', ja: 'デフォルトゲートウェイです。' },
+  6: { en: 'DNS resolver', ja: 'DNS のリゾルバーです。' },
 }
 
 interface DhcpMessageSpec {
@@ -189,7 +189,7 @@ function dhcpMessage(spec: DhcpMessageSpec): Message {
       name: 'Eth Dst',
       value: spec.ethDst,
       highlight: spec.ethDst === BROADCAST_MAC,
-      description: { en: 'Ethernet destination', ja: 'Ethernet の宛先' },
+      description: { en: 'Ethernet destination', ja: 'Ethernet の宛先です。' },
     },
     {
       name: 'IP Src → Dst',
@@ -199,16 +199,16 @@ function dhcpMessage(spec: DhcpMessageSpec): Message {
         spec.ipSrc === ZERO
           ? {
               en: 'The client has no address yet, so it sends from 0.0.0.0 to everyone (255.255.255.255)',
-              ja: 'クライアントにはまだアドレスがないので、0.0.0.0 から全員（255.255.255.255）に送る',
+              ja: 'クライアントにはまだアドレスがないので、0.0.0.0 から全員（255.255.255.255）に送ります。',
             }
-          : { en: 'IP source and destination', ja: 'IP の送信元と宛先' },
+          : { en: 'IP source and destination', ja: 'IP の送信元と宛先です。' },
     },
     {
       name: 'UDP port',
       value: `${srcPort} → ${dstPort}`,
       description: {
         en: 'Clients use port 68, servers port 67',
-        ja: 'クライアントはポート 68、サーバーは 67',
+        ja: 'クライアントはポート 68、サーバーは 67 を使います。',
       },
     },
     {
@@ -216,7 +216,7 @@ function dhcpMessage(spec: DhcpMessageSpec): Message {
       value: spec.fromClient ? '1 (BOOTREQUEST)' : '2 (BOOTREPLY)',
       description: {
         en: '1 from a client, 2 from a server',
-        ja: 'クライアントからは 1、サーバーからは 2',
+        ja: 'クライアントからは 1、サーバーからは 2 です。',
       },
     },
     {
@@ -224,7 +224,7 @@ function dhcpMessage(spec: DhcpMessageSpec): Message {
       value: VALUES.xid,
       description: {
         en: 'Transaction ID chosen by the client; every message of this exchange carries the same value',
-        ja: 'クライアントが選ぶやり取りの番号。このやり取りのメッセージはすべて同じ値',
+        ja: 'クライアントが選ぶやり取りの番号です。このやり取りのメッセージはすべて同じ値になります。',
       },
     },
     {
@@ -232,7 +232,7 @@ function dhcpMessage(spec: DhcpMessageSpec): Message {
       value: String(spec.secs ?? 0),
       description: {
         en: 'Seconds since the client started trying',
-        ja: 'クライアントが始めてからの秒数',
+        ja: 'クライアントが始めてからの秒数です。',
       },
     },
     {
@@ -240,7 +240,7 @@ function dhcpMessage(spec: DhcpMessageSpec): Message {
       value: spec.broadcastFlag ? '0x8000 (BROADCAST)' : '0x0000',
       description: {
         en: 'BROADCAST bit: “I cannot receive unicast yet, please broadcast your reply”',
-        ja: 'BROADCAST ビット。「まだユニキャストを受け取れないので、応答はブロードキャストで」',
+        ja: 'BROADCAST ビットです。「まだユニキャストを受け取れないので、応答はブロードキャストで送ってください」という意味です。',
       },
     },
     {
@@ -248,7 +248,7 @@ function dhcpMessage(spec: DhcpMessageSpec): Message {
       value: spec.ciaddr,
       description: {
         en: 'Client’s current address (only when it already has one)',
-        ja: 'クライアントが今使っているアドレス（すでに持っているときだけ）',
+        ja: 'クライアントが今使っているアドレスです（すでに持っているときだけ入ります）。',
       },
     },
     {
@@ -257,13 +257,13 @@ function dhcpMessage(spec: DhcpMessageSpec): Message {
       highlight: spec.yiaddr !== ZERO,
       description: {
         en: '“Your” address: offered or assigned by the server',
-        ja: 'サーバーが提示・割り当てる「あなたの」アドレス',
+        ja: 'サーバーが提示・割り当てる「あなたの」アドレスです。',
       },
     },
     {
       name: 'chaddr',
       value: VALUES.pcMac,
-      description: { en: 'Client’s MAC address', ja: 'クライアントの MAC アドレス' },
+      description: { en: 'Client’s MAC address', ja: 'クライアントの MAC アドレスです。' },
     },
     ...spec.options.map(([code, name, value]): PacketField => ({
       name: `Option ${String(code)} (${name})`,
@@ -313,7 +313,7 @@ function ackStep(broadcast: boolean): Step {
     title: { en: 'The server confirms with DHCPACK', ja: 'サーバーが DHCPACK で確定する' },
     description: {
       en: `The server confirms the lease for ${String(VALUES.leaseS)} seconds and sends all the settings again.${broadcast ? '' : ' The client already uses the address, so the reply is sent to it directly (unicast).'}`,
-      ja: `サーバーは ${String(VALUES.leaseS)} 秒のリースを確定し、設定をもう一度すべて送る。${broadcast ? '' : 'クライアントはすでにアドレスを使っているので、応答はクライアントに直接送る（ユニキャスト）。'}`,
+      ja: `サーバーは ${String(VALUES.leaseS)} 秒のリースを確定し、設定をもう一度すべて送ります。${broadcast ? '' : 'クライアントはすでにアドレスを使っているので、応答はクライアントに直接送ります（ユニキャスト）。'}`,
     },
     events: [
       set(SERVER, LEASES, table(LEASE_COLUMNS, [leaseRow('BOUND')])),
@@ -331,7 +331,7 @@ function ackStep(broadcast: boolean): Step {
           options: [OPT.type('DHCPACK'), ...SERVER_PARAMETERS],
           description: {
             en: 'The server confirms the address and the settings.',
-            ja: 'サーバーがアドレスと設定を確定する。',
+            ja: 'サーバーがアドレスと設定を確定します。',
           },
         }),
       ),
@@ -351,7 +351,7 @@ function nakSteps(
       title: { en: 'The server refuses with DHCPNAK', ja: 'サーバーが DHCPNAK で断る' },
       description: {
         en: `${reason.en} The server answers with DHCPNAK. Without a relay agent, a NAK is always broadcast.`,
-        ja: `${reason.ja}サーバーは DHCPNAK で答える。リレーエージェントがなければ、NAK は必ずブロードキャストで送る。`,
+        ja: `${reason.ja}サーバーは DHCPNAK で答えます。リレーエージェントがなければ、NAK は必ずブロードキャストで送ります。`,
       },
       events: [
         set(SERVER, LEASES, leases),
@@ -369,7 +369,7 @@ function nakSteps(
             options: [OPT.type('DHCPNAK'), OPT.serverId],
             description: {
               en: 'The server refuses the request.',
-              ja: 'サーバーが要求を断る。',
+              ja: 'サーバーが要求を断ります。',
             },
           }),
         ),
@@ -385,8 +385,8 @@ function nakSteps(
             : `The client must stop using ${ciaddr} at once, goes back to INIT, and starts again with DHCPDISCOVER.`,
         ja:
           ciaddr === ZERO
-            ? 'クライアントはそのアドレスを使えない。INIT に戻り、DHCPDISCOVER からやり直す。'
-            : `クライアントは ${ciaddr} をすぐに使うのをやめ、INIT に戻って DHCPDISCOVER からやり直す。`,
+            ? 'クライアントはそのアドレスを使えません。INIT に戻り、DHCPDISCOVER からやり直します。'
+            : `クライアントは ${ciaddr} をすぐに使うのをやめ、INIT に戻って DHCPDISCOVER からやり直します。`,
       },
       events: [
         set(PC, STATE, 'INIT'),
@@ -417,7 +417,7 @@ function initFlow(options: DhcpOptions): Step[] {
       options: [OPT.type('DHCPDISCOVER'), OPT.clientId, OPT.paramList],
       description: {
         en: '“Is there a DHCP server? I need an address.”',
-        ja: '「DHCP サーバーはいますか？ アドレスが欲しい」',
+        ja: '「DHCP サーバーはいますか？ アドレスが欲しいです」',
       },
     })
 
@@ -427,7 +427,7 @@ function initFlow(options: DhcpOptions): Step[] {
       title: { en: 'The PC has no address yet', ja: 'PC にはまだアドレスがない' },
       description: {
         en: 'The PC has just connected to the network. It has no IP address and does not know the server’s address, so it can only send to everyone: from 0.0.0.0 to the broadcast address 255.255.255.255.',
-        ja: 'PC はネットワークにつながったばかり。IP アドレスがなく、サーバーのアドレスもわからないので、全員に送るしかない。送信元 0.0.0.0 から、ブロードキャストアドレス 255.255.255.255 へ。',
+        ja: 'PC はネットワークにつながったばかりです。IP アドレスがなく、サーバーのアドレスもわからないので、全員に送るしかありません。送信元 0.0.0.0 から、ブロードキャストアドレス 255.255.255.255 へ送ります。',
       },
       events: [set(PC, STATE, 'INIT')],
     },
@@ -441,7 +441,7 @@ function initFlow(options: DhcpOptions): Step[] {
         : { en: 'The PC broadcasts DHCPDISCOVER', ja: 'PC が DHCPDISCOVER をブロードキャストする' },
       description: {
         en: `The PC picks a transaction ID (xid ${VALUES.xid}) and asks for the settings it needs (option 55). It moves to SELECTING and waits for offers.${options.discoverLost ? ' The message is lost on the way.' : ''}`,
-        ja: `PC はやり取りの番号（xid ${VALUES.xid}）を決め、欲しい設定（オプション 55）を添えて尋ねる。SELECTING に移り、提示を待つ。${options.discoverLost ? 'このメッセージは途中で失われる。' : ''}`,
+        ja: `PC はやり取りの番号（xid ${VALUES.xid}）を決め、欲しい設定（オプション 55）を添えて尋ねます。SELECTING に移り、提示を待ちます。${options.discoverLost ? 'このメッセージは途中で失われます。' : ''}`,
       },
       events: [
         set(PC, STATE, 'SELECTING'),
@@ -455,7 +455,7 @@ function initFlow(options: DhcpOptions): Step[] {
       title: { en: 'No offer: the PC tries again', ja: '提示が来ない: PC がもう一度送る' },
       description: {
         en: 'No DHCPOFFER arrived within about 4 seconds, so the PC sends DHCPDISCOVER again with the same xid. The wait doubles on each retry (8, 16 … up to 64 seconds).',
-        ja: '約 4 秒以内に DHCPOFFER が来なかったので、PC は同じ xid で DHCPDISCOVER をもう一度送る。待ち時間は再送のたびに倍になる（8、16…、最大 64 秒）。',
+        ja: '約 4 秒以内に DHCPOFFER が来なかったので、PC は同じ xid で DHCPDISCOVER をもう一度送ります。待ち時間は再送のたびに倍になります（8、16…、最大 64 秒）。',
       },
       events: [
         { kind: 'timer', actorId: PC, name: 'retransmit', durationMs: FIRST_RETRANSMIT_MS },
@@ -469,7 +469,7 @@ function initFlow(options: DhcpOptions): Step[] {
       title: { en: 'The server offers an address', ja: 'サーバーがアドレスを提示する' },
       description: {
         en: `The server picks a free address (${VALUES.offered}), reserves it for this client, and offers it with the other settings: the subnet mask, the router, the DNS server, and how long the lease lasts.`,
-        ja: `サーバーは空いているアドレス（${VALUES.offered}）を選んでこのクライアントのために確保し、ほかの設定（サブネットマスク、ルーター、DNS サーバー、リースの期間）と一緒に提示する。`,
+        ja: `サーバーは空いているアドレス（${VALUES.offered}）を選んでこのクライアントのために確保し、ほかの設定（サブネットマスク、ルーター、DNS サーバー、リースの期間）と一緒に提示します。`,
       },
       events: [
         set(SERVER, LEASES, table(LEASE_COLUMNS, [leaseRow('OFFERED')])),
@@ -498,7 +498,7 @@ function initFlow(options: DhcpOptions): Step[] {
       title: { en: 'The PC requests the offered address', ja: 'PC が提示されたアドレスを求める' },
       description: {
         en: 'The PC answers with DHCPREQUEST, naming the offered address (option 50) and the chosen server (option 54). It is still broadcast, so that any other server that made an offer learns it was not chosen. The PC moves to REQUESTING.',
-        ja: 'PC は DHCPREQUEST で答え、提示されたアドレス（オプション 50）と選んだサーバー（オプション 54）を示す。まだブロードキャストで送るので、ほかに提示したサーバーがあれば、選ばれなかったことがわかる。PC は REQUESTING に移る。',
+        ja: 'PC は DHCPREQUEST で答え、提示されたアドレス（オプション 50）と選んだサーバー（オプション 54）を示します。まだブロードキャストで送るので、ほかに提示したサーバーがあれば、選ばれなかったことがわかります。PC は REQUESTING に移ります。',
       },
       events: [
         set(PC, STATE, 'REQUESTING'),
@@ -536,7 +536,7 @@ function initFlow(options: DhcpOptions): Step[] {
       ...nakSteps(
         {
           en: 'Meanwhile, the offered address was given to another device (PC 2).',
-          ja: 'その間に、提示したアドレスはほかの機器（PC 2）に割り当てられてしまった。',
+          ja: 'その間に、提示したアドレスはほかの機器（PC 2）に割り当てられてしまいました。',
         },
         true,
         ZERO,
@@ -555,7 +555,7 @@ function boundStep(): Step {
     title: { en: 'The PC starts using the address', ja: 'PC がアドレスを使い始める' },
     description: {
       en: `The PC configures ${VALUES.offered}/24, the default gateway ${VALUES.server}, and the DNS server ${VALUES.dns}, and moves to BOUND. Before using the address, the client should check with ARP that no other device already uses it. At T1 (${String(VALUES.t1S)} s) it will start renewing the lease.`,
-      ja: `PC は ${VALUES.offered}/24、デフォルトゲートウェイ ${VALUES.server}、DNS サーバー ${VALUES.dns} を設定し、BOUND に移る。使う前に、ほかの機器がそのアドレスを使っていないかを ARP で確かめるとよい。T1（${String(VALUES.t1S)} 秒）になると、リースの更新を始める。`,
+      ja: `PC は ${VALUES.offered}/24、デフォルトゲートウェイ ${VALUES.server}、DNS サーバー ${VALUES.dns} を設定し、BOUND に移ります。使う前に、ほかの機器がそのアドレスを使っていないかを ARP で確かめるとよいです。T1（${String(VALUES.t1S)} 秒）になると、リースの更新を始めます。`,
     },
     events: boundEvents(),
   }
@@ -568,7 +568,7 @@ function renewFlow(options: DhcpOptions): Step[] {
       title: { en: 'The PC is using its address', ja: 'PC はアドレスを使っている' },
       description: {
         en: `The PC got ${VALUES.offered} earlier and is in BOUND. The lease lasts ${String(VALUES.leaseS)} seconds.`,
-        ja: `PC は前に ${VALUES.offered} をもらっていて、BOUND にいる。リースの期間は ${String(VALUES.leaseS)} 秒。`,
+        ja: `PC は前に ${VALUES.offered} をもらっていて、BOUND にいます。リースの期間は ${String(VALUES.leaseS)} 秒です。`,
       },
       events: [...boundEvents(), set(SERVER, LEASES, table(LEASE_COLUMNS, [leaseRow('BOUND')]))],
     },
@@ -577,7 +577,7 @@ function renewFlow(options: DhcpOptions): Step[] {
       title: { en: 'T1: time to renew', ja: 'T1: 更新の時刻' },
       description: {
         en: `Half of the lease (T1 = ${String(VALUES.t1S)} s) has passed, so the PC moves to RENEWING and asks the same server to extend it. If that fails until T2 (${String(VALUES.t2S)} s), it moves to REBINDING and broadcasts to any server.`,
-        ja: `リースの半分（T1 = ${String(VALUES.t1S)} 秒）が過ぎたので、PC は RENEWING に移り、同じサーバーに延長を頼む。T2（${String(VALUES.t2S)} 秒）までに更新できなければ、REBINDING に移り、どのサーバーにでもブロードキャストで頼む。`,
+        ja: `リースの半分（T1 = ${String(VALUES.t1S)} 秒）が過ぎたので、PC は RENEWING に移り、同じサーバーに延長を頼みます。T2（${String(VALUES.t2S)} 秒）までに更新できなければ、REBINDING に移り、どのサーバーにでもブロードキャストで頼みます。`,
       },
       events: [
         { kind: 'timer', actorId: PC, name: 'T1', durationMs: VALUES.t1S * 1000 },
@@ -589,7 +589,7 @@ function renewFlow(options: DhcpOptions): Step[] {
       title: { en: 'The PC asks the server directly', ja: 'PC がサーバーに直接頼む' },
       description: {
         en: 'Now the PC has an address and knows the server, so it sends DHCPREQUEST by unicast from 192.168.1.10 and puts its address in ciaddr. In this state the request must not contain option 50 or option 54. It repeats the list of wanted settings (option 55) from DISCOVER.',
-        ja: 'PC はもうアドレスがあり、サーバーもわかっているので、DHCPREQUEST を 192.168.1.10 からユニキャストで送り、ciaddr に自分のアドレスを入れる。この状態の要求には、オプション 50 と 54 を入れてはならない。DISCOVER と同じ、欲しい設定の一覧（オプション 55）は繰り返す。',
+        ja: 'PC はもうアドレスがあり、サーバーもわかっているので、DHCPREQUEST を 192.168.1.10 からユニキャストで送り、ciaddr に自分のアドレスを入れます。この状態の要求には、オプション 50 と 54 を入れてはなりません。DISCOVER と同じ、欲しい設定の一覧（オプション 55）は繰り返します。',
       },
       events: [
         send(
@@ -618,7 +618,7 @@ function renewFlow(options: DhcpOptions): Step[] {
       ...nakSteps(
         {
           en: 'The server’s records say the lease already ended and the address now belongs to PC 2.',
-          ja: 'サーバーの記録では、リースはすでに終わっていて、アドレスは PC 2 のものになっている。',
+          ja: 'サーバーの記録では、リースはすでに終わっていて、アドレスは PC 2 のものになっています。',
         },
         false,
         VALUES.offered,
@@ -632,7 +632,7 @@ function renewFlow(options: DhcpOptions): Step[] {
     title: { en: 'The lease is extended', ja: 'リースが延びる' },
     description: {
       en: `The PC goes back to BOUND. The lease starts again from ${String(VALUES.leaseS)} seconds, and the next T1 is ${String(VALUES.t1S)} seconds from now.`,
-      ja: `PC は BOUND に戻る。リースはここからまた ${String(VALUES.leaseS)} 秒で、次の T1 は ${String(VALUES.t1S)} 秒後。`,
+      ja: `PC は BOUND に戻ります。リースはここからまた ${String(VALUES.leaseS)} 秒で、次の T1 は ${String(VALUES.t1S)} 秒後です。`,
     },
     events: [set(PC, STATE, 'BOUND')],
   })
@@ -649,7 +649,7 @@ function rebootFlow(options: DhcpOptions): Step[] {
       },
       description: {
         en: `The PC was restarted. It remembers that it used ${VALUES.offered}, so instead of starting from DISCOVER it asks to use the same address again (INIT-REBOOT).`,
-        ja: `PC が再起動した。前に ${VALUES.offered} を使っていたことを覚えているので、DISCOVER から始める代わりに、同じアドレスをもう一度使ってよいか尋ねる（INIT-REBOOT）。`,
+        ja: `PC が再起動しました。前に ${VALUES.offered} を使っていたことを覚えているので、DISCOVER から始める代わりに、同じアドレスをもう一度使ってよいか尋ねます（INIT-REBOOT）。`,
       },
       events: [
         set(PC, STATE, 'INIT-REBOOT'),
@@ -664,7 +664,7 @@ function rebootFlow(options: DhcpOptions): Step[] {
       },
       description: {
         en: 'The PC cannot use the address until it is confirmed, so it broadcasts DHCPREQUEST with the remembered address in option 50. It does not name a server (no option 54). It moves to REBOOTING.',
-        ja: '確かめられるまでアドレスは使えないので、PC は覚えていたアドレスをオプション 50 に入れて DHCPREQUEST をブロードキャストする。サーバーは指定しない（オプション 54 なし）。REBOOTING に移る。',
+        ja: '確かめられるまでアドレスは使えないので、PC は覚えていたアドレスをオプション 50 に入れて DHCPREQUEST をブロードキャストします。サーバーは指定しません（オプション 54 なし）。REBOOTING に移ります。',
       },
       events: [
         set(PC, STATE, 'REBOOTING'),
@@ -694,7 +694,7 @@ function rebootFlow(options: DhcpOptions): Step[] {
       ...nakSteps(
         {
           en: 'While the PC was off, its lease ended and the address was given to PC 2.',
-          ja: 'PC の電源が切れている間にリースが終わり、アドレスは PC 2 に割り当てられていた。',
+          ja: 'PC の電源が切れている間にリースが終わり、アドレスは PC 2 に割り当てられていました。',
         },
         true,
         ZERO,
@@ -753,7 +753,7 @@ export const dhcpScenario: Scenario<DhcpOptions> = {
       label: { en: 'Lose the first DHCPDISCOVER', ja: '最初の DHCPDISCOVER をロスさせる' },
       description: {
         en: 'Only has an effect on the first connection.',
-        ja: '初めてつなぐときだけ影響する。',
+        ja: '初めてつなぐときだけ影響します。',
       },
       defaultValue: false,
     },

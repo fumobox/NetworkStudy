@@ -41,7 +41,7 @@ export const DNS_RESOLUTION_META = {
   title: { en: 'DNS name resolution', ja: 'DNS の名前解決' },
   summary: {
     en: 'How a name like www.example.com becomes an IP address: a resolver follows referrals from the root to the right server, and caches what it learns.',
-    ja: 'www.example.com のような名前が IP アドレスになるまで。リゾルバーがルートから委任をたどって担当のサーバーにたどり着き、わかったことをキャッシュする流れ。',
+    ja: 'www.example.com のような名前が IP アドレスになるまでをたどります。リゾルバーがルートから委任をたどって担当のサーバーにたどり着き、わかったことをキャッシュする流れを学びます。',
   },
   kind: 'sequence',
   difficulty: 'beginner',
@@ -54,7 +54,7 @@ export const TCP_HANDSHAKE_META = {
   title: { en: 'TCP three-way handshake', ja: 'TCP 3 ウェイハンドシェイク' },
   summary: {
     en: 'How two hosts agree on sequence numbers and open a TCP connection, and what happens when a segment is lost or the port is closed.',
-    ja: '2 つのホストがシーケンス番号を合わせて TCP の接続を開く流れと、セグメントが失われたときやポートが閉じているときに何が起きるか。',
+    ja: '2 つのホストがシーケンス番号を合わせて TCP の接続を開く流れと、セグメントが失われたときやポートが閉じているときに何が起きるかを学びます。',
   },
   kind: 'sequence',
   difficulty: 'beginner',
@@ -67,7 +67,7 @@ export const TLS_HANDSHAKE_META = {
   title: { en: 'TLS 1.3 handshake and certificates', ja: 'TLS 1.3 のハンドシェイクと証明書' },
   summary: {
     en: 'How a browser and a server agree on keys in one round trip, and how the browser checks the server’s certificate chain before trusting it.',
-    ja: 'ブラウザーとサーバーが 1 往復で鍵を合わせる流れと、ブラウザーがサーバーの証明書チェーンを確かめてから信頼するまで。',
+    ja: 'ブラウザーとサーバーが 1 往復で鍵を合わせる流れと、ブラウザーがサーバーの証明書チェーンを確かめてから信頼するまでを学びます。',
   },
   kind: 'sequence',
   difficulty: 'intermediate',
@@ -81,7 +81,7 @@ export const TCP_CLOSE_META = {
   title: { en: 'Closing a TCP connection', ja: 'TCP の接続の終了' },
   summary: {
     en: 'How the two sides close a TCP connection with four segments, one direction at a time, and why the side that closes first waits in TIME-WAIT.',
-    ja: '両者が 4 つのセグメントで、向きごとに TCP の接続を閉じる流れと、先に閉じた側が TIME-WAIT で待つ理由。',
+    ja: '両者が 4 つのセグメントで、向きごとに TCP の接続を閉じる流れと、先に閉じた側が TIME-WAIT で待つ理由を学びます。',
   },
   difficulty: 'intermediate',
   minutes: 10,
@@ -94,7 +94,7 @@ export const SUBNET_CALCULATOR_META = {
   title: { en: 'Subnet calculator', ja: 'サブネット計算' },
   summary: {
     en: 'How an IPv4 address splits into a network part and a host part: work out the subnet mask, network and broadcast addresses, and how many hosts fit.',
-    ja: 'IPv4 アドレスがネットワーク部とホスト部に分かれるしくみ。サブネットマスク、ネットワークアドレスとブロードキャストアドレス、入るホストの数を求める。',
+    ja: 'IPv4 アドレスがネットワーク部とホスト部に分かれるしくみを学びます。サブネットマスク、ネットワークアドレスとブロードキャストアドレス、入るホストの数を求めます。',
   },
   difficulty: 'beginner',
   minutes: 8,
@@ -107,7 +107,7 @@ export const HTTPS_OVERVIEW_META = {
   title: { en: 'HTTPS from start to finish', ja: 'HTTPS の全体像' },
   summary: {
     en: 'Everything that happens when a browser opens an https:// page, in one walkthrough: DNS lookup, TCP connection, TLS handshake, and the HTTP request and response.',
-    ja: 'ブラウザーが https:// のページを開くときに起きることを、1 本のステップ実行で。名前解決、TCP の接続、TLS のハンドシェイク、HTTP の要求と応答。',
+    ja: 'ブラウザーが https:// のページを開くときに起きることを、1 本のステップ実行でたどります。名前解決、TCP の接続、TLS のハンドシェイク、HTTP の要求と応答をまとめて確認します。',
   },
   difficulty: 'intermediate',
   minutes: 15,
@@ -120,7 +120,7 @@ export const OSI_MODEL_META = {
   title: { en: 'The OSI model and encapsulation', ja: 'OSI 参照モデルとカプセル化' },
   summary: {
     en: 'How the seven layers of the OSI model split up the work of sending data, and how each layer adds its header on the way down and removes it on the way up.',
-    ja: 'OSI 参照モデルの 7 つの層が、データを送る仕事をどう分け合うか。各層が、下りるときにヘッダーを付け、上るときに外すカプセル化の流れ。',
+    ja: 'OSI 参照モデルの 7 つの層が、データを送る仕事をどう分け合うかを学びます。各層が、下りるときにヘッダーを付け、上るときに外すカプセル化の流れを確認します。',
   },
   difficulty: 'beginner',
   minutes: 10,
@@ -133,7 +133,7 @@ export const TCP_CONGESTION_META = {
   title: { en: 'TCP congestion control', ja: 'TCP の輻輳制御' },
   summary: {
     en: 'How a TCP sender grows its congestion window with slow start and congestion avoidance, and how it reacts to a lost segment and to a timeout.',
-    ja: 'TCP の送信側が、スロースタートと輻輳回避で輻輳ウィンドウを広げるしくみと、セグメントのロスやタイムアウトへの反応。',
+    ja: 'TCP の送信側が、スロースタートと輻輳回避で輻輳ウィンドウを広げるしくみと、セグメントのロスやタイムアウトへの反応を学びます。',
   },
   difficulty: 'intermediate',
   minutes: 12,
@@ -146,7 +146,7 @@ export const TCP_FLOW_CONTROL_META = {
   title: { en: 'TCP flow control: the receive window', ja: 'TCP のフロー制御: 受信ウィンドウ' },
   summary: {
     en: 'How a TCP receiver uses the window in every ACK to keep the sender from overrunning its buffer, and what happens when the window drops to zero.',
-    ja: 'TCP の受信側が、ACK のたびに知らせるウィンドウで、送信側がバッファーをあふれさせないようにするしくみと、ウィンドウが 0 になったときの動き。',
+    ja: 'TCP の受信側が、ACK のたびに知らせるウィンドウで、送信側がバッファーをあふれさせないようにするしくみと、ウィンドウが 0 になったときの動きを学びます。',
   },
   difficulty: 'intermediate',
   minutes: 12,
@@ -162,7 +162,7 @@ export const TCP_SACK_META = {
   },
   summary: {
     en: 'How duplicate ACKs trigger a retransmission without waiting for the timer, and how SACK tells the sender exactly which segments are missing.',
-    ja: '重複 ACK で、タイマーを待たずに再送するしくみと、SACK で、どのセグメントが抜けているかを送信側に正確に知らせるしくみ。',
+    ja: '重複 ACK で、タイマーを待たずに再送するしくみと、SACK で、どのセグメントが抜けているかを送信側に正確に知らせるしくみを学びます。',
   },
   difficulty: 'intermediate',
   minutes: 12,
@@ -178,7 +178,7 @@ export const ARP_SPOOFING_META = {
   },
   summary: {
     en: 'How one forged ARP reply sends a PC’s traffic through an attacker on the same LAN, and how DHCP snooping with Dynamic ARP Inspection, ARP ACLs and static entries stop it.',
-    ja: '偽の ARP の応答 1 つで、PC の通信が同じ LAN の攻撃者を通るようになるしくみと、DHCP スヌーピングと Dynamic ARP Inspection、ARP ACL、静的なエントリーでの止め方。',
+    ja: '偽の ARP の応答 1 つで、PC の通信が同じ LAN の攻撃者を通るようになるしくみと、DHCP スヌーピングと Dynamic ARP Inspection、ARP ACL、静的なエントリーでの止め方を学びます。',
   },
   difficulty: 'intermediate',
   minutes: 15,
@@ -194,7 +194,7 @@ export const FIREWALL_META = {
   },
   summary: {
     en: 'How a firewall remembers the connections your PC opened, lets the replies back in without any inbound rule, tracks UDP with a timer, and drops or rejects a connection nobody asked for.',
-    ja: 'ファイアウォールが PC の開いた接続を覚え、内向きのルールなしで返事を通し、UDP をタイマーで追い、誰も頼んでいない接続を捨てるか拒否するしくみ。',
+    ja: 'ファイアウォールが PC の開いた接続を覚え、内向きのルールなしで返事を通し、UDP をタイマーで追い、誰も頼んでいない接続を捨てるか拒否するしくみを学びます。',
   },
   difficulty: 'intermediate',
   minutes: 12,
@@ -210,7 +210,7 @@ export const WIREGUARD_META = {
   },
   summary: {
     en: 'How a laptop reaches an office network through WireGuard: a one-round-trip handshake between two public keys, AllowedIPs that pick the peer for outgoing packets and check the source of incoming ones, an endpoint that follows the laptop from network to network, keepalives that hold a NAT mapping open, fresh keys every two minutes, and cookies that protect a busy server.',
-    ja: 'ノート PC が WireGuard でオフィスのネットワークに届くまで。2 つの公開鍵の間の 1 往復のハンドシェイク、出ていくパケットのピアを選び、入ってくるパケットの送信元を確かめる AllowedIPs、ネットワークを移るノート PC を追うエンドポイント、NAT の対応を保つキープアライブ、2 分ごとの鍵の更新、負荷の高いサーバーを守る cookie。',
+    ja: 'ノート PC が WireGuard でオフィスのネットワークに届くまでをたどります。2 つの公開鍵の間の 1 往復のハンドシェイク、AllowedIPs によるピア選択と送信元確認、エンドポイントの追従、キープアライブ、2 分ごとの鍵更新、負荷時の cookie までを学びます。',
   },
   difficulty: 'intermediate',
   minutes: 20,
@@ -226,7 +226,7 @@ export const DNSSEC_META = {
   },
   summary: {
     en: 'How a validating resolver proves that a DNS answer is genuine, from the root trust anchor through DS and DNSKEY records to the RRSIG on the answer, and why a forged answer or an expired signature ends in SERVFAIL.',
-    ja: '検証するリゾルバーが、ルートのトラストアンカーから DS と DNSKEY をたどって答えの RRSIG を確かめ、DNS の答えが本物だと証明するしくみと、偽造された答えや期限切れの署名が SERVFAIL になる理由。',
+    ja: '検証するリゾルバーが、ルートのトラストアンカーから DS と DNSKEY をたどって答えの RRSIG を確かめ、DNS の答えが本物だと証明するしくみと、偽造された答えや期限切れの署名が SERVFAIL になる理由を学びます。',
   },
   difficulty: 'intermediate',
   minutes: 15,
@@ -242,7 +242,7 @@ export const ACME_META = {
   },
   summary: {
     en: 'How a CA such as Let’s Encrypt makes sure you control a domain before it issues a certificate: the order, the http-01 and dns-01 challenges, CAA, the CSR and the public CT logs, and why an attacker cannot get a certificate for your name.',
-    ja: 'Let’s Encrypt などの CA が、証明書を発行する前に、ドメインを管理していることを確かめるしくみ。注文、http-01 と dns-01 のチャレンジ、CAA、CSR、公開の CT ログと、攻撃者が他人の名前の証明書を取れない理由。',
+    ja: 'Let’s Encrypt などの CA が、証明書を発行する前にドメインの管理を確かめるしくみを学びます。注文、http-01 と dns-01 のチャレンジ、CAA、CSR、公開の CT ログと、攻撃者が他人の名前の証明書を取れない理由を確認します。',
   },
   difficulty: 'intermediate',
   minutes: 20,
@@ -258,7 +258,7 @@ export const PKI_META = {
   },
   summary: {
     en: 'How a PKI issues, verifies and revokes X.509 certificates: root and intermediate CAs, CSRs, trust stores, why browsers reject self-signed and private-CA certificates until you install the root, and how OCSP and CRLs tell a client that a certificate was revoked.',
-    ja: 'PKI が X.509 証明書を発行・検証・失効するしくみ。ルート CA と中間 CA、CSR、信頼ストア、自己署名証明書やプライベート CA の証明書がそのままでは拒否される理由と、OCSP と CRL で失効を確かめる流れ。',
+    ja: 'PKI が X.509 証明書を発行・検証・失効するしくみを学びます。ルート CA と中間 CA、CSR、信頼ストア、自己署名証明書やプライベート CA の証明書がそのままでは拒否される理由と、OCSP と CRL で失効を確かめる流れを確認します。',
   },
   difficulty: 'intermediate',
   minutes: 20,
@@ -274,7 +274,7 @@ export const MAIL_AUTH_META = {
   },
   summary: {
     en: 'How a receiving mail server checks which servers may send for a domain (SPF), whether the message was signed and left unchanged (DKIM), and what the domain owner wants done with mail that fails (DMARC), and why forwarding breaks one of them but not the other.',
-    ja: '受信サーバーが、そのドメインのメールを送ってよいサーバーか（SPF）、メッセージが署名され改変されていないか（DKIM）、失敗したメールをどう扱ってほしいか（DMARC）を確かめるしくみと、転送で壊れるものと壊れないもの。',
+    ja: '受信サーバーが、そのドメインのメールを送ってよいサーバーか（SPF）、メッセージが署名され改変されていないか（DKIM）、失敗したメールをどう扱ってほしいか（DMARC）を確かめるしくみと、転送で壊れるものと壊れないものを学びます。',
   },
   difficulty: 'intermediate',
   minutes: 15,
@@ -287,7 +287,7 @@ export const HSTS_META = {
   title: { en: 'HSTS and SSL stripping', ja: 'HSTS と SSL ストリッピング' },
   summary: {
     en: 'How an attacker on public Wi-Fi takes over the first plain-http request and keeps you on http (SSL stripping), and how Strict-Transport-Security makes the browser switch to https before sending anything, refuse bad certificates without a way to click through, cover subdomains, and protect even the first visit with the preload list.',
-    ja: '公衆 Wi-Fi の攻撃者が最初の平文の http の要求を乗っ取り、利用者を http のままにする攻撃（SSL ストリッピング）と、Strict-Transport-Security で、ブラウザーが何かを送る前に https に切り替え、おかしな証明書では無視して進めずに打ち切り、サブドメインも守り、プリロードリストで初めての訪問まで守るしくみ。',
+    ja: '公衆 Wi-Fi の攻撃者が最初の平文の http の要求を乗っ取る攻撃（SSL ストリッピング）と、Strict-Transport-Security によってブラウザーが https に切り替え、おかしな証明書を拒否し、サブドメインやプリロードリストで初回の訪問まで守るしくみを学びます。',
   },
   difficulty: 'intermediate',
   minutes: 12,
@@ -303,7 +303,7 @@ export const CSRF_META = {
   },
   summary: {
     en: 'How a session cookie makes the browser send authenticated requests that another site started (CSRF), how SameSite=Lax and Strict decide when the cookie goes along, why a GET that changes data still gets through, and how a CSRF token or a check of Origin and Sec-Fetch-Site stops the attack.',
-    ja: 'セッション Cookie のせいで、別のサイトが始めた要求にもブラウザーが認証を付けて送ってしまうしくみ（CSRF）、SameSite=Lax と Strict が Cookie を付けるかどうかを決める規則、データを変える GET がそれでも通ってしまう理由、CSRF トークンや Origin と Sec-Fetch-Site の確認で攻撃を止める方法。',
+    ja: 'セッション Cookie のせいで別のサイトが始めた要求にもブラウザーが認証を付けて送ってしまうしくみ（CSRF）、SameSite=Lax と Strict の規則、データを変える GET が通ってしまう理由、CSRF トークンや Origin と Sec-Fetch-Site で攻撃を止める方法を学びます。',
   },
   difficulty: 'intermediate',
   minutes: 15,
@@ -319,7 +319,7 @@ export const WEBSOCKET_META = {
   },
   summary: {
     en: 'How a browser turns an HTTP request into a two-way WebSocket connection with 101 Switching Protocols, why every frame from the browser is masked, how Ping and Pong check that the other side is still there, and how the closing handshake ends it.',
-    ja: 'ブラウザーが HTTP の要求を 101 Switching Protocols で双方向の WebSocket の接続に切り替えるしくみ、ブラウザーからのフレームをすべてマスクする理由、Ping と Pong で相手がまだいるかを確かめるしくみ、終了のハンドシェイクで閉じる流れ。',
+    ja: 'ブラウザーが HTTP の要求を 101 Switching Protocols で双方向の WebSocket の接続に切り替えるしくみ、ブラウザーからのフレームをマスクする理由、Ping と Pong による生存確認、終了のハンドシェイクで閉じる流れを学びます。',
   },
   difficulty: 'intermediate',
   minutes: 15,
@@ -335,7 +335,7 @@ export const SERVER_SENT_EVENTS_META = {
   },
   summary: {
     en: 'How a server sends events to a page over one HTTP response that never ends (text/event-stream), how the browser parses the stream, reconnects on its own with Last-Event-ID and gives up on 204 or a wrong Content-Type, and why six tabs over HTTP/1.1 run out of connections while HTTP/2 does not.',
-    ja: 'サーバーが、終わらない 1 つの HTTP の応答（text/event-stream）でページにイベントを送るしくみ、ブラウザーがストリームを読み、Last-Event-ID を付けて自分で接続し直し、204 や誤った Content-Type ではあきらめるまで、そして 6 つのタブで HTTP/1.1 の接続が足りなくなり、HTTP/2 ではそうならない理由。',
+    ja: 'サーバーが終わらない 1 つの HTTP の応答（text/event-stream）でページにイベントを送るしくみ、Last-Event-ID による自動再接続や 204 での停止、HTTP/1.1 の接続上限と HTTP/2 で解消する理由を学びます。',
   },
   difficulty: 'intermediate',
   minutes: 10,
@@ -351,7 +351,7 @@ export const REVERSE_PROXY_META = {
   },
   summary: {
     en: 'How a reverse proxy ends TLS and spreads requests over several backends, what it tells them with Forwarded, X-Forwarded-For and Via, and what happens when a backend crashes (502) or is too slow (504). Also sticky sessions, health checks, layer-4 load balancing with the PROXY protocol, and the proxy as a shared cache.',
-    ja: 'リバースプロキシが TLS を終端し、要求を何台かのバックエンドに振り分けるしくみ、Forwarded・X-Forwarded-For・Via で伝えること、バックエンドが落ちたとき（502）や遅いとき（504）に起きること。スティッキーセッション、ヘルスチェック、PROXY protocol を使う L4 の負荷分散、共有キャッシュとしてのプロキシも。',
+    ja: 'リバースプロキシが TLS を終端し、要求をバックエンドに振り分けるしくみや Forwarded・X-Forwarded-For・Via での情報伝達、障害時（502 / 504）の挙動を学びます。スティッキーセッション、ヘルスチェック、PROXY protocol を使う L4 の負荷分散、共有キャッシュとしての働きも扱います。',
   },
   difficulty: 'intermediate',
   minutes: 15,
@@ -367,7 +367,7 @@ export const OAUTH_META = {
   },
   summary: {
     en: 'How “Log in with …” works: redirects through the browser, a code traded for tokens on the back channel, PKCE, state and nonce, checking the ID token, calling an API with a bearer token, and refreshing it when it expires.',
-    ja: '「… でログイン」のしくみ。ブラウザーを通るリダイレクト、バックチャネルでコードをトークンに引き換えること、PKCE と state と nonce、ID トークンの確かめ、Bearer トークンでの API の呼び出し、期限切れのときのリフレッシュ。',
+    ja: '「… でログイン」のしくみを学びます。ブラウザーを通るリダイレクト、バックチャネルでコードをトークンに引き換える流れ、PKCE・state・nonce、ID トークンの検証、Bearer トークンでの API 呼び出し、リフレッシュまでを確認します。',
   },
   difficulty: 'intermediate',
   minutes: 20,
@@ -380,7 +380,7 @@ export const ARP_META = {
   title: { en: 'ARP: from IP address to MAC address', ja: 'ARP: IP アドレスから MAC アドレスへ' },
   summary: {
     en: 'How your PC finds the MAC address of the next device on the LAN before it can send a packet, and why that device is the router for anything on the Internet.',
-    ja: 'パケットを送る前に、PC が LAN の次の機器の MAC アドレスを調べるしくみと、インターネット宛てならその機器がルーターになる理由。',
+    ja: 'パケットを送る前に、PC が LAN の次の機器の MAC アドレスを調べるしくみと、インターネット宛てならその機器がルーターになる理由を学びます。',
   },
   difficulty: 'beginner',
   minutes: 8,
@@ -393,7 +393,7 @@ export const DHCP_META = {
   title: { en: 'DHCP: getting an IP address', ja: 'DHCP: IP アドレスをもらう' },
   summary: {
     en: 'How a PC that has just connected gets an IP address, a subnet mask, a gateway, and a DNS server from a DHCP server, and how it keeps the lease.',
-    ja: 'つながったばかりの PC が、DHCP サーバーから IP アドレス、サブネットマスク、ゲートウェイ、DNS サーバーをもらうしくみと、リースを続ける方法。',
+    ja: 'つながったばかりの PC が、DHCP サーバーから IP アドレス、サブネットマスク、ゲートウェイ、DNS サーバーをもらうしくみと、リースを続ける方法を学びます。',
   },
   difficulty: 'beginner',
   minutes: 10,
@@ -406,7 +406,7 @@ export const ICMP_META = {
   title: { en: 'ICMP: ping and traceroute', ja: 'ICMP: ping と traceroute' },
   summary: {
     en: 'How ping checks that a host is reachable, and how traceroute uses TTL and Time Exceeded to find every router on the path.',
-    ja: 'ping がホストに届くかを確かめるしくみと、traceroute が TTL と Time Exceeded を使って途中のルーターを調べるしくみ。',
+    ja: 'ping がホストに届くかを確かめるしくみと、traceroute が TTL と Time Exceeded を使って途中のルーターを調べるしくみを学びます。',
   },
   difficulty: 'beginner',
   minutes: 12,
@@ -422,7 +422,7 @@ export const PMTUD_META = {
   },
   summary: {
     en: 'How a host learns the largest packet that fits the whole path from ICMP Fragmentation Needed, what happens when that ICMP is blocked, and how routers fragment packets without DF.',
-    ja: 'ホストが ICMP の Fragmentation Needed から経路全体に入る最大のパケットを知るしくみと、その ICMP が遮られたときに起きること、DF のないパケットをルーターが分割するしくみ。',
+    ja: 'ホストが ICMP の Fragmentation Needed から経路全体に入る最大のパケットを知るしくみ、その ICMP が遮られたときに起きること、DF のないパケットをルーターが分割するしくみを学びます。',
   },
   difficulty: 'intermediate',
   minutes: 12,
@@ -435,7 +435,7 @@ export const NAT_META = {
   title: { en: 'NAT: sharing one public address', ja: 'NAT: 1 つのグローバルアドレスを共有する' },
   summary: {
     en: 'How a home router rewrites addresses and ports so that many devices with private addresses can share one public address.',
-    ja: '家庭のルーターがアドレスとポートを書き換え、プライベートアドレスの機器たちが 1 つのグローバルアドレスを共有するしくみ。',
+    ja: '家庭のルーターがアドレスとポートを書き換え、プライベートアドレスの機器たちが 1 つのグローバルアドレスを共有するしくみを学びます。',
   },
   difficulty: 'intermediate',
   minutes: 10,
@@ -448,7 +448,7 @@ export const NAT_TRAVERSAL_META = {
   title: { en: 'NAT traversal: STUN, TURN and ICE', ja: 'NAT 越え: STUN・TURN・ICE' },
   summary: {
     en: 'How two PCs behind different NATs find a path to each other: STUN tells each one its public address, ICE tries every pair of addresses, and a TURN server relays the traffic when nothing else works.',
-    ja: '別々の NAT の内側にある 2 台の PC が通り道を見つけるまで。STUN で自分のグローバルアドレスを知り、ICE でアドレスの組をすべて試し、どれも通らなければ TURN のサーバーが中継する。',
+    ja: '別々の NAT の内側にある 2 台の PC が通り道を見つけるまでをたどります。STUN で自分のグローバルアドレスを知り、ICE でアドレスの組をすべて試し、どれも通らなければ TURN のサーバーが中継します。',
   },
   difficulty: 'intermediate',
   minutes: 20,
@@ -464,7 +464,7 @@ export const BGP_ANYCAST_META = {
   },
   summary: {
     en: 'How networks tell each other which addresses they reach (OPEN, KEEPALIVE, UPDATE, AS_PATH), how a router picks the shortest path, how one DNS address served from two sites fails over, and why a route change breaks TCP but not UDP.',
-    ja: 'ネットワークどうしが、届けられるアドレスを伝え合うしくみ（OPEN、KEEPALIVE、UPDATE、AS_PATH）、ルーターが短い経路を選ぶしくみ、2 つの拠点で応える 1 つの DNS のアドレスの切り替わり方、経路が変わると TCP は切れて UDP は切れない理由。',
+    ja: 'ネットワークどうしが届けられるアドレスを伝え合うしくみ（OPEN、KEEPALIVE、UPDATE、AS_PATH）、ルーターが短い経路を選ぶしくみ、エニーキャストの切り替わり方、経路変更で TCP は切れて UDP は切れない理由を学びます。',
   },
   difficulty: 'intermediate',
   minutes: 20,
@@ -477,7 +477,7 @@ export const ROUTE_LOOKUP_META = {
   title: { en: 'Route lookup: longest prefix match', ja: '経路の検索: 最長一致' },
   summary: {
     en: 'How a router picks where to send each packet: compare the destination with every prefix in the routing table, and the longest match wins.',
-    ja: 'ルーターがパケットごとに送り先を決めるしくみ。宛先を経路表のプレフィックスと比べ、いちばん長く一致した経路を使う。',
+    ja: 'ルーターがパケットごとに送り先を決めるしくみを学びます。宛先を経路表のプレフィックスと比べ、いちばん長く一致した経路を使います。',
   },
   difficulty: 'beginner',
   minutes: 10,
@@ -493,7 +493,7 @@ export const HTTP_CACHING_META = {
   },
   summary: {
     en: 'How the browser reuses a response while it is fresh, and revalidates it with ETag and If-None-Match to get a small 304 instead of the whole file.',
-    ja: 'ブラウザーが応答を新しいうちは使い回し、古くなったら ETag と If-None-Match で確かめて、ファイル全体ではなく小さな 304 を受け取るしくみ。',
+    ja: 'ブラウザーが応答を新しいうちは使い回し、古くなったら ETag と If-None-Match で確かめて、ファイル全体ではなく小さな 304 を受け取るしくみを学びます。',
   },
   difficulty: 'beginner',
   minutes: 10,
@@ -509,7 +509,7 @@ export const CORS_META = {
   },
   summary: {
     en: 'Why a page on one origin cannot freely read an API on another, how the browser asks first with OPTIONS, and which Access-Control-* headers make it allow the request.',
-    ja: '別のオリジンのページが API を自由に読めない理由、ブラウザーが OPTIONS で先に尋ねるしくみ、要求を許すための Access-Control-* ヘッダー。',
+    ja: '別のオリジンのページが API を自由に読めない理由、ブラウザーが OPTIONS で先に尋ねるしくみ、要求を許すための Access-Control-* ヘッダーを学びます。',
   },
   difficulty: 'beginner',
   minutes: 12,
@@ -525,7 +525,7 @@ export const HTTP2_META = {
   },
   summary: {
     en: 'Why HTTP/1.1 sends requests one after another on a connection, how HTTP/2 interleaves frames of several streams on one connection, and why one lost packet still stalls every stream.',
-    ja: 'HTTP/1.1 が 1 つの接続で要求を順番にしか送れない理由、HTTP/2 が複数のストリームのフレームを 1 つの接続に混ぜて送るしくみ、それでもパケットが 1 つ失われると全ストリームが止まる理由。',
+    ja: 'HTTP/1.1 が 1 つの接続で要求を順番にしか送れない理由、HTTP/2 が複数のストリームのフレームを 1 つの接続に混ぜて送るしくみ、それでもパケットが 1 つ失われると全ストリームが止まる理由を学びます。',
   },
   difficulty: 'intermediate',
   minutes: 12,
@@ -541,7 +541,7 @@ export const QUIC_META = {
   },
   summary: {
     en: 'How QUIC folds the transport and TLS handshakes into one round trip over UDP, sends requests with 0-RTT on a returning visit, and keeps a lost packet from stalling other streams.',
-    ja: 'QUIC が UDP の上でトランスポートと TLS のハンドシェイクを 1 往復にまとめるしくみ、再訪問のときに 0-RTT で要求を送るしくみ、失われたパケットがほかのストリームを止めない理由。',
+    ja: 'QUIC が UDP の上でトランスポートと TLS のハンドシェイクを 1 往復にまとめるしくみ、再訪問のときに 0-RTT で要求を送るしくみ、失われたパケットがほかのストリームを止めない理由を学びます。',
   },
   difficulty: 'intermediate',
   minutes: 15,
@@ -557,7 +557,7 @@ export const SWITCHING_META = {
   },
   summary: {
     en: 'How a switch learns which port each MAC address is behind, why it floods a frame to every other port when it does not know, and why it stops flooding once it has learned.',
-    ja: 'スイッチが MAC アドレスごとにどのポートの先にいるかを学習するしくみ、知らない宛先のフレームをほかの全ポートに流す（フラッディング）理由、学習した後は流さなくなる理由。',
+    ja: 'スイッチが MAC アドレスごとにどのポートの先にいるかを学習するしくみ、知らない宛先のフレームをほかの全ポートに流す（フラッディング）理由、学習した後は流さなくなる理由を学びます。',
   },
   difficulty: 'beginner',
   minutes: 8,
@@ -570,7 +570,7 @@ export const IPV6_ADDRESS_META = {
   title: { en: 'IPv6 addresses: notation and kinds', ja: 'IPv6 アドレス: 表記と種類' },
   summary: {
     en: 'How a 128-bit IPv6 address is written and shortened (RFC 5952), how to tell link-local, global, multicast and other kinds apart, and how an interface ID can come from a MAC address.',
-    ja: '128 ビットの IPv6 アドレスの書き方と短くし方（RFC 5952）、リンクローカル・グローバル・マルチキャストなどの種類の見分け方、MAC アドレスからインターフェース ID を作る方法。',
+    ja: '128 ビットの IPv6 アドレスの書き方と短くし方（RFC 5952）、リンクローカル・グローバル・マルチキャストなどの種類の見分け方、MAC アドレスからインターフェース ID を作る方法を学びます。',
   },
   difficulty: 'beginner',
   minutes: 8,
@@ -586,7 +586,7 @@ export const VLAN_META = {
   },
   summary: {
     en: 'How VLANs keep a broadcast inside one group of ports, how an 802.1Q tag carries the VLAN ID across a trunk link, and why traffic between two VLANs has to go through a router.',
-    ja: 'VLAN がブロードキャストを同じグループのポートの中に閉じ込めるしくみ、802.1Q のタグがトランクリンクで VLAN ID を運ぶしくみ、別の VLAN との通信がルーターを通らなければならない理由。',
+    ja: 'VLAN がブロードキャストを同じグループのポートの中に閉じ込めるしくみ、802.1Q のタグがトランクリンクで VLAN ID を運ぶしくみ、別の VLAN との通信がルーターを通らなければならない理由を学びます。',
   },
   difficulty: 'intermediate',
   minutes: 12,
@@ -602,7 +602,7 @@ export const CONTAINER_NETWORKING_META = {
   },
   summary: {
     en: 'How a container’s packets reach the outside world: a veth pair connects the container to a bridge in the host, the host routes the packet and rewrites its source (MASQUERADE), and connection tracking sends the reply back. Also published ports (DNAT), containers talking over the bridge, and Docker’s embedded DNS server.',
-    ja: 'コンテナーのパケットが外に出るまで。veth ペアがコンテナーをホストの中のブリッジにつなぎ、ホストが経路を選んで送信元を書き換え（MASQUERADE）、接続の追跡が返事を戻す。ポートの公開（DNAT）、ブリッジを通るコンテナー同士の通信、Docker の組み込みの DNS サーバーも。',
+    ja: 'コンテナーのパケットが外に出るまでをたどります。veth ペアがコンテナーをホスト内のブリッジにつなぎ、ホストが経路を選んで送信元を書き換え（MASQUERADE）、接続の追跡が返事を戻します。ポートの公開（DNAT）、コンテナー同士の通信、Docker の組み込み DNS サーバーも扱います。',
   },
   difficulty: 'intermediate',
   minutes: 15,
@@ -618,7 +618,7 @@ export const VXLAN_META = {
   },
   summary: {
     en: 'How a VTEP wraps an Ethernet frame in UDP (port 4789) with a 24-bit VNI, floods the first ARP to the other VTEPs and learns which host each MAC address is behind, keeps tenants apart on one network, why the 50 bytes of overhead cause MTU trouble, and how the outer source port spreads flows over equal-cost paths.',
-    ja: 'VTEP が Ethernet のフレームを 24 ビットの VNI とともに UDP（ポート 4789）で包むしくみ、最初の ARP をほかの VTEP に流して、どの MAC アドレスがどのホストの先にいるかを学習するしくみ、1 つのネットワークの上でテナントを分けるしくみ、50 バイトのオーバーヘッドが MTU の問題を起こす理由、外側の送信元ポートで流れを等コストの経路に散らすしくみ。',
+    ja: 'VTEP が Ethernet のフレームを 24 ビットの VNI とともに UDP（ポート 4789）で包むしくみ、最初の ARP をほかの VTEP に流して学習するしくみ、テナントを分けるしくみ、50 バイトのオーバーヘッドが MTU の問題を起こす理由、外側の送信元ポートで流れを等コストの経路に散らすしくみを学びます。',
   },
   difficulty: 'intermediate',
   minutes: 18,
@@ -634,7 +634,7 @@ export const WIFI_META = {
   },
   summary: {
     en: 'How a laptop finds a Wi-Fi network, authenticates and associates with the access point, agrees on keys in the WPA2 4-way handshake without sending the passphrase, and shares the air with CSMA/CA: ToDS / FromDS addresses, backoff, Acks, hidden nodes and RTS/CTS.',
-    ja: 'ノート PC が Wi-Fi のネットワークを見つけ、アクセスポイントと認証・アソシエーションし、パスフレーズを送らずに WPA2 の 4 ウェイハンドシェイクで鍵を決め、CSMA/CA で電波を分け合うまで。ToDS / FromDS とアドレス、バックオフ、Ack、隠れ端末と RTS/CTS。',
+    ja: 'ノート PC が Wi-Fi のネットワークを見つけ、アクセスポイントと認証・アソシエーションし、パスフレーズを送らずに WPA2 の 4 ウェイハンドシェイクで鍵を決め、CSMA/CA で電波を分け合うまでを学びます。ToDS / FromDS とアドレス、バックオフ、Ack、隠れ端末と RTS/CTS も確認します。',
   },
   difficulty: 'intermediate',
   minutes: 18,
@@ -650,7 +650,7 @@ export const IPV6_ND_META = {
   },
   summary: {
     en: 'How an IPv6 host gives itself a link-local address, checks that nobody else uses it (DAD), learns the prefix and default router from a Router Advertisement, builds a global address without DHCP, and finds a neighbor’s MAC address with Neighbor Solicitation instead of ARP.',
-    ja: 'IPv6 のホストが自分でリンクローカルアドレスを作り、誰も使っていないか確かめ（DAD）、Router Advertisement からプレフィックスとデフォルトルーターを知り、DHCP なしでグローバルアドレスを作り、ARP の代わりに Neighbor Solicitation で隣の機器の MAC アドレスを調べるまで。',
+    ja: 'IPv6 のホストが自分でリンクローカルアドレスを作り、誰も使っていないか確かめ（DAD）、Router Advertisement からプレフィックスとデフォルトルーターを知り、DHCP なしでグローバルアドレスを作り、ARP の代わりに Neighbor Solicitation で隣の機器の MAC アドレスを調べるまでを学びます。',
   },
   difficulty: 'intermediate',
   minutes: 15,

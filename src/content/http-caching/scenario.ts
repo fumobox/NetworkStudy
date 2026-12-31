@@ -114,7 +114,7 @@ function cacheRow(directive: Directive, version: Version, age: number): readonly
 
 const REQUEST_LINE = {
   en: 'Method, path and HTTP version',
-  ja: 'メソッド、パス、HTTP のバージョン',
+  ja: 'メソッド、パス、HTTP のバージョンです。',
 }
 
 function request(id: string, conditional: Version | null): Message {
@@ -130,7 +130,7 @@ function request(id: string, conditional: Version | null): Message {
       highlight: true,
       description: {
         en: 'The ETag of the stored response: “send the file only if it is no longer this version”',
-        ja: '保存している応答の ETag。「この版でなくなっていたら、ファイルを送って」という意味',
+        ja: '保存している応答の ETag です。「この版でなくなっていたら、ファイルを送って」という意味です。',
       },
     })
   }
@@ -147,15 +147,15 @@ function request(id: string, conditional: Version | null): Message {
 const CACHE_CONTROL_TEXT: Readonly<Record<Directive, LocalizedText>> = {
   maxAge: {
     en: 'The response stays fresh for 60 seconds: until then the browser may use it without asking',
-    ja: '応答は 60 秒のあいだ新しい。それまでは、ブラウザーはサーバーに尋ねずに使ってよい',
+    ja: '応答は 60 秒のあいだ新しいです。それまでは、ブラウザーはサーバーに尋ねずに使ってよいです。',
   },
   noCache: {
     en: 'The browser may store the response, but must revalidate it with the server before every use',
-    ja: 'ブラウザーは応答を保存してよいが、使う前には毎回サーバーに確かめる',
+    ja: 'ブラウザーは応答を保存してよいですが、使う前には毎回サーバーに確かめます。',
   },
   noStore: {
     en: 'The browser must not store the response at all',
-    ja: 'ブラウザーは応答をまったく保存しない',
+    ja: 'ブラウザーは応答をまったく保存しません。',
   },
 }
 
@@ -180,7 +180,7 @@ function ok(id: string, directive: Directive, version: Version): Message {
         highlight: true,
         description: {
           en: 'A tag for this version of the file. It changes when the file changes',
-          ja: 'このファイルの版を表す値。ファイルが変わると変わる',
+          ja: 'このファイルの版を表す値です。ファイルが変わると変わります。',
         },
       },
       { name: 'Content-Type', value: 'text/javascript' },
@@ -211,7 +211,7 @@ function notModified(id: string, directive: Directive, version: Version): Messag
         highlight: true,
         description: {
           en: 'A 304 has no body: the browser uses the file it already stored',
-          ja: '304 には本文がない。ブラウザーは保存しているファイルを使う',
+          ja: '304 には本文がありません。ブラウザーは保存しているファイルを使います。',
         },
       },
     ],
@@ -228,7 +228,7 @@ function buildSteps(options: HttpCachingOptions): readonly Step[] {
       title: { en: 'The browser asks for app.js', ja: 'ブラウザーが app.js を要求する' },
       description: {
         en: 'The page needs /app.js. Nothing is stored in the browser cache yet, so the browser sends an ordinary GET to the server.',
-        ja: 'ページには /app.js が必要。ブラウザーのキャッシュにはまだ何もないので、ふつうの GET をサーバーに送る。',
+        ja: 'ページには /app.js が必要です。ブラウザーのキャッシュにはまだ何もないので、ふつうの GET をサーバーに送ります。',
       },
       events: [send(request('get1', null)), set(BROWSER, DECISION, 'miss')],
     },
@@ -241,11 +241,11 @@ function buildSteps(options: HttpCachingOptions): readonly Step[] {
       description: stores
         ? {
             en: `The response carries the whole file, an ETag that names this version, and Cache-Control: ${CACHE_CONTROL[directive]}. The browser stores the response in its cache.`,
-            ja: `応答には、ファイル全体と、この版を表す ETag と、Cache-Control: ${CACHE_CONTROL[directive]} が入っている。ブラウザーは応答をキャッシュに保存する。`,
+            ja: `応答には、ファイル全体と、この版を表す ETag と、Cache-Control: ${CACHE_CONTROL[directive]} が入っています。ブラウザーは応答をキャッシュに保存します。`,
           }
         : {
             en: 'The response carries the whole file, an ETag, and Cache-Control: no-store. The browser uses the file but does not keep it: the cache stays empty.',
-            ja: '応答には、ファイル全体と ETag と Cache-Control: no-store が入っている。ブラウザーはファイルを使うが保存しないので、キャッシュは空のまま。',
+            ja: '応答には、ファイル全体と ETag と Cache-Control: no-store が入っています。ブラウザーはファイルを使うが保存しないので、キャッシュは空のままです。',
           },
       events: [
         send(ok('ok1', directive, V1)),
@@ -261,7 +261,7 @@ function buildSteps(options: HttpCachingOptions): readonly Step[] {
       title: { en: 'A new version is deployed', ja: '新しい版が公開される' },
       description: {
         en: 'The developers replace /app.js on the server. The new file has a different ETag, "v2". Nothing is sent to the browser: it only finds out the next time it asks.',
-        ja: '開発者がサーバーの /app.js を置き換える。新しいファイルの ETag は "v2" に変わる。ブラウザーには何も送られないので、次に尋ねるまで気づかない。',
+        ja: '開発者がサーバーの /app.js を置き換えます。新しいファイルの ETag は "v2" に変わります。ブラウザーには何も送られないので、次に尋ねるまで気づきません。',
       },
       events: [set(SERVER, RESOURCE, resourceText(V2))],
     })
@@ -279,7 +279,7 @@ function buildSteps(options: HttpCachingOptions): readonly Step[] {
         title: revisitTitle,
         description: {
           en: `The stored response is ${String(REVISIT_AGE_S)} seconds old, less than max-age=${String(MAX_AGE_S)}, so it is still fresh. The browser uses it straight from the cache and sends nothing.${serverChange ? ' The server already has v2, but the browser keeps using v1 until the response becomes stale.' : ''}`,
-          ja: `保存した応答は ${String(REVISIT_AGE_S)} 秒前のもので、max-age=${String(MAX_AGE_S)} より新しい。ブラウザーはキャッシュからそのまま使い、何も送らない。${serverChange ? 'サーバーにはもう v2 があるが、応答が古くなるまでブラウザーは v1 を使い続ける。' : ''}`,
+          ja: `保存した応答は ${String(REVISIT_AGE_S)} 秒前のもので、max-age=${String(MAX_AGE_S)} より新しいです。ブラウザーはキャッシュからそのまま使い、何も送りません。${serverChange ? 'サーバーにはもう v2 がありますが、応答が古くなるまでブラウザーは v1 を使い続けます。' : ''}`,
         },
         events: [
           set(BROWSER, CACHE, cacheTable(cacheRow(directive, V1, REVISIT_AGE_S))),
@@ -291,7 +291,7 @@ function buildSteps(options: HttpCachingOptions): readonly Step[] {
         title: { en: 'max-age runs out', ja: 'max-age が過ぎる' },
         description: {
           en: `${String(MAX_AGE_S)} seconds after the response, its age is no longer less than max-age: the stored response is stale. It is not deleted; the next time the page is opened, the browser must check with the server before using it.`,
-          ja: `応答から ${String(MAX_AGE_S)} 秒たつと、経過時間が max-age に達し、保存した応答は古く（stale に）なる。消すわけではなく、次にページを開いたときに、使う前にサーバーに確かめる。`,
+          ja: `応答から ${String(MAX_AGE_S)} 秒たつと、経過時間が max-age に達し、保存した応答は古く（stale に）なります。消すわけではなく、次にページを開いたときに、使う前にサーバーに確かめます。`,
         },
         events: [
           { kind: 'timer', actorId: BROWSER, name: 'max-age', durationMs: MAX_AGE_S * 1000 },
@@ -308,11 +308,11 @@ function buildSteps(options: HttpCachingOptions): readonly Step[] {
         directive === 'noCache'
           ? {
               en: `The response is only ${String(REVISIT_AGE_S)} seconds old, but it was stored with no-cache: the browser may not use it without asking the server first.`,
-              ja: `応答はまだ ${String(REVISIT_AGE_S)} 秒前のものだが、no-cache 付きで保存したので、サーバーに確かめずには使えない。`,
+              ja: `応答はまだ ${String(REVISIT_AGE_S)} 秒前のものですが、no-cache 付きで保存したので、サーバーに確かめずには使えません。`,
             }
           : {
               en: 'Nothing was stored, so the browser has to download the whole file again.',
-              ja: '何も保存していないので、ブラウザーはファイル全体をもう一度ダウンロードするしかない。',
+              ja: '何も保存していないので、ブラウザーはファイル全体をもう一度ダウンロードするしかありません。',
             },
       events:
         directive === 'noCache'
@@ -331,7 +331,7 @@ function buildSteps(options: HttpCachingOptions): readonly Step[] {
         title: { en: 'The browser asks again', ja: 'ブラウザーがもう一度要求する' },
         description: {
           en: 'Without a stored response there is no ETag to send, so this is the same ordinary GET as the first time.',
-          ja: '保存した応答がないので送る ETag もなく、1 回目と同じふつうの GET になる。',
+          ja: '保存した応答がないので送る ETag もなく、1 回目と同じふつうの GET になります。',
         },
         events: [send(request('get2', null))],
       },
@@ -343,7 +343,7 @@ function buildSteps(options: HttpCachingOptions): readonly Step[] {
         },
         description: {
           en: `The server sends the whole file (${String(latest.length)} bytes), and again the browser does not keep it. no-store suits responses that must never be left on the device, such as a bank statement, not static files like app.js.`,
-          ja: `サーバーはまたファイル全体（${String(latest.length)} バイト）を送り、ブラウザーはまた保存しない。no-store は、銀行の明細のように端末に残してはいけない応答に使うもので、app.js のような静的なファイルには向かない。`,
+          ja: `サーバーはまたファイル全体（${String(latest.length)} バイト）を送り、ブラウザーはまた保存しません。no-store は、銀行の明細のように端末に残してはいけない応答に使うもので、app.js のような静的なファイルには向きません。`,
         },
         events: [send(ok('ok2', directive, latest)), set(BROWSER, DECISION, 'no-store')],
       },
@@ -359,7 +359,7 @@ function buildSteps(options: HttpCachingOptions): readonly Step[] {
     },
     description: {
       en: 'Instead of downloading the file again, the browser sends a conditional request: If-None-Match carries the stored ETag, "v1". It means “send the file only if you no longer have this version”.',
-      ja: 'ファイルをもう一度ダウンロードする代わりに、条件付きの要求を送る。If-None-Match に保存した ETag の "v1" を入れる。「この版でなくなっていたら送って」という意味。',
+      ja: 'ファイルをもう一度ダウンロードする代わりに、条件付きの要求を送ります。If-None-Match に保存した ETag の "v1" を入れます。「この版でなくなっていたら送って」という意味です。',
     },
     events: [send(request('get2', V1)), set(BROWSER, DECISION, 'If-None-Match "v1"')],
   })
@@ -373,7 +373,7 @@ function buildSteps(options: HttpCachingOptions): readonly Step[] {
       },
       description: {
         en: 'The server’s current ETag is "v2", which does not match "v1", so it answers 200 with the whole new file. The browser replaces the stored response with it.',
-        ja: 'サーバーの今の ETag は "v2" で "v1" と一致しないので、200 で新しいファイル全体を返す。ブラウザーは保存した応答を置き換える。',
+        ja: 'サーバーの今の ETag は "v2" で "v1" と一致しないので、200 で新しいファイル全体を返します。ブラウザーは保存した応答を置き換えます。',
       },
       events: [
         send(ok('ok2', directive, V2)),
@@ -393,7 +393,7 @@ function buildSteps(options: HttpCachingOptions): readonly Step[] {
       },
       description: {
         en: 'The file has not changed, so the server answers 304 Not Modified with no body. It still sends ETag and Cache-Control; the browser updates the stored response with them, and the age starts from 0 again.',
-        ja: 'ファイルは変わっていないので、サーバーは本文のない 304 Not Modified を返す。ETag と Cache-Control は付ける。ブラウザーはそれで保存した応答を更新し、経過時間は 0 に戻る。',
+        ja: 'ファイルは変わっていないので、サーバーは本文のない 304 Not Modified を返します。ETag と Cache-Control は付けます。ブラウザーはそれで保存した応答を更新し、経過時間は 0 に戻ります。',
       },
       events: [
         send(notModified('not-modified', directive, V1)),
@@ -408,7 +408,7 @@ function buildSteps(options: HttpCachingOptions): readonly Step[] {
       },
       description: {
         en: `The browser uses the file it already had. Only a small 304 crossed the network instead of all ${String(V1.length)} bytes. On a real page with many large files, this saves a lot of time and data.`,
-        ja: `ブラウザーはもともと持っていたファイルを使う。ネットワークを流れたのは ${String(V1.length)} バイトのファイル全体ではなく、小さな 304 だけ。大きなファイルがたくさんある実際のページでは、時間とデータ量を大きく節約できる。`,
+        ja: `ブラウザーはもともと持っていたファイルを使います。ネットワークを流れたのは ${String(V1.length)} バイトのファイル全体ではなく、小さな 304 だけです。大きなファイルがたくさんある実際のページでは、時間とデータ量を大きく節約できます。`,
       },
       events: [set(BROWSER, DECISION, 'hit (revalidated)')],
     },
