@@ -248,6 +248,22 @@ export const ACME_META = {
   minutes: 20,
 } as const satisfies ThemeMeta
 
+export const PKI_META = {
+  id: 'pki',
+  kind: 'sequence',
+  category: 'security',
+  title: {
+    en: 'PKI and X.509 certificates: trust chains, private CAs and revocation',
+    ja: 'PKI と X.509 証明書: 信頼の連鎖、プライベート CA、失効',
+  },
+  summary: {
+    en: 'How a PKI issues, verifies and revokes X.509 certificates: root and intermediate CAs, CSRs, trust stores, why browsers reject self-signed and private-CA certificates until you install the root, and how OCSP and CRLs tell a client that a certificate was revoked.',
+    ja: 'PKI が X.509 証明書を発行・検証・失効するしくみ。ルート CA と中間 CA、CSR、信頼ストア、自己署名証明書やプライベート CA の証明書がそのままでは拒否される理由と、OCSP と CRL で失効を確かめる流れ。',
+  },
+  difficulty: 'intermediate',
+  minutes: 20,
+} as const satisfies ThemeMeta
+
 export const MAIL_AUTH_META = {
   id: 'mail-auth',
   kind: 'sequence',
@@ -642,7 +658,7 @@ export const IPV6_ND_META = {
 
 /**
  * サイトで案内する学習順。分類（THEME_CATEGORIES）の順にまとめて並べる（registry.test.ts で確かめる）。
- * 基礎（OSI 参照モデル → サブネット計算 → IPv6 アドレス）→ ネットワークにつながるまで（ARP → DHCP → ICMP → パス MTU 探索 → NAT → NAT 越え → 経路の検索 → BGP とエニーキャスト）→ LAN の中（スイッチ → VLAN → コンテナーのネットワーク → VXLAN → Wi-Fi → IPv6 の SLAAC・近隣探索）→ Web ページが届くまで（DNS → TCP → TLS → HTTPS の全体像）→ TCP をもっと詳しく → Web 開発で出会う HTTP（HTTP のキャッシュ → CORS → HTTP/2 → QUIC → WebSocket → Server-Sent Events → リバースプロキシとロードバランサー → OAuth 2.0 と OpenID Connect）→ ネットワークのセキュリティ（ARP スプーフィング → ファイアウォール → WireGuard → DNSSEC → ACME → メールの送信ドメイン認証 → HSTS → Cookie と CSRF）
+ * 基礎（OSI 参照モデル → サブネット計算 → IPv6 アドレス）→ ネットワークにつながるまで（ARP → DHCP → ICMP → パス MTU 探索 → NAT → NAT 越え → 経路の検索 → BGP とエニーキャスト）→ LAN の中（スイッチ → VLAN → コンテナーのネットワーク → VXLAN → Wi-Fi → IPv6 の SLAAC・近隣探索）→ Web ページが届くまで（DNS → TCP → TLS → HTTPS の全体像）→ TCP をもっと詳しく → Web 開発で出会う HTTP（HTTP のキャッシュ → CORS → HTTP/2 → QUIC → WebSocket → Server-Sent Events → リバースプロキシとロードバランサー → OAuth 2.0 と OpenID Connect）→ ネットワークのセキュリティ（ARP スプーフィング → ファイアウォール → WireGuard → DNSSEC → ACME → PKI と X.509 証明書 → メールの送信ドメイン認証 → HSTS → Cookie と CSRF）
  */
 export const THEME_META = [
   OSI_MODEL_META,
@@ -683,6 +699,7 @@ export const THEME_META = [
   WIREGUARD_META,
   DNSSEC_META,
   ACME_META,
+  PKI_META,
   MAIL_AUTH_META,
   HSTS_META,
   CSRF_META,
