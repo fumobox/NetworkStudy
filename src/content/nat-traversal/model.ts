@@ -104,7 +104,7 @@ export function stunFields(spec: StunSpec): PacketField[] {
       value: `${hex16(spec.type)} (${spec.typeName})`,
       description: {
         en: 'The method (Binding, Allocate, …) and the class (request, indication, success, error) packed into 14 bits',
-        ja: 'メソッド（Binding、Allocate など）とクラス（要求、通知、成功、エラー）を 14 ビットに詰めたもの',
+        ja: 'メソッド（Binding、Allocate など）とクラス（要求、通知、成功、エラー）を 14 ビットに詰めたものです。',
       },
     },
     {
@@ -112,7 +112,7 @@ export function stunFields(spec: StunSpec): PacketField[] {
       value: String(messageLength(spec.attributes.map((a) => a.length))),
       description: {
         en: 'The length of the attributes in bytes, without the 20-byte header. Always a multiple of 4',
-        ja: '属性の長さ（バイト）。20 バイトのヘッダーは含まない。いつも 4 の倍数',
+        ja: '属性の長さ（バイト）です。20 バイトのヘッダーは含みません。いつも 4 の倍数です。',
       },
     },
     {
@@ -120,7 +120,7 @@ export function stunFields(spec: StunSpec): PacketField[] {
       value: '0x2112a442',
       description: {
         en: 'A fixed value that marks the packet as STUN and is used to XOR the addresses',
-        ja: 'STUN のパケットだと示す決まった値。アドレスの XOR にも使う',
+        ja: 'STUN のパケットだと示す決まった値です。アドレスの XOR にも使います。',
       },
     },
     {
@@ -128,7 +128,7 @@ export function stunFields(spec: StunSpec): PacketField[] {
       value: `0x${spec.transactionId}`,
       description: {
         en: '96 random bits chosen by the sender of a request or indication; a response carries the same value as its request (this page uses example values)',
-        ja: '要求や通知を送る側が選ぶ 96 ビットの乱数。応答には要求と同じ値が入る（このページの値は例）',
+        ja: '要求や通知を送る側が選ぶ 96 ビットの乱数です。応答には要求と同じ値が入ります（このページの値は例です）。',
       },
     },
     ...spec.attributes.map((attribute): PacketField => {
@@ -155,7 +155,7 @@ export const CREDENTIALS: readonly Attribute[] = [
     length: 32,
     description: {
       en: 'HMAC-SHA256 over the message, keyed with SHA-256(username:realm:password). Older clients (RFC 5389) use MESSAGE-INTEGRITY with HMAC-SHA1 instead',
-      ja: 'SHA-256(ユーザー名:レルム:パスワード) を鍵にした、メッセージの HMAC-SHA256。古いクライアント（RFC 5389）は代わりに HMAC-SHA1 の MESSAGE-INTEGRITY を使う',
+      ja: 'SHA-256(ユーザー名:レルム:パスワード) を鍵にした、メッセージの HMAC-SHA256 です。古いクライアント（RFC 5389）は代わりに HMAC-SHA1 の MESSAGE-INTEGRITY を使います。',
     },
   },
 ]
@@ -193,7 +193,7 @@ export function hop(spec: HopSpec): Message {
       highlight: true,
       description: {
         en: 'What the NAT rewrote in the IP and UDP/TCP headers. The payload is not touched',
-        ja: 'NAT が IP と UDP・TCP のヘッダーで書き換えたところ。中身には触れない',
+        ja: 'NAT が IP と UDP・TCP のヘッダーで書き換えたところです。中身には触れません。',
       },
     })
   }

@@ -105,32 +105,32 @@ type PacketType = 'Initial' | 'Handshake' | '0-RTT' | '1-RTT'
 const PROTECTION: Readonly<Record<PacketType, LocalizedText>> = {
   Initial: {
     en: 'Initial keys, derived from the Destination Connection ID: anyone on the path can compute them, so this is not secret',
-    ja: 'Initial の鍵。Destination Connection ID から作るので、経路上の誰でも計算でき、秘密ではない',
+    ja: 'Initial の鍵です。Destination Connection ID から作るので、経路上の誰でも計算でき、秘密ではありません。',
   },
   Handshake: {
     en: 'Handshake keys from the TLS key exchange (same idea as the TLS handshake keys)',
-    ja: 'TLS の鍵交換から作る Handshake の鍵（TLS のハンドシェイク用の鍵と同じ考え方）',
+    ja: 'TLS の鍵交換から作る Handshake の鍵です（TLS のハンドシェイク用の鍵と同じ考え方です）。',
   },
   '0-RTT': {
     en: 'Early keys from the session ticket of an earlier connection',
-    ja: '前の接続のセッションチケットから作る早期の鍵',
+    ja: '前の接続のセッションチケットから作る早期の鍵です。',
   },
   '1-RTT': {
     en: 'Application keys, derived from the handshake as soon as the server’s Finished is sent; the server can already use them for 0.5-RTT data',
-    ja: 'サーバーの Finished が出た時点でハンドシェイクから作るアプリケーションの鍵。サーバーはすぐに 0.5-RTT のデータにも使える',
+    ja: 'サーバーの Finished が出た時点でハンドシェイクから作るアプリケーションの鍵です。サーバーはすぐに 0.5-RTT のデータにも使えます。',
   },
 }
 
 const SPACE_TEXT: Readonly<Record<PacketType, LocalizedText>> = {
-  Initial: { en: 'Initial space', ja: 'Initial の空間' },
-  Handshake: { en: 'Handshake space', ja: 'Handshake の空間' },
+  Initial: { en: 'Initial space', ja: 'Initial の空間です。' },
+  Handshake: { en: 'Handshake space', ja: 'Handshake の空間です。' },
   '0-RTT': {
     en: 'Application space (shared by 0-RTT and 1-RTT)',
-    ja: 'アプリケーションの空間（0-RTT と 1-RTT で共有）',
+    ja: 'アプリケーションの空間です（0-RTT と 1-RTT で共有します）。',
   },
   '1-RTT': {
     en: 'Application space (shared by 0-RTT and 1-RTT)',
-    ja: 'アプリケーションの空間（0-RTT と 1-RTT で共有）',
+    ja: 'アプリケーションの空間です（0-RTT と 1-RTT で共有します）。',
   },
 }
 
@@ -178,11 +178,11 @@ function packet(spec: PacketSpec): Message {
         description: long
           ? {
               en: 'Long headers carry the version and both connection IDs; they are used until the handshake ends',
-              ja: 'ロングヘッダーはバージョンと両方の接続 ID を持ち、ハンドシェイクが終わるまで使う',
+              ja: 'ロングヘッダーはバージョンと両方の接続 ID を持ち、ハンドシェイクが終わるまで使います。',
             }
           : {
               en: 'After the handshake, packets use a short header with only the destination connection ID',
-              ja: 'ハンドシェイクのあとは、宛先の接続 ID だけの短いヘッダーを使う',
+              ja: 'ハンドシェイクのあとは、宛先の接続 ID だけの短いヘッダーを使います。',
             },
       },
       ...(spec.showDcid === true
@@ -192,7 +192,7 @@ function packet(spec: PacketSpec): Message {
               value: DCID,
               description: {
                 en: 'Chosen at random by the client for its first Initial. The Initial keys are derived from it; later packets use the IDs the two sides picked for each other',
-                ja: 'クライアントが最初の Initial のためにランダムに選ぶ。Initial の鍵はここから作る。以降のパケットは、両者がお互いのために選んだ ID を使う',
+                ja: 'クライアントが最初の Initial のためにランダムに選びます。Initial の鍵はここから作ります。以降のパケットは、両者がお互いのために選んだ ID を使います。',
               },
             },
           ]
@@ -299,7 +299,7 @@ function buildSteps(options: QuicOptions): readonly Step[] {
             value: `ALPN h3, key_share, quic_transport_parameters${early ? ', pre_shared_key, early_data' : ''}`,
             description: {
               en: 'The same TLS 1.3 ClientHello as in the TLS theme, carried in a CRYPTO frame instead of a TLS record',
-              ja: 'TLS のテーマと同じ TLS 1.3 の ClientHello。TLS のレコードではなく CRYPTO フレームで運ぶ',
+              ja: 'TLS のテーマと同じ TLS 1.3 の ClientHello です。TLS のレコードではなく CRYPTO フレームで運びます。',
             },
           },
           {
@@ -307,7 +307,7 @@ function buildSteps(options: QuicOptions): readonly Step[] {
             value: '1,200 bytes',
             description: {
               en: 'A datagram with an Initial packet from the client is padded to at least 1,200 bytes, so that the server cannot be used to amplify attacks and the path is known to carry datagrams this large',
-              ja: 'クライアントの Initial を運ぶデータグラムは 1,200 バイト以上に埋める。サーバーが攻撃の増幅に使われないようにし、経路がこの大きさのデータグラムを通せることを確かめるため',
+              ja: 'クライアントの Initial を運ぶデータグラムは 1,200 バイト以上に埋めます。サーバーが攻撃の増幅に使われないようにし、経路がこの大きさのデータグラムを通せることを確かめるためです。',
             },
           },
         ],
@@ -353,11 +353,11 @@ function buildSteps(options: QuicOptions): readonly Step[] {
     description: early
       ? {
           en: 'The browser visited this server before and kept a session ticket. Next to the Initial packet with ClientHello, the same UDP datagram carries a 0-RTT packet with the two requests, encrypted with keys from that ticket: the requests leave before any answer.',
-          ja: 'ブラウザーは以前このサーバーに接続していて、セッションチケットを持っている。ClientHello の Initial パケットと同じ UDP データグラムに、そのチケットの鍵で暗号化した 0-RTT パケットで 2 つの要求を入れる。答えを待つ前に要求が出ていく。',
+          ja: 'ブラウザーは以前このサーバーに接続していて、セッションチケットを持っています。ClientHello の Initial パケットと同じ UDP データグラムに、そのチケットの鍵で暗号化した 0-RTT パケットで 2 つの要求を入れます。答えを待つ前に要求が出ていきます。',
         }
       : {
           en: 'There is no TCP handshake: the first UDP datagram already starts TLS. The Initial packet carries the TLS ClientHello in a CRYPTO frame. It is protected with Initial keys, which anyone can compute, so it is effectively readable.',
-          ja: 'TCP のハンドシェイクはなく、最初の UDP データグラムで TLS が始まる。Initial パケットは TLS の ClientHello を CRYPTO フレームで運ぶ。Initial の鍵で保護しているが、この鍵は誰でも計算できるので、実質的には読める。',
+          ja: 'TCP のハンドシェイクはなく、最初の UDP データグラムで TLS が始まります。Initial パケットは TLS の ClientHello を CRYPTO フレームで運びます。Initial の鍵で保護していますが、この鍵は誰でも計算できるので、実質的には読めます。',
         },
     events: [
       ...flight1.map(send),
@@ -379,7 +379,7 @@ function buildSteps(options: QuicOptions): readonly Step[] {
       },
       description: {
         en: `The first datagram was lost. The browser has no RTT sample yet, so it assumes 333 ms and waits one probe timeout (PTO) of about 1 second. Then it sends the ClientHello again${early ? ' and the 0-RTT requests' : ''}. The data is the same, but the packet gets a new packet number: QUIC never reuses one.`,
-        ja: `最初のデータグラムが失われた。ブラウザーはまだ RTT を測れていないので 333 ミリ秒とみなし、約 1 秒のプローブタイムアウト（PTO）を待つ。そして ClientHello ${early ? 'と 0-RTT の要求' : ''}をもう一度送る。中身は同じだが、パケットには新しいパケット番号を付ける。QUIC はパケット番号を使い回さない。`,
+        ja: `最初のデータグラムが失われました。ブラウザーはまだ RTT を測れていないので 333 ミリ秒とみなし、約 1 秒のプローブタイムアウト（PTO）を待ちます。そして ClientHello ${early ? 'と 0-RTT の要求' : ''}をもう一度送ります。中身は同じですが、パケットには新しいパケット番号を付けます。QUIC はパケット番号を使い回しません。`,
       },
       events: [
         { kind: 'timer', actorId: CLIENT, name: 'PTO', durationMs: PTO_MS },
@@ -471,20 +471,20 @@ function buildSteps(options: QuicOptions): readonly Step[] {
       ? loss === 'stream'
         ? {
             en: 'In one go the server sends ServerHello (Initial), the rest of its TLS handshake (Handshake), and already the responses to the 0-RTT requests in 1-RTT packets. The first packet of stream 0 is lost, but style.css on stream 4 arrives complete and can be used right away: QUIC delivers each stream on its own.',
-            ja: 'サーバーは一度に、ServerHello（Initial）、残りの TLS のハンドシェイク（Handshake）、そして 0-RTT の要求への応答を 1-RTT パケットで送る。ストリーム 0 の最初のパケットは失われるが、ストリーム 4 の style.css は全部届き、すぐに使える。QUIC はストリームごとに別々に渡す。',
+            ja: 'サーバーは一度に、ServerHello（Initial）、残りの TLS のハンドシェイク（Handshake）、そして 0-RTT の要求への応答を 1-RTT パケットで送ります。ストリーム 0 の最初のパケットは失われますが、ストリーム 4 の style.css は全部届き、すぐに使えます。QUIC はストリームごとに別々に渡します。',
           }
         : {
             en: 'In one go the server sends ServerHello (Initial), the rest of its TLS handshake (Handshake), and already the responses to the 0-RTT requests in 1-RTT packets (in reality, until the client’s address is confirmed, the server may send only three times what it received). The requests were answered in the very first round trip.',
-            ja: 'サーバーは一度に、ServerHello（Initial）、残りの TLS のハンドシェイク（Handshake）、そして 0-RTT の要求への応答を 1-RTT パケットで送る（実際には、クライアントのアドレスを確かめるまでは、受け取った量の 3 倍までしか送れない）。最初の 1 往復で要求に答えが返った。',
+            ja: 'サーバーは一度に、ServerHello（Initial）、残りの TLS のハンドシェイク（Handshake）、そして 0-RTT の要求への応答を 1-RTT パケットで送ります（実際には、クライアントのアドレスを確かめるまでは、受け取った量の 3 倍までしか送れません）。最初の 1 往復で要求に答えが返りました。',
           }
       : earlyData === 'rejected'
         ? {
             en: 'The server does not accept early data this time (for example, its ticket key changed), so it leaves early_data out of EncryptedExtensions and discards the 0-RTT packet. Otherwise the handshake goes on normally.',
-            ja: 'サーバーは今回は早期データを受け付けない（チケットの鍵が変わった場合など）ので、EncryptedExtensions に early_data を入れず、0-RTT パケットを捨てる。ハンドシェイクはそのまま続く。',
+            ja: 'サーバーは今回は早期データを受け付けない（チケットの鍵が変わった場合など）ので、EncryptedExtensions に early_data を入れず、0-RTT パケットを捨てます。ハンドシェイクはそのまま続きます。',
           }
         : {
             en: 'The server answers with ServerHello in an Initial packet and the rest of the TLS handshake (EncryptedExtensions, Certificate, CertificateVerify, Finished) in a Handshake packet, encrypted with the new handshake keys. Several packets can share one UDP datagram.',
-            ja: 'サーバーは ServerHello を Initial パケットで、残りの TLS のハンドシェイク（EncryptedExtensions、Certificate、CertificateVerify、Finished）を新しい Handshake の鍵で暗号化した Handshake パケットで返す。複数のパケットを 1 つの UDP データグラムにまとめられる。',
+            ja: 'サーバーは ServerHello を Initial パケットで、残りの TLS のハンドシェイク（EncryptedExtensions、Certificate、CertificateVerify、Finished）を新しい Handshake の鍵で暗号化した Handshake パケットで返します。複数のパケットを 1 つの UDP データグラムにまとめられます。',
           },
     events: [
       ...serverFlight.map(send),
@@ -567,16 +567,16 @@ function buildSteps(options: QuicOptions): readonly Step[] {
     description: accepted
       ? {
           en: 'The browser checks the certificate and sends its Finished. It no longer needs the Initial keys and discards them.',
-          ja: 'ブラウザーは証明書を確かめて Finished を送る。Initial の鍵はもう要らないので捨てる。',
+          ja: 'ブラウザーは証明書を確かめて Finished を送ります。Initial の鍵はもう要らないので捨てます。',
         }
       : earlyData === 'rejected'
         ? {
             en: 'The 0-RTT requests were not processed, so the browser sends them again in a 1-RTT packet together with its Finished. Note the packet number: it continues after the 0-RTT one, because 0-RTT and 1-RTT share the application space.',
-            ja: '0-RTT の要求は処理されなかったので、ブラウザーは Finished と一緒に、1-RTT パケットで要求を送り直す。パケット番号に注目。0-RTT と 1-RTT はアプリケーションの空間を共有するので、0-RTT の続きの番号になる。',
+            ja: '0-RTT の要求は処理されなかったので、ブラウザーは Finished と一緒に、1-RTT パケットで要求を送り直します。パケット番号に注目してください。0-RTT と 1-RTT はアプリケーションの空間を共有するので、0-RTT の続きの番号になります。',
           }
         : {
             en: `After a single round trip the browser completes the handshake and sends its requests in the same datagram as Finished, one request per stream (0 and 4). Over TCP and TLS 1.3 the request would leave only after two round trips (see the HTTPS theme). The Initial keys are discarded.`,
-            ja: `1 往復でハンドシェイクが終わり、ブラウザーは Finished と同じデータグラムで要求を送る。要求ごとに 1 つのストリーム（0 と 4）を使う。TCP と TLS 1.3 なら、要求が出ていくのは 2 往復のあと（HTTPS のテーマを参照）。Initial の鍵は捨てる。`,
+            ja: `1 往復でハンドシェイクが終わり、ブラウザーは Finished と同じデータグラムで要求を送ります。要求ごとに 1 つのストリーム（0 と 4）を使います。TCP と TLS 1.3 なら、要求が出ていくのは 2 往復のあとです（HTTPS のテーマを参照）。Initial の鍵は捨てます。`,
           },
     events: [
       ...clientFinished.map(send),
@@ -616,16 +616,16 @@ function buildSteps(options: QuicOptions): readonly Step[] {
     description: accepted
       ? {
           en: 'The server confirms the handshake with HANDSHAKE_DONE. The browser now drops the Handshake keys too (the server already did when it received Finished) and uses only 1-RTT keys.',
-          ja: 'サーバーは HANDSHAKE_DONE でハンドシェイクを確定させる。ブラウザーも Handshake の鍵を捨て（サーバーは Finished を受け取ったときに捨てた）、1-RTT の鍵だけを使う。',
+          ja: 'サーバーは HANDSHAKE_DONE でハンドシェイクを確定させます。ブラウザーも Handshake の鍵を捨て（サーバーは Finished を受け取ったときに捨てました）、1-RTT の鍵だけを使います。',
         }
       : loss === 'stream'
         ? {
             en: 'The server confirms the handshake with HANDSHAKE_DONE and sends the responses. The first packet of stream 0 is lost, but the style.css response on stream 4 arrives complete and can be used right away: QUIC delivers each stream on its own, so a gap in stream 0 does not hold back stream 4.',
-            ja: 'サーバーは HANDSHAKE_DONE でハンドシェイクを確定させ、応答を送る。ストリーム 0 の最初のパケットは失われるが、ストリーム 4 の style.css の応答は全部届き、すぐに使える。QUIC はストリームごとに別々に渡すので、ストリーム 0 の抜けがストリーム 4 を止めない。',
+            ja: 'サーバーは HANDSHAKE_DONE でハンドシェイクを確定させ、応答を送ります。ストリーム 0 の最初のパケットは失われますが、ストリーム 4 の style.css の応答は全部届き、すぐに使えます。QUIC はストリームごとに別々に渡すので、ストリーム 0 の抜けがストリーム 4 を止めません。',
           }
         : {
             en: 'The server confirms the handshake with HANDSHAKE_DONE and sends the responses as HTTP/3 HEADERS and DATA frames inside STREAM frames. The browser now drops the Handshake keys too (the server already did when it received Finished).',
-            ja: 'サーバーは HANDSHAKE_DONE でハンドシェイクを確定させ、応答を HTTP/3 の HEADERS と DATA のフレームとして STREAM フレームに入れて送る。ブラウザーも Handshake の鍵を捨てる（サーバーは Finished を受け取ったときに捨てた）。',
+            ja: 'サーバーは HANDSHAKE_DONE でハンドシェイクを確定させ、応答を HTTP/3 の HEADERS と DATA のフレームとして STREAM フレームに入れて送ります。ブラウザーも Handshake の鍵を捨てます（サーバーは Finished を受け取ったときに捨てました）。',
           },
     events: [
       send(done),
@@ -654,7 +654,7 @@ function buildSteps(options: QuicOptions): readonly Step[] {
       title: { en: 'The ACK shows a gap', ja: 'ACK に抜けがある' },
       description: {
         en: `The browser acknowledges packets ${ackRanges(sAppReceived)}. Packet ${String(responseStart)} is missing from the list.`,
-        ja: `ブラウザーはパケット ${ackRanges(sAppReceived)} を確認応答する。${String(responseStart)} 番が抜けている。`,
+        ja: `ブラウザーはパケット ${ackRanges(sAppReceived)} を確認応答します。${String(responseStart)} 番が抜けています。`,
       },
       events: [
         send(
@@ -681,7 +681,7 @@ function buildSteps(options: QuicOptions): readonly Step[] {
       },
       description: {
         en: `A packet numbered at least 3 higher than packet ${String(responseStart)} has been acknowledged, so the server declares it lost without waiting for a timer. It resends the lost STREAM data in a new packet, number ${String(rtxPn)}. Only stream 0 had to wait.`,
-        ja: `パケット ${String(responseStart)} より 3 以上大きい番号のパケットが確認されたので、サーバーはタイマーを待たずに ${String(responseStart)} を失われたとみなす。失われた STREAM のデータを、新しい ${String(rtxPn)} 番のパケットで送り直す。待たされたのはストリーム 0 だけ。`,
+        ja: `パケット ${String(responseStart)} より 3 以上大きい番号のパケットが確認されたので、サーバーはタイマーを待たずに ${String(responseStart)} を失われたとみなします。失われた STREAM のデータを、新しい ${String(rtxPn)} 番のパケットで送り直します。待たされたのはストリーム 0 だけです。`,
       },
       events: [
         send(
@@ -718,7 +718,7 @@ function buildSteps(options: QuicOptions): readonly Step[] {
     title: { en: 'The browser acknowledges', ja: 'ブラウザーが確認応答する' },
     description: {
       en: 'The browser acknowledges the server’s packets. The page has both files. Unlike TCP, the acknowledgment is a frame inside an encrypted packet, so observers cannot read it.',
-      ja: 'ブラウザーはサーバーのパケットを確認応答する。ページには 2 つのファイルがそろった。TCP と違い、確認応答も暗号化したパケットの中のフレームなので、途中で見る人には読めない。',
+      ja: 'ブラウザーはサーバーのパケットを確認応答します。ページには 2 つのファイルがそろいました。TCP と違い、確認応答も暗号化したパケットの中のフレームなので、途中で見る人には読めません。',
     },
     events: [
       send(

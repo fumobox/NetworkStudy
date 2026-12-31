@@ -144,15 +144,15 @@ const send = (message: Message): StepEvent => ({ kind: 'message', message })
 const TAG_TEXT = {
   tpid: {
     en: '0x8100 in place of the EtherType marks an 802.1Q tag',
-    ja: 'EtherType の位置の 0x8100 は、802.1Q のタグがあるしるし',
+    ja: 'EtherType の位置の 0x8100 は、802.1Q のタグがあるしるしです',
   },
   vid: {
     en: 'VLAN ID (12 bits): which VLAN this frame belongs to',
-    ja: 'VLAN ID（12 ビット）。このフレームがどの VLAN のものか',
+    ja: 'VLAN ID（12 ビット）です。このフレームがどの VLAN のものかを表します',
   },
   untagged: {
     en: 'Access ports carry frames without a tag; the port itself decides the VLAN',
-    ja: 'アクセスポートはタグのないフレームを運ぶ。VLAN はポートで決まる',
+    ja: 'アクセスポートはタグのないフレームを運びます。VLAN はポートで決まります',
   },
 } satisfies Record<string, LocalizedText>
 
@@ -280,11 +280,11 @@ function buildSteps(options: VlanOptions): readonly Step[] {
       description: vlans
         ? {
             en: `Ports 1 and 2 are access ports in VLAN 10 (192.168.10.0/24), and port 3 is in VLAN 20 (192.168.20.0/24). Port 4 is a trunk that carries both VLANs to the router, which has one subinterface per VLAN. PC A wants to send to ${destinationIp}. ${other ? 'That is on another subnet, so the next hop is its default gateway, 192.168.10.1.' : 'That is on its own subnet, so it sends directly.'}`,
-            ja: `ポート 1 と 2 は VLAN 10（192.168.10.0/24）、ポート 3 は VLAN 20（192.168.20.0/24）のアクセスポート。ポート 4 は両方の VLAN をルーターまで運ぶトランクで、ルーターは VLAN ごとにサブインターフェースを持つ。PC A は ${destinationIp} に送りたい。${other ? '別のサブネットなので、ネクストホップはデフォルトゲートウェイの 192.168.10.1。' : '同じサブネットなので、直接送る。'}`,
+            ja: `ポート 1 と 2 は VLAN 10（192.168.10.0/24）、ポート 3 は VLAN 20（192.168.20.0/24）のアクセスポートです。ポート 4 は両方の VLAN をルーターまで運ぶトランクで、ルーターは VLAN ごとにサブインターフェースを持っています。PC A は ${destinationIp} に送りたいと考えています。${other ? '別のサブネットなので、ネクストホップはデフォルトゲートウェイの 192.168.10.1 になります。' : '同じサブネットなので、直接送ります。'}`,
           }
         : {
             en: `Every port is in the default VLAN 1, so all four devices share one broadcast domain, although PC C is on another subnet (192.168.20.0/24). The router has both gateway addresses on one interface. PC A wants to send to ${destinationIp}.`,
-            ja: `すべてのポートが既定の VLAN 1 にあるので、PC C は別のサブネット（192.168.20.0/24）なのに、4 台がみな 1 つのブロードキャストドメインにいる。ルーターは 1 つのインターフェースに両方のゲートウェイのアドレスを持つ。PC A は ${destinationIp} に送りたい。`,
+            ja: `すべてのポートが既定の VLAN 1 にあるので、PC C は別のサブネット（192.168.20.0/24）なのに、4 台がみな 1 つのブロードキャストドメインにいます。ルーターは 1 つのインターフェースに両方のゲートウェイのアドレスを持っています。PC A は ${destinationIp} に送りたいと考えています。`,
           },
       events: [
         set(SWITCH, VLAN_TABLE, {
@@ -330,7 +330,7 @@ function buildSteps(options: VlanOptions): readonly Step[] {
       },
       description: {
         en: `The frame enters port 1${vlans ? ', so it belongs to VLAN 10. The switch learns the source address in VLAN 10' : ' and the switch learns its source address'}.`,
-        ja: `フレームはポート 1 から入る${vlans ? 'ので、VLAN 10 のフレームになる。スイッチは送信元のアドレスを VLAN 10 の中で学習する' : '。スイッチは送信元のアドレスを学習する'}。`,
+        ja: `フレームはポート 1 から入る${vlans ? 'ので、VLAN 10 のフレームになります。スイッチは送信元のアドレスを VLAN 10 の中で学習します' : 'ため、スイッチは送信元のアドレスを学習します'}。`,
       },
       events: [
         send(frame(arpRequest, { id: 'arp', from: PC_A, to: SWITCH, tag: null }, vlans)),
@@ -346,11 +346,11 @@ function buildSteps(options: VlanOptions): readonly Step[] {
       description: vlans
         ? {
             en: `A broadcast is flooded only to the ports of the same VLAN: port 2 and the trunk, port 4. On the trunk the switch adds an 802.1Q tag with VLAN ID 10, so the router knows which VLAN the frame came from. Port 3 is in VLAN 20, so PC C receives nothing. ${other ? 'PC B is not the target and ignores the request.' : 'The router is not the target and ignores the request.'}`,
-            ja: `ブロードキャストは、同じ VLAN のポートにだけ流す。ポート 2 とトランクのポート 4。トランクではスイッチが VLAN ID 10 の 802.1Q のタグを付けるので、ルーターはどの VLAN から来たフレームかがわかる。ポート 3 は VLAN 20 なので、PC C には何も届かない。${other ? 'PC B は対象ではないので要求を無視する。' : 'ルーターは対象ではないので要求を無視する。'}`,
+            ja: `ブロードキャストは、同じ VLAN のポート（ポート 2 とトランクのポート 4）にだけ流します。トランクではスイッチが VLAN ID 10 の 802.1Q のタグを付けるので、ルーターはどの VLAN から来たフレームかがわかります。ポート 3 は VLAN 20 なので、PC C には何も届きません。${other ? 'PC B は対象ではないので要求を無視します。' : 'ルーターは対象ではないので要求を無視します。'}`,
           }
         : {
             en: 'Without VLANs, the broadcast reaches every other port, including PC C on the other subnet. Every extra device on the LAN receives and processes every broadcast.',
-            ja: 'VLAN がなければ、ブロードキャストは別のサブネットの PC C も含め、ほかのすべてのポートに届く。LAN の機器が増えるほど、どの機器もすべてのブロードキャストを受け取って処理することになる。',
+            ja: 'VLAN がなければ、ブロードキャストは別のサブネットの PC C も含め、ほかのすべてのポートに届きます。LAN の機器が増えるほど、どの機器もすべてのブロードキャストを受け取って処理することになります。',
           },
       events: [
         ...floodTargets.map((t) =>
@@ -384,15 +384,15 @@ function buildSteps(options: VlanOptions): readonly Step[] {
         ? vlans
           ? {
               en: `The router answers on its VLAN 10 subinterface. The reply comes back on the trunk tagged with VLAN 10, and the switch removes the tag before sending it out of access port 1. The switch learns the router in VLAN 10 on port 4.`,
-              ja: `ルーターは VLAN 10 のサブインターフェースで答える。応答はトランクで戻り（VLAN 10 のタグ付き）、スイッチはアクセスポートの 1 に送る前にタグを外す。スイッチはルーターを VLAN 10 のポート 4 として学習する。`,
+              ja: `ルーターは VLAN 10 のサブインターフェースで答えます。応答はトランクで戻り（VLAN 10 のタグ付き）、スイッチはアクセスポートの 1 に送る前にタグを外します。スイッチはルーターを VLAN 10 のポート 4 として学習します。`,
             }
           : {
               en: 'The router answers. The switch learns the router on port 4 and sends the reply to port 1 only.',
-              ja: 'ルーターが答える。スイッチはルーターをポート 4 として学習し、応答をポート 1 にだけ送る。',
+              ja: 'ルーターが答えます。スイッチはルーターをポート 4 として学習し、応答をポート 1 にだけ送ります。',
             }
         : {
             en: `PC B answers. The switch learns PC B on port 2 and sends the reply to port 1 only.`,
-            ja: 'PC B が答える。スイッチは PC B をポート 2 として学習し、応答をポート 1 にだけ送る。',
+            ja: 'PC B が答えます。スイッチは PC B をポート 2 として学習し、応答をポート 1 にだけ送ります。',
           },
       events: [
         send(
@@ -420,7 +420,7 @@ function buildSteps(options: VlanOptions): readonly Step[] {
         : { en: 'The switch delivers directly', ja: 'スイッチが直接届ける' },
       description: {
         en: 'PC A sends the packet to PC B’s MAC address. The switch forwards it from port 1 to port 2. The router is never involved: traffic inside one VLAN is just switched.',
-        ja: 'PC A は PC B の MAC アドレスにパケットを送る。スイッチはポート 1 からポート 2 に転送する。ルーターは関わらない。同じ VLAN の中の通信は、スイッチが運ぶだけ。',
+        ja: 'PC A は PC B の MAC アドレスにパケットを送ります。スイッチはポート 1 からポート 2 に転送します。ルーターは関わりません。同じ VLAN の中の通信は、スイッチが運ぶだけです。',
       },
       events: [
         send(
@@ -460,7 +460,7 @@ function buildSteps(options: VlanOptions): readonly Step[] {
       title: { en: 'PC A sends the packet to the router', ja: 'PC A がパケットをルーターに送る' },
       description: {
         en: `The packet is addressed to 192.168.20.30, but the frame goes to the router’s MAC address. The switch knows the router is on port 4 and forwards it there${vlans ? ', tagged with VLAN 10' : ''}.`,
-        ja: `パケットの宛先は 192.168.20.30 だが、フレームはルーターの MAC アドレス宛て。スイッチはルーターがポート 4 にいると知っているので、${vlans ? 'VLAN 10 のタグを付けて' : ''}そこに転送する。`,
+        ja: `パケットの宛先は 192.168.20.30 ですが、フレームはルーターの MAC アドレス宛てです。スイッチはルーターがポート 4 にいると知っているので、${vlans ? 'VLAN 10 のタグを付けて' : ''}そこに転送します。`,
       },
       events: [
         send(frame(toRouter, { id: 'send', from: PC_A, to: SWITCH, tag: null }, vlans)),
@@ -484,11 +484,11 @@ function buildSteps(options: VlanOptions): readonly Step[] {
       description: vlans
         ? {
             en: 'Between VLANs, only a router can forward: the switch never moves a frame from one VLAN to another. The router receives the packet on eth0.10, decreases the TTL, and sends it out of eth0.20 to PC C’s MAC address, so it goes back on the same trunk tagged with VLAN 20. The switch has not learned PC C yet, so it floods the frame inside VLAN 20, which only reaches port 3.',
-            ja: 'VLAN の間はルーターしか転送できない。スイッチはフレームを別の VLAN に移すことはない。ルーターは eth0.10 でパケットを受け取り、TTL を 1 減らし、PC C の MAC アドレス宛てに eth0.20 から送る。そのため同じトランクを VLAN 20 のタグ付きで戻る。スイッチは PC C をまだ学習していないので、VLAN 20 の中で流し、それはポート 3 にだけ届く。',
+            ja: 'VLAN の間はルーターしか転送できません。スイッチはフレームを別の VLAN に移すことはありません。ルーターは eth0.10 でパケットを受け取り、TTL を 1 減らし、PC C の MAC アドレス宛てに eth0.20 から送ります。そのため同じトランクを VLAN 20 のタグ付きで戻ります。スイッチは PC C をまだ学習していないので、VLAN 20 の中で流し、それはポート 3 にだけ届きます。',
           }
         : {
             en: 'PC C is on another subnet, so even without VLANs the packet has to go through the router, which sends it back out of the same interface to PC C’s MAC address. The switch has not learned PC C yet and floods the frame to every other port; PC A and PC B drop it.',
-            ja: 'PC C は別のサブネットなので、VLAN がなくてもパケットはルーターを通る。ルーターは同じインターフェースから PC C の MAC アドレス宛てに送り返す。スイッチは PC C をまだ学習していないので、ほかのすべてのポートに流し、PC A と PC B は捨てる。',
+            ja: 'PC C は別のサブネットなので、VLAN がなくてもパケットはルーターを通ります。ルーターは同じインターフェースから PC C の MAC アドレス宛てに送り返します。スイッチは PC C をまだ学習していないので、ほかのすべてのポートに流し、PC A と PC B は捨てます。',
           },
       events: [
         set(ROUTER, ROUTING, vlans ? 'eth0.10 → eth0.20' : 'eth0 → eth0'),

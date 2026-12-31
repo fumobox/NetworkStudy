@@ -262,52 +262,52 @@ const send = (message: Message): StepEvent => ({ kind: 'message', message })
 const FIELD_TEXT = {
   responseType: {
     en: 'code: the authorization code flow (RFC 6749 §4.1.1)',
-    ja: 'code: 認可コードフロー（RFC 6749 §4.1.1）',
+    ja: 'code: 認可コードフローを示します（RFC 6749 §4.1.1）。',
   },
-  clientId: { en: 'Which client is asking', ja: 'どのクライアントが頼んでいるか' },
+  clientId: { en: 'Which client is asking', ja: 'どのクライアントが頼んでいるかを示します。' },
   redirectUri: {
     en: 'Where to send Alice back. The authorization server compares it with the registered value, character by character (RFC 9700 §2.1)',
-    ja: 'アリスを戻す先。認可サーバーは、登録された値と 1 文字ずつ比べる（RFC 9700 §2.1）',
+    ja: 'アリスを戻す先です。認可サーバーは、登録された値と 1 文字ずつ比べます（RFC 9700 §2.1）。',
   },
   scope: {
     en: 'What the client asks for. openid makes it an OpenID Connect request',
-    ja: 'クライアントが求めるもの。openid があると OpenID Connect の要求になる',
+    ja: 'クライアントが求めるものです。openid があると OpenID Connect の要求になります。',
   },
   state: {
     en: 'A random value tied to Alice’s session at the client. It must come back unchanged (RFC 6749 §10.12)',
-    ja: 'クライアントでのアリスのセッションに結びつけた乱数。そのまま戻ってこなければならない（RFC 6749 §10.12）',
+    ja: 'クライアントでのアリスのセッションに結びつけた乱数です。そのまま戻ってこなければなりません（RFC 6749 §10.12）。',
   },
   nonce: {
     en: 'A random value the authorization server copies into the ID token (OIDC Core §3.1.2.1)',
-    ja: '認可サーバーが ID トークンに写す乱数（OIDC Core §3.1.2.1）',
+    ja: '認可サーバーが ID トークンに写す乱数です（OIDC Core §3.1.2.1）。',
   },
   challenge: {
     en: 'BASE64URL(SHA256(code_verifier)). The verifier itself stays at the client (RFC 7636 §4.2)',
-    ja: 'BASE64URL(SHA256(code_verifier))。code_verifier そのものはクライアントに残る（RFC 7636 §4.2）',
+    ja: 'BASE64URL(SHA256(code_verifier)) です。code_verifier そのものはクライアントに残ります（RFC 7636 §4.2）。',
   },
   code: {
     en: 'The authorization code: short-lived and usable once. It passes through the browser',
-    ja: '認可コード。短い時間だけ有効で、1 回だけ使える。ブラウザーを通る',
+    ja: '認可コードです。短い時間だけ有効で、1 回だけ使えます。ブラウザーを通ります。',
   },
   iss: {
     en: 'Who issued the response. The client compares it with the server it sent Alice to (RFC 9207)',
-    ja: '応答を出したのは誰か。クライアントは、アリスを送った先のサーバーと比べる（RFC 9207）',
+    ja: '応答を出したサーバーです。クライアントは、アリスを送った先のサーバーと比べます（RFC 9207）。',
   },
   basic: {
     en: 'client_secret_basic: the client authenticates itself. The secret never goes through the browser',
-    ja: 'client_secret_basic。クライアントが自分を認証する。秘密はブラウザーを通らない',
+    ja: 'client_secret_basic です。クライアントが自分を認証します。秘密はブラウザーを通りません。',
   },
   verifier: {
     en: 'The code_verifier the client kept for this session. The authorization server hashes it and compares',
-    ja: 'クライアントがこのセッションのために取っておいた code_verifier。認可サーバーはハッシュして比べる',
+    ja: 'クライアントがこのセッションのために取っておいた code_verifier です。認可サーバーはハッシュして比べます。',
   },
   noStore: {
     en: 'Token responses must not be cached (RFC 6749 §5.1)',
-    ja: 'トークンの応答はキャッシュさせない（RFC 6749 §5.1）',
+    ja: 'トークンの応答はキャッシュさせません（RFC 6749 §5.1）。',
   },
   bearer: {
     en: 'Whoever holds a bearer token can use it (RFC 6750). It goes only to the API, over TLS',
-    ja: 'Bearer トークンは持っている者が使える（RFC 6750）。TLS で、API にだけ送る',
+    ja: 'Bearer トークンは持っている者が使えます（RFC 6750）。TLS で、API にだけ送ります。',
   },
 } satisfies Record<string, LocalizedText>
 
@@ -468,11 +468,11 @@ function startStep(params: AuthorizeParams): StepBody {
     description: pkce
       ? {
           en: `The client creates a session for Alice and stores three random values in it: state, nonce and code_verifier. It sends the browser to the authorization server with state, nonce and the code_challenge (${CHALLENGE}), which is the SHA-256 of the verifier. The verifier itself stays at the client. The session cookie is SameSite=Lax, because Alice will come back through a top-level navigation from another site (see the CSRF theme).`,
-          ja: `クライアントはアリスのセッションを作り、3 つの乱数を入れる。state、nonce、code_verifier。ブラウザーを、state と nonce と code_challenge（code_verifier の SHA-256、${CHALLENGE}）を付けて認可サーバーへ送る。code_verifier そのものはクライアントに残る。セッションの Cookie は SameSite=Lax。アリスは別のサイトからのトップレベルのナビゲーションで戻ってくるから（CSRF のテーマを参照）。`,
+          ja: `クライアントはアリスのセッションを作り、3 つの乱数（state、nonce、code_verifier）を入れます。ブラウザーを、state と nonce と code_challenge（code_verifier の SHA-256、${CHALLENGE}）を付けて認可サーバーへ送ります。code_verifier そのものはクライアントに残ります。セッションの Cookie は SameSite=Lax です。アリスは別のサイトからのトップレベルのナビゲーションで戻ってくるからです（CSRF のテーマを参照）。`,
         }
       : {
           en: 'This client is an older integration: it sends state, but no code_challenge and no nonce. RFC 9700 requires every client to protect its codes with PKCE or, for OpenID Connect, the nonce. For a confidential client like this one PKCE is only recommended (it is required for public clients), but this client uses neither. The authorization server does not insist, so the request goes through.',
-          ja: 'このクライアントは古い作りで、state は送るが、code_challenge も nonce も送らない。RFC 9700 は、どのクライアントにも、PKCE か（OpenID Connect なら）nonce でコードを守ることを求める。このようなコンフィデンシャルクライアントには PKCE は推奨にとどまる（パブリッククライアントには必須）が、このクライアントはどちらも使わない。認可サーバーも求めないので、要求は通る。',
+          ja: 'このクライアントは古い作りで、state は送りますが、code_challenge も nonce も送りません。RFC 9700 は、どのクライアントにも、PKCE か（OpenID Connect なら）nonce でコードを守ることを求めています。このようなコンフィデンシャルクライアントには PKCE は推奨にとどまりますが（パブリッククライアントには必須）、このクライアントはどちらも使いません。認可サーバーも求めないため、要求は通ります。',
         },
     events: [
       send(
@@ -487,7 +487,7 @@ function startStep(params: AuthorizeParams): StepBody {
           ],
           {
             en: 'Alice starts logging in at the client.',
-            ja: 'アリスがクライアントでログインを始める。',
+            ja: 'アリスがクライアントでログインを始めます。',
           },
         ),
       ),
@@ -508,7 +508,7 @@ function startStep(params: AuthorizeParams): StepBody {
           ],
           {
             en: 'A redirect to the authorization endpoint. Everything in this URL passes through the browser, and can end up in its history.',
-            ja: '認可エンドポイントへのリダイレクト。この URL の中身はすべてブラウザーを通り、履歴に残ることもある。',
+            ja: '認可エンドポイントへのリダイレクトです。この URL の中身はすべてブラウザーを通り、履歴に残ることもあります。',
           },
         ),
       ),
@@ -532,7 +532,7 @@ function authorizeStep(params: AuthorizeParams): StepBody {
     title: { en: 'The authorization server asks Alice', ja: '認可サーバーがアリスに尋ねる' },
     description: {
       en: `The authorization server checks that client_id is registered and that redirect_uri is exactly the registered ${REDIRECT_URI}. Then it shows Alice a login and consent page: client.example.com wants to see her profile and read her photos. Alice types her password here, at the authorization server, and never at the client.`,
-      ja: `認可サーバーは、client_id が登録されていることと、redirect_uri が登録された ${REDIRECT_URI} とまったく同じことを確かめる。それからアリスに、ログインと同意のページを見せる。client.example.com が、プロフィールを見て写真を読みたがっている。アリスはパスワードを、クライアントではなくここ、認可サーバーで入力する。`,
+      ja: `認可サーバーは、client_id が登録されていることと、redirect_uri が登録された ${REDIRECT_URI} とまったく同じことを確かめます。それからアリスに、ログインと同意のページを見せます。client.example.com が、プロフィールを見て写真を読みたがっています。アリスはパスワードを、クライアントではなくここ、認可サーバーで入力します。`,
     },
     events: [
       send(
@@ -548,7 +548,7 @@ function authorizeStep(params: AuthorizeParams): StepBody {
           ],
           {
             en: 'The authorization request (RFC 6749 §4.1.1), with its query parameters.',
-            ja: '認可要求（RFC 6749 §4.1.1）。クエリのパラメーターを並べる。',
+            ja: '認可要求（RFC 6749 §4.1.1）で、クエリのパラメーターを並べています。',
           },
         ),
       ),
@@ -566,7 +566,7 @@ function authorizeStep(params: AuthorizeParams): StepBody {
               value: `Log in to ${AS_HOST}. Allow ${CLIENT_HOST} to see your profile and read your photos?`,
             },
           ],
-          { en: 'The login and consent page.', ja: 'ログインと同意のページ。' },
+          { en: 'The login and consent page.', ja: 'ログインと同意のページです。' },
         ),
       ),
       set(BROWSER, PAGE, `${ISSUER}/authorize`),
@@ -584,7 +584,7 @@ function loginStep(params: AuthorizeParams): StepBody {
     },
     description: {
       en: 'The authorization server creates an authorization code and remembers what it belongs to: the client, the redirect_uri, Alice, and the code_challenge. It sends the browser back to the client with the code, the same state, and iss. The code is only useful together with the client’s credentials (and the code_verifier), and it expires in 10 minutes.',
-      ja: '認可サーバーは認可コードを作り、それが何に結びつくかを覚える。クライアント、redirect_uri、アリス、code_challenge。ブラウザーを、コードと同じ state と iss を付けてクライアントへ戻す。コードは、クライアントの資格情報（と code_verifier）がなければ役に立たず、10 分で切れる。',
+      ja: '認可サーバーは認可コードを作り、それが何に結びつくか（クライアント、redirect_uri、アリス、code_challenge）を覚えます。ブラウザーを、コードと同じ state と iss を付けてクライアントへ戻します。コードは、クライアントの資格情報（と code_verifier）がなければ役に立たず、10 分で切れます。',
     },
     events: [
       send(
@@ -600,7 +600,7 @@ function loginStep(params: AuthorizeParams): StepBody {
           ],
           {
             en: 'Alice’s password goes only to the authorization server.',
-            ja: 'アリスのパスワードは認可サーバーにだけ送る。',
+            ja: 'アリスのパスワードは認可サーバーにだけ送ります。',
           },
         ),
       ),
@@ -618,7 +618,7 @@ function loginStep(params: AuthorizeParams): StepBody {
           ],
           {
             en: 'The authorization response (RFC 6749 §4.1.2, RFC 9207).',
-            ja: '認可応答（RFC 6749 §4.1.2、RFC 9207）。',
+            ja: '認可応答です（RFC 6749 §4.1.2、RFC 9207）。',
           },
         ),
       ),
@@ -685,7 +685,7 @@ function tokenRequest(id: string, verifier: string | null): Message {
     ],
     {
       en: 'The token request goes straight from the client’s server to the authorization server (the back channel). The browser never sees it.',
-      ja: 'トークン要求は、クライアントのサーバーから認可サーバーへ直接送る（バックチャネル）。ブラウザーは見ない。',
+      ja: 'トークン要求は、クライアントのサーバーから認可サーバーへ直接送ります（バックチャネル）。ブラウザーは見ません。',
     },
   )
 }
@@ -728,7 +728,7 @@ function tokenResponse(
     ],
     {
       en: 'The tokens, also on the back channel. JWTs are shown decoded; the signatures are not computed on this page.',
-      ja: 'トークン。これもバックチャネル。JWT は中身を開いて示す。署名は、このページでは計算しない。',
+      ja: 'バックチャネルで返されるトークンです。JWT は中身を開いて示していますが、署名は、このページでは計算しません。',
     },
   )
 }
@@ -781,11 +781,11 @@ function tokenSteps(session: Session): StepBody[] {
       description: !mallory
         ? {
             en: `The client authenticates with its client_id and secret, and sends the code, the same redirect_uri, and the code_verifier of this session. The authorization server checks that the code is unused, not expired, issued to this client for this redirect_uri, and that BASE64URL(SHA256(code_verifier)) equals the code_challenge it stored with the code. It does: ${CHALLENGE}.`,
-            ja: `クライアントは client_id と秘密で自分を認証し、コード、同じ redirect_uri、このセッションの code_verifier を送る。認可サーバーは、コードが未使用で、切れておらず、このクライアントにこの redirect_uri で発行したものか、そして BASE64URL(SHA256(code_verifier)) が、コードとともに覚えた code_challenge と同じかを確かめる。同じ（${CHALLENGE}）。`,
+            ja: `クライアントは client_id と秘密で自分を認証し、コード、同じ redirect_uri、このセッションの code_verifier を送ります。認可サーバーは、コードが未使用で、切れておらず、このクライアントにこの redirect_uri で発行したものか、そして BASE64URL(SHA256(code_verifier)) が、コードとともに覚えた code_challenge と同じかを確かめます。同じです（${CHALLENGE}）。`,
           }
         : {
             en: `The session is Mallory’s, but the code is Alice’s. The client authenticates correctly, the code is unused and valid, and the redirect_uri matches. No code_challenge was sent with this code, so the authorization server has nothing to compare. The client secret does not help either: it proves which client is asking, not for whom.`,
-            ja: `セッションはマロリーのものだが、コードはアリスのもの。クライアントは正しく自分を認証し、コードは未使用で有効で、redirect_uri も合う。このコードには code_challenge がないので、認可サーバーには比べるものがない。クライアントの秘密も役に立たない。どのクライアントが頼んでいるかはわかるが、誰のためかはわからない。`,
+            ja: `セッションはマロリーのものですが、コードはアリスのものです。クライアントは正しく自分を認証し、コードは未使用で有効で、redirect_uri も合います。このコードには code_challenge がないので、認可サーバーには比べるものがありません。クライアントの秘密も役に立ちません。どのクライアントが頼んでいるかはわかりますが、誰のためかはわからないからです。`,
           },
       events: [
         send(tokenRequest('token', session.verifier)),
@@ -804,11 +804,11 @@ function tokenSteps(session: Session): StepBody[] {
       description: mallory
         ? {
             en: 'The authorization server issues Alice’s tokens, and the client checks the ID token: iss, aud and exp are fine. The nonce would have caught the attack, because the ID token would carry Alice’s nonce and not the one in Mallory’s session, but this client did not send one. The client records Mallory’s session as Alice.',
-            ja: '認可サーバーはアリスのトークンを出し、クライアントは ID トークンを確かめる。iss、aud、exp は問題ない。nonce があれば攻撃を見つけられた。ID トークンにはマロリーのセッションのものではなく、アリスの nonce が入るから。しかし、このクライアントは nonce を送っていない。クライアントは、マロリーのセッションをアリスとして記録する。',
+            ja: '認可サーバーはアリスのトークンを出し、クライアントは ID トークンを確かめます。iss、aud、exp は問題ありません。nonce があれば攻撃を見つけられました。ID トークンにはマロリーのセッションのものではなく、アリスの nonce が入るからです。しかし、このクライアントは nonce を送っていません。クライアントは、マロリーのセッションをアリスとして記録します。',
           }
         : {
             en: 'The response carries an access token (for the API), a refresh token (for later), and an ID token (for the client: who logged in). The client checks the ID token: iss is the server it used, aud is its own client_id, it has not expired, and the nonce is the one in Alice’s session (OIDC Core §3.1.3.7). The signature could also be checked with the server’s keys; for a token received directly over TLS, OIDC allows relying on TLS instead. Alice is identified by iss and sub, not by her email address.',
-            ja: '応答には、アクセストークン（API のため）、リフレッシュトークン（後のため）、ID トークン（クライアントのため。誰がログインしたか）が入っている。クライアントは ID トークンを確かめる。iss は使ったサーバー、aud は自分の client_id、期限は切れておらず、nonce はアリスのセッションのもの（OIDC Core §3.1.3.7）。署名もサーバーの鍵で確かめられる。TLS で直接受け取ったトークンなら、OIDC は TLS に頼ることを認めている。アリスは、メールアドレスではなく iss と sub で見分ける。',
+            ja: '応答には、アクセストークン（API のため）、リフレッシュトークン（後のため）、ID トークン（クライアントのため。誰がログインしたかを示します）が入っています。クライアントは ID トークンを確かめます。iss は使ったサーバー、aud は自分の client_id、期限は切れておらず、nonce はアリスのセッションのものかを確認します（OIDC Core §3.1.3.7）。署名もサーバーの鍵で確かめられます。TLS で直接受け取ったトークンなら、OIDC は TLS に頼ることを認めています。アリスは、メールアドレスではなく iss と sub で見分けます。',
           },
       events: [
         send(tokenResponse('tokens', FIRST_ACCESS, VALUES.refresh, claims)),
@@ -842,11 +842,11 @@ function homeStep(to: ActorId, sid: string): StepBody {
     description: mallory
       ? {
           en: 'Mallory’s browser now holds a session that the client believes is Alice’s. Mallory can use the client as Alice, including her photos through the API.',
-          ja: 'マロリーのブラウザーは、クライアントがアリスのものだと信じるセッションを持つ。マロリーはアリスとしてクライアントを使え、API を通じてアリスの写真にも届く。',
+          ja: 'マロリーのブラウザーは、クライアントがアリスのものだと信じるセッションを持っています。マロリーはアリスとしてクライアントを使え、API を通じてアリスの写真にも届きます。',
         }
       : {
           en: 'The client sends the browser on to /home, a common practice, so that the URL with the code does not stay in the address bar. Against leaks through Referer and history, RFC 9700 (§4.2.4, §4.3.1) relies on codes that work only once, a Referrer-Policy and no third-party content on the callback page. Look at what passed through the browser: state, nonce, the code_challenge and the code. The code_verifier, the client secret and all three tokens never did.',
-          ja: 'クライアントはブラウザーを /home に送り、コードの入った URL がアドレスバーに残らないようにする。よくある作り方。Referer や履歴からの漏れに対して RFC 9700（§4.2.4、§4.3.1）が頼るのは、1 回しか使えないコード、Referrer-Policy、コールバックのページにサードパーティーのリソースを置かないこと。ブラウザーを通ったものを見る。state、nonce、code_challenge、コード。code_verifier、クライアントの秘密、3 つのトークンは、どれも通っていない。',
+          ja: 'クライアントはブラウザーを /home に送り、コードの入った URL がアドレスバーに残らないようにします。これはよくある作り方です。Referer や履歴からの漏れに対して RFC 9700（§4.2.4、§4.3.1）が頼るのは、1 回しか使えないコード、Referrer-Policy、コールバックのページにサードパーティーのリソースを置かないことです。ブラウザーを通ったものを見ると、state、nonce、code_challenge、コードが通っています。code_verifier、クライアントの秘密、3 つのトークンは、どれも通っていません。',
         },
     events: [
       send(
@@ -861,7 +861,7 @@ function homeStep(to: ActorId, sid: string): StepBody {
           ],
           {
             en: `Logged in (session ${sid}).`,
-            ja: `ログインした（セッション ${sid}）。`,
+            ja: `ログインしました（セッション ${sid}）。`,
           },
         ),
       ),
@@ -887,7 +887,7 @@ function apiSteps(): StepBody[] {
       title: { en: 'The client calls the API', ja: 'クライアントが API を呼ぶ' },
       description: {
         en: 'The client sends the access token in the Authorization header (RFC 6750 §2.1). The resource server checks it locally (RFC 9068 §4): typ is at+jwt (so an ID token cannot be used here), the issuer is the right one, aud is this API, it has not expired, and the scope includes photos.read. The signature is checked with the authorization server’s published keys, fetched earlier and not drawn.',
-        ja: 'クライアントは、アクセストークンを Authorization のヘッダーで送る（RFC 6750 §2.1）。リソースサーバーは、それをその場で確かめる（RFC 9068 §4）。typ は at+jwt（なので ID トークンはここでは使えない）、発行者は正しく、aud はこの API、期限は切れておらず、scope に photos.read がある。署名は、前に取っておいた認可サーバーの公開の鍵で確かめる（描かない）。',
+        ja: 'クライアントは、アクセストークンを Authorization のヘッダーで送ります（RFC 6750 §2.1）。リソースサーバーは、それをその場で確かめます（RFC 9068 §4）。typ は at+jwt（なので ID トークンはここでは使えません）、発行者は正しく、aud はこの API、期限は切れておらず、scope に photos.read があります。署名は、前に取っておいた認可サーバーの公開の鍵で確かめます（描きません）。',
       },
       events: [
         send(
@@ -908,7 +908,7 @@ function apiSteps(): StepBody[] {
             ],
             {
               en: 'An API call with the access token.',
-              ja: 'アクセストークンを付けた API の呼び出し。',
+              ja: 'アクセストークンを付けた API の呼び出しです。',
             },
           ),
         ),
@@ -920,7 +920,7 @@ function apiSteps(): StepBody[] {
       title: { en: 'The API answers', ja: 'API が答える' },
       description: {
         en: 'The photos come back to the client, which shows them to Alice. The refresh token never goes to the resource server; it is only for the authorization server (RFC 6749 §1.5).',
-        ja: '写真がクライアントに戻り、クライアントがアリスに見せる。リフレッシュトークンはリソースサーバーには決して送らない。認可サーバーのためだけのもの（RFC 6749 §1.5）。',
+        ja: '写真がクライアントに戻り、クライアントがアリスに見せます。リフレッシュトークンはリソースサーバーには決して送りません。認可サーバーのためだけのものです（RFC 6749 §1.5）。',
       },
       events: [
         send(
@@ -933,7 +933,7 @@ function apiSteps(): StepBody[] {
               { name: 'Status line', value: 'HTTP/1.1 200 OK' },
               { name: 'Body', value: '{"photos":[…]}' },
             ],
-            { en: 'Alice’s photos.', ja: 'アリスの写真。' },
+            { en: 'Alice’s photos.', ja: 'アリスの写真です。' },
           ),
         ),
       ],
@@ -956,7 +956,7 @@ function normalSteps(): Step[] {
         },
         description: {
           en: 'The request comes with Alice’s session cookie. The client finds the session and checks that state is the value it stored there, and that iss is the server it sent Alice to. Both match, so this response belongs to the login Alice started.',
-          ja: '要求にはアリスのセッションの Cookie が付いている。クライアントはセッションを見つけ、state がそこに入れた値か、iss がアリスを送った先のサーバーかを確かめる。どちらも合うので、この応答はアリスが始めたログインのもの。',
+          ja: '要求にはアリスのセッションの Cookie が付いています。クライアントはセッションを見つけ、state がそこに入れた値か、iss がアリスを送った先のサーバーかを確かめます。どちらも合うので、この応答はアリスが始めたログインのものです。',
         },
         events: [
           send(
@@ -969,7 +969,7 @@ function normalSteps(): Step[] {
               'delivered',
               {
                 en: 'The browser follows the redirect back to the client.',
-                ja: 'ブラウザーがリダイレクトに従ってクライアントに戻る。',
+                ja: 'ブラウザーがリダイレクトに従ってクライアントに戻ります。',
               },
             ),
           ),
@@ -1010,7 +1010,7 @@ function stateMismatchSteps(): Step[] {
         },
         description: {
           en: 'Meanwhile Mallory, who also has an account, starts a login at client.example.com from her own browser. The client gives her a session with her own state and code_verifier.',
-          ja: 'その間に、アカウントを持つマロリーも、自分のブラウザーから client.example.com でログインを始める。クライアントは、マロリー自身の state と code_verifier の入ったセッションを渡す。',
+          ja: 'その間に、アカウントを持つマロリーも、自分のブラウザーから client.example.com でログインを始めます。クライアントは、マロリー自身の state と code_verifier の入ったセッションを渡します。',
         },
         events: [
           send(
@@ -1023,7 +1023,7 @@ function stateMismatchSteps(): Step[] {
                 { name: 'Request line', value: 'GET /login HTTP/1.1' },
                 { name: 'Host', value: CLIENT_HOST },
               ],
-              { en: 'Mallory’s own login.', ja: 'マロリー自身のログイン。' },
+              { en: 'Mallory’s own login.', ja: 'マロリー自身のログインです。' },
             ),
           ),
           set(
@@ -1047,7 +1047,7 @@ function stateMismatchSteps(): Step[] {
               ],
               {
                 en: 'A redirect with Mallory’s own state.',
-                ja: 'マロリー自身の state を付けたリダイレクト。',
+                ja: 'マロリー自身の state を付けたリダイレクトです。',
               },
             ),
           ),
@@ -1061,7 +1061,7 @@ function stateMismatchSteps(): Step[] {
         },
         description: {
           en: 'Mallory logs in to the authorization server as herself (her login is not drawn). The server redirects her back with a code for her account. She does not follow the redirect. Instead she puts the callback URL in a link and gets Alice to open it.',
-          ja: 'マロリーは自分として認可サーバーにログインする（ログインは描かない）。サーバーは、マロリーのアカウントのコードを付けて戻す。マロリーはリダイレクトに従わない。代わりに、コールバックの URL をリンクにして、アリスに開かせる。',
+          ja: 'マロリーは自分として認可サーバーにログインします（ログインは描きません）。サーバーは、マロリーのアカウントのコードを付けて戻します。マロリーはリダイレクトに従いません。代わりに、コールバックの URL をリンクにして、アリスに開かせます。',
         },
         events: [
           send(
@@ -1075,7 +1075,7 @@ function stateMismatchSteps(): Step[] {
                 { name: 'Host', value: AS_HOST },
                 ...paramFields(params),
               ],
-              { en: 'Mallory’s authorization request.', ja: 'マロリーの認可要求。' },
+              { en: 'Mallory’s authorization request.', ja: 'マロリーの認可要求です。' },
             ),
           ),
           send(
@@ -1089,7 +1089,7 @@ function stateMismatchSteps(): Step[] {
                 { name: 'Location', value: callbackUrl(VALUES.malloryCode, VALUES.malloryState) },
                 ...callbackFields(VALUES.malloryCode, VALUES.malloryState),
               ],
-              { en: 'A code for Mallory’s account.', ja: 'マロリーのアカウントのコード。' },
+              { en: 'A code for Mallory’s account.', ja: 'マロリーのアカウントのコードです。' },
             ),
           ),
           set(ATTACKER, HOLDS, `code for mallory + state ${VALUES.malloryState}`),
@@ -1105,7 +1105,7 @@ function stateMismatchSteps(): Step[] {
         },
         description: {
           en: `Alice opens Mallory’s link. Her browser sends Mallory’s code and state to the client, with Alice’s session cookie. The client compares state with the value in Alice’s session: ${VALUES.state} is not ${VALUES.malloryState}. It rejects the response. Without this check, the client would have logged Alice’s browser in as Mallory (login CSRF), and whatever Alice uploaded next would land in Mallory’s account. PKCE would also have stopped it here: the token request would carry Alice’s code_verifier, which does not match the code_challenge stored with Mallory’s code (RFC 9700 §4.7.1).`,
-          ja: `アリスはマロリーのリンクを開く。ブラウザーは、マロリーのコードと state を、アリスのセッションの Cookie とともにクライアントへ送る。クライアントは state をアリスのセッションの値と比べる。${VALUES.state} は ${VALUES.malloryState} ではない。応答を拒む。この確かめがなければ、クライアントはアリスのブラウザーをマロリーとしてログインさせ（ログイン CSRF）、アリスが次に上げたものはマロリーのアカウントに入った。PKCE でもここで止まった。トークン要求にはアリスの code_verifier が入り、マロリーのコードとともに覚えた code_challenge と合わないから（RFC 9700 §4.7.1）。`,
+          ja: `アリスはマロリーのリンクを開きます。ブラウザーは、マロリーのコードと state を、アリスのセッションの Cookie とともにクライアントへ送ります。クライアントは state をアリスのセッションの値と比べます。${VALUES.state} は ${VALUES.malloryState} ではないため、応答を拒みます。この確かめがなければ、クライアントはアリスのブラウザーをマロリーとしてログインさせ（ログイン CSRF）、アリスが次に上げたものはマロリーのアカウントに入っていました。PKCE でもここで止まりました。トークン要求にはアリスの code_verifier が入り、マロリーのコードとともに覚えた code_challenge と合わないからです（RFC 9700 §4.7.1）。`,
         },
         events: [
           send(
@@ -1118,7 +1118,7 @@ function stateMismatchSteps(): Step[] {
               'rejected',
               {
                 en: 'Mallory’s code and state, sent by Alice’s browser with Alice’s cookie.',
-                ja: 'マロリーのコードと state を、アリスのブラウザーがアリスの Cookie とともに送る。',
+                ja: 'マロリーのコードと state を、アリスのブラウザーがアリスの Cookie とともに送ります。',
               },
             ),
           ),
@@ -1137,7 +1137,7 @@ function stateMismatchSteps(): Step[] {
                 { name: 'Status line', value: 'HTTP/1.1 400 Bad Request' },
                 { name: 'Body', value: 'state mismatch' },
               ],
-              { en: 'The client refuses the response.', ja: 'クライアントは応答を拒む。' },
+              { en: 'The client refuses the response.', ja: 'クライアントは応答を拒みます。' },
             ),
           ),
         ],
@@ -1169,7 +1169,7 @@ function noPkceSteps(): Step[] {
         },
         description: {
           en: 'Mallory starts a login at the same client and gets a session of her own. She stops before logging in: all she needs is the session cookie.',
-          ja: 'マロリーは同じクライアントでログインを始め、自分のセッションを得る。ログインする前に止める。要るのはセッションの Cookie だけ。',
+          ja: 'マロリーは同じクライアントでログインを始め、自分のセッションを得ます。ログインする前に止めます。要るのはセッションの Cookie だけです。',
         },
         events: [
           send(
@@ -1182,7 +1182,7 @@ function noPkceSteps(): Step[] {
                 { name: 'Request line', value: 'GET /login HTTP/1.1' },
                 { name: 'Host', value: CLIENT_HOST },
               ],
-              { en: 'Mallory’s own login.', ja: 'マロリー自身のログイン。' },
+              { en: 'Mallory’s own login.', ja: 'マロリー自身のログインです。' },
             ),
           ),
           set(
@@ -1213,7 +1213,7 @@ function noPkceSteps(): Step[] {
               ],
               {
                 en: 'Mallory keeps the cookie and goes no further.',
-                ja: 'マロリーは Cookie を取っておき、先へ進まない。',
+                ja: 'マロリーは Cookie を取っておき、先へ進みません。',
               },
             ),
           ),
@@ -1231,13 +1231,13 @@ function noPkceSteps(): Step[] {
         },
         description: {
           en: 'The authorization response passes through the browser, and RFC 9700 counts on attackers who can read it (attacker A3, §3). On a phone, another app can register the same redirect scheme and receive the code instead of the real app (RFC 7636 §1). On the web, a code can leak through a misconfigured redirect or a proxy log. How it leaks is not drawn here. What matters is that Mallory has the code and the client has not used it yet, because a code can be used only once (RFC 9700 §4.5.2).',
-          ja: '認可応答はブラウザーを通り、RFC 9700 は、それを読める攻撃者を想定する（攻撃者 A3、§3）。スマートフォンでは、別のアプリが同じリダイレクトのスキームを登録し、本物のアプリの代わりにコードを受け取れる（RFC 7636 §1）。Web では、設定を誤ったリダイレクトやプロキシの記録からコードが漏れうる。どう漏れるかは、ここでは描かない。大事なのは、マロリーがコードを持ち、クライアントがまだ使っていないこと。コードは 1 回しか使えないから（RFC 9700 §4.5.2）。',
+          ja: '認可応答はブラウザーを通り、RFC 9700 は、それを読める攻撃者を想定しています（攻撃者 A3、§3）。スマートフォンでは、別のアプリが同じリダイレクトのスキームを登録し、本物のアプリの代わりにコードを受け取れます（RFC 7636 §1）。Web では、設定を誤ったリダイレクトやプロキシの記録からコードが漏れえます。どう漏れるかは、ここでは描きません。大事なのは、マロリーがコードを持ち、クライアントがまだ使っていないことです。コードは 1 回しか使えないからです（RFC 9700 §4.5.2）。',
         },
         events: [
           send(
             callbackMessage('callback', BROWSER, VALUES.code, VALUES.state, VALUES.sid, 'lost', {
               en: 'This request never reaches the client.',
-              ja: 'この要求はクライアントに届かない。',
+              ja: 'この要求はクライアントに届きません。',
             }),
           ),
           set(BROWSER, SEEN, seenWithCode(params)),
@@ -1252,7 +1252,7 @@ function noPkceSteps(): Step[] {
         },
         description: {
           en: 'Mallory sends Alice’s code to the client’s callback, with her own session cookie and her own state. state matches, because it is Mallory’s own: state protects Alice from being logged in as someone else, not the other way round.',
-          ja: 'マロリーは、アリスのコードを、自分のセッションの Cookie と自分の state とともに、クライアントのコールバックに送る。state は合う。マロリー自身のものだから。state が防ぐのは、アリスが別の誰かとしてログインさせられることで、その逆ではない。',
+          ja: 'マロリーは、アリスのコードを、自分のセッションの Cookie と自分の state とともに、クライアントのコールバックに送ります。state はマロリー自身のものなので合います。state が防ぐのは、アリスが別の誰かとしてログインさせられることであり、その逆ではありません。',
         },
         events: [
           send(
@@ -1265,7 +1265,7 @@ function noPkceSteps(): Step[] {
               'delivered',
               {
                 en: 'Alice’s code with Mallory’s session and state.',
-                ja: 'アリスのコードに、マロリーのセッションと state。',
+                ja: 'アリスのコードに、マロリーのセッションと state を添えています。',
               },
             ),
           ),
@@ -1279,7 +1279,7 @@ function noPkceSteps(): Step[] {
         title: { en: 'What PKCE would have done', ja: 'PKCE があれば' },
         description: {
           en: `With PKCE, Alice’s code would be stored with Alice’s code_challenge (${CHALLENGE}), and the client would send the code_verifier from Mallory’s session. Its SHA-256 is ${MALLORY_CHALLENGE}, not Alice’s challenge, so the authorization server would answer invalid_grant (RFC 7636 §4.6, RFC 9700 §4.5.3.1). A nonce in the ID token would have caught it at the client as well. If Alice’s client later tries the same code, the server must refuse it and should revoke the tokens issued with it (RFC 6749 §4.1.2), but by then Mallory has used them.`,
-          ja: `PKCE があれば、アリスのコードはアリスの code_challenge（${CHALLENGE}）とともに覚えられ、クライアントはマロリーのセッションの code_verifier を送る。その SHA-256 は ${MALLORY_CHALLENGE} で、アリスの code_challenge ではないので、認可サーバーは invalid_grant を返す（RFC 7636 §4.6、RFC 9700 §4.5.3.1）。ID トークンの nonce でも、クライアントで見つけられた。アリスのクライアントが後で同じコードを使おうとすると、サーバーは拒み、そのコードで出したトークンを取り消すべきとされる（RFC 6749 §4.1.2）が、そのときにはマロリーはもう使っている。`,
+          ja: `PKCE があれば、アリスのコードはアリスの code_challenge（${CHALLENGE}）とともに覚えられ、クライアントはマロリーのセッションの code_verifier を送ります。その SHA-256 は ${MALLORY_CHALLENGE} で、アリスの code_challenge ではないので、認可サーバーは invalid_grant を返します（RFC 7636 §4.6、RFC 9700 §4.5.3.1）。ID トークンの nonce でも、クライアントで見つけられました。アリスのクライアントが後で同じコードを使おうとすると、サーバーは拒み、そのコードで出したトークンを取り消すべきとされています（RFC 6749 §4.1.2）が、そのときにはマロリーはもう使っています。`,
         },
         events: [set(AS, DECISION, `with PKCE: S256 ${withPkce} → invalid_grant`)],
       },
@@ -1320,7 +1320,7 @@ function expiredSteps(): Step[] {
         },
         description: {
           en: `The access token expired at ${clock(FIRST_ACCESS.exp)} (expires_in 3600). The resource server answers 401 with WWW-Authenticate: Bearer error="invalid_token" (RFC 6750 §3.1). Short lifetimes limit the damage if a token leaks (RFC 6750 §5.2).`,
-          ja: `アクセストークンは ${clock(FIRST_ACCESS.exp)} に切れた（expires_in 3600）。リソースサーバーは、WWW-Authenticate: Bearer error="invalid_token" を付けて 401 を返す（RFC 6750 §3.1）。有効期間を短くしておくと、トークンが漏れたときの害が小さい（RFC 6750 §5.2）。`,
+          ja: `アクセストークンは ${clock(FIRST_ACCESS.exp)} に切れました（expires_in 3600）。リソースサーバーは、WWW-Authenticate: Bearer error="invalid_token" を付けて 401 を返します（RFC 6750 §3.1）。有効期間を短くしておくと、トークンが漏れたときの害が小さくなります（RFC 6750 §5.2）。`,
         },
         events: [
           {
@@ -1341,7 +1341,7 @@ function expiredSteps(): Step[] {
                 { name: 'Host', value: API_HOST },
                 bearer(FIRST_ACCESS),
               ],
-              { en: 'The same token as before.', ja: '前と同じトークン。' },
+              { en: 'The same token as before.', ja: '前と同じトークンです。' },
               'rejected',
             ),
           ),
@@ -1364,7 +1364,7 @@ function expiredSteps(): Step[] {
                   highlight: true,
                 },
               ],
-              { en: 'The token has expired.', ja: 'トークンが切れた。' },
+              { en: 'The token has expired.', ja: 'トークンが切れました。' },
             ),
           ),
         ],
@@ -1377,7 +1377,7 @@ function expiredSteps(): Step[] {
         },
         description: {
           en: 'Without bothering Alice, the client sends the refresh token to the authorization server’s token endpoint, authenticating as before (RFC 6749 §6). It gets a new access token and, because this server rotates refresh tokens, a new refresh token; the old one is now invalid (RFC 9700 §4.14.2). If the old one is ever presented again, the server knows it was stolen and can revoke the whole grant. RFC 9700 requires rotation or sender-constraining for public clients; this confidential client could also be protected by its secret alone.',
-          ja: 'アリスに手間をかけずに、クライアントはリフレッシュトークンを認可サーバーのトークンエンドポイントに送る。前と同じく自分を認証する（RFC 6749 §6）。新しいアクセストークンを受け取り、このサーバーはリフレッシュトークンをローテーションするので、新しいリフレッシュトークンも受け取る。古いものは無効になる（RFC 9700 §4.14.2）。古いものがまた使われたら、サーバーは盗まれたとわかり、認可の全体を取り消せる。RFC 9700 は、パブリッククライアントにはローテーションか送信者に結びつけることを求める。このコンフィデンシャルクライアントなら、秘密だけでも守れる。',
+          ja: 'アリスに手間をかけずに、クライアントはリフレッシュトークンを認可サーバーのトークンエンドポイントに送り、前と同じく自分を認証します（RFC 6749 §6）。新しいアクセストークンを受け取り、このサーバーはリフレッシュトークンをローテーションするので、新しいリフレッシュトークンも受け取ります。古いものは無効になります（RFC 9700 §4.14.2）。古いものがまた使われたら、サーバーは盗まれたとわかり、認可の全体を取り消せます。RFC 9700 は、パブリッククライアントにはローテーションか送信者に結びつけることを求めています。このコンフィデンシャルクライアントなら、秘密だけでも守れます。',
         },
         events: [
           send(
@@ -1399,7 +1399,7 @@ function expiredSteps(): Step[] {
               ],
               {
                 en: 'A refresh request on the back channel.',
-                ja: 'バックチャネルでのリフレッシュの要求。',
+                ja: 'バックチャネルでのリフレッシュの要求です。',
               },
             ),
           ),
@@ -1421,7 +1421,7 @@ function expiredSteps(): Step[] {
         title: { en: 'The call succeeds with the new token', ja: '新しいトークンで呼び出しが通る' },
         description: {
           en: 'The client repeats the call with the new access token. The response to the refresh had no ID token: OpenID Connect makes it optional there, and the client already knows who Alice is.',
-          ja: 'クライアントは、新しいアクセストークンで呼び出しをやり直す。リフレッシュの応答には ID トークンがなかった。OpenID Connect はそこでは省いてよいとし、クライアントはもうアリスが誰かを知っている。',
+          ja: 'クライアントは、新しいアクセストークンで呼び出しをやり直します。リフレッシュの応答には ID トークンがありませんでした。OpenID Connect はそこでは省いてよいとし、クライアントはもうアリスが誰かを知っています。',
         },
         events: [
           send(
@@ -1435,7 +1435,7 @@ function expiredSteps(): Step[] {
                 { name: 'Host', value: API_HOST },
                 { ...bearer(SECOND_ACCESS), highlight: true },
               ],
-              { en: 'The new access token.', ja: '新しいアクセストークン。' },
+              { en: 'The new access token.', ja: '新しいアクセストークンです。' },
             ),
           ),
           set(
@@ -1453,7 +1453,7 @@ function expiredSteps(): Step[] {
                 { name: 'Status line', value: 'HTTP/1.1 200 OK' },
                 { name: 'Body', value: '{"photos":[…]}' },
               ],
-              { en: 'Alice’s photos again.', ja: 'またアリスの写真。' },
+              { en: 'Alice’s photos again.', ja: 'またアリスの写真です。' },
             ),
           ),
         ],

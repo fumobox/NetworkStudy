@@ -266,35 +266,35 @@ const actors: readonly Actor[] = [
 const FIELD_TEXT = {
   marker: {
     en: 'Marker: 16 octets of all ones (RFC 4271 §4.1)',
-    ja: 'Marker。すべて 1 の 16 オクテット（RFC 4271 §4.1）',
+    ja: 'Marker です。すべて 1 の 16 オクテットです（RFC 4271 §4.1）',
   },
   length: {
     en: 'The whole message in octets, including the 19-octet header',
-    ja: '19 オクテットのヘッダーを含む、メッセージ全体のオクテット数',
+    ja: '19 オクテットのヘッダーを含む、メッセージ全体のオクテット数です',
   },
   holdTime: {
     en: 'The sender’s proposal. Both sides use the smaller value; 0 or at least 3 seconds',
-    ja: '送る側の案。両側は小さい方を使う。0 か 3 秒以上',
+    ja: '送る側の案です。両側は小さい方を使い、0 か 3 秒以上にします',
   },
   capability: {
     en: 'Four-octet AS numbers (RFC 6793). Both sides support it, so AS_PATH carries 4 octets per AS',
-    ja: '4 オクテットの AS 番号（RFC 6793）。両側が対応するので、AS_PATH は AS ごとに 4 オクテット',
+    ja: '4 オクテットの AS 番号です（RFC 6793）。両側が対応するので、AS_PATH は AS ごとに 4 オクテットになります',
   },
   asPath: {
     en: 'The ASes the route has passed through, the most recent first. Each eBGP speaker adds its own AS on the left',
-    ja: '経路が通ってきた AS。新しいものが先頭。eBGP で広告する側が、左端に自分の AS を付け足す',
+    ja: '経路が通ってきた AS で、新しいものが先頭です。eBGP で広告する側が、左端に自分の AS を付け足します',
   },
   nextHop: {
     en: 'Where to send packets for this prefix: the sender’s address on this link',
-    ja: 'このプレフィックス宛てのパケットの送り先。このリンクでの送る側のアドレス',
+    ja: 'このプレフィックス宛てのパケットの送り先です。このリンクでの送る側のアドレスになります',
   },
   nlri: {
     en: 'The prefix being announced (Network Layer Reachability Information)',
-    ja: '広告するプレフィックス（Network Layer Reachability Information）',
+    ja: '広告するプレフィックスです（Network Layer Reachability Information）',
   },
   withdrawn: {
     en: 'Prefixes the sender no longer reaches',
-    ja: '送る側が、もう届けられないプレフィックス',
+    ja: '送る側が、もう届けられないプレフィックスです',
   },
 } satisfies Record<string, LocalizedText>
 
@@ -373,7 +373,7 @@ function openMessage(
     ],
     {
       en: 'OPEN: who I am and what I propose.',
-      ja: 'OPEN。自分は誰で、何を提案するか。',
+      ja: 'OPEN です。自分は誰で、何を提案するかを伝えます。',
     },
   )
 }
@@ -388,7 +388,7 @@ const keepalive = (id: string, from: ActorId, to: ActorId, status: MessageStatus
     [],
     {
       en: 'KEEPALIVE: only the 19-octet header. “I am still here.”',
-      ja: 'KEEPALIVE。19 オクテットのヘッダーだけ。「まだいる」。',
+      ja: 'KEEPALIVE です。19 オクテットのヘッダーだけで、「まだいる」と伝えます。',
     },
     status,
   )
@@ -441,7 +441,7 @@ function withdrawMessage(id: string): Message {
     ],
     {
       en: 'An UPDATE that only withdraws: no path attributes and no NLRI.',
-      ja: '取り下げだけの UPDATE。経路の属性も NLRI もない。',
+      ja: '取り下げだけの UPDATE です。経路の属性も NLRI もありません。',
     },
     'delivered',
     `UPDATE withdraw ${ANYCAST_PREFIX}`,
@@ -466,7 +466,7 @@ const QUERY: Packet = {
   ],
   description: {
     en: 'A DNS query over UDP to the anycast address. Every site has this address.',
-    ja: 'エニーキャストのアドレスへの、UDP の DNS の問い合わせ。どの拠点もこのアドレスを持つ。',
+    ja: 'エニーキャストのアドレスへの、UDP の DNS の問い合わせです。どの拠点もこのアドレスを持ちます。',
   },
 }
 const REPLY: Packet = {
@@ -479,7 +479,7 @@ const REPLY: Packet = {
   ],
   description: {
     en: 'The answer comes from the same address, whichever site sent it.',
-    ja: '答えは、どの拠点が送っても同じアドレスから来る。',
+    ja: '答えは、どの拠点が送っても同じアドレスから来ます。',
   },
 }
 
@@ -513,14 +513,14 @@ function segmentPacket(segment: Segment): Packet {
     description: segment.toServer
       ? {
           en: 'A DNS query over TCP, on the open connection.',
-          ja: '開いた接続での、TCP の DNS の問い合わせ。',
+          ja: '開いた接続での、TCP の DNS の問い合わせです。',
         }
       : segment.flags === 'RST'
         ? {
             en: 'A reset: this site has no connection with these addresses and ports.',
-            ja: 'リセット。この拠点には、このアドレスとポートの接続がない。',
+            ja: 'リセットです。この拠点には、このアドレスとポートの接続がありません。',
           }
-        : { en: 'The answer over TCP.', ja: 'TCP での答え。' },
+        : { en: 'The answer over TCP.', ja: 'TCP での答えです。' },
   }
 }
 
@@ -592,7 +592,7 @@ function establishedSetup(description: LocalizedText, extra: readonly StepEvent[
 
 const ESTABLISHED_TEXT: LocalizedText = {
   en: 'This starts where the first option ends. Site A and Site B both announce 203.0.113.0/24 from AS 64511. The ISP has two routes: directly from Site A (AS_PATH 64511) and through the transit provider (64500 64511). It uses the shorter one, so DNS queries from its customers go to Site A.',
-  ja: '最初の選択肢が終わったところから始める。拠点 A と拠点 B は、どちらも AS 64511 から 203.0.113.0/24 を広告している。ISP は 2 つの経路を持つ。拠点 A から直接（AS_PATH 64511）と、トランジット事業者を通る経路（64500 64511）。短い方を使うので、利用者の DNS の問い合わせは拠点 A に届く。',
+  ja: '最初の選択肢が終わったところから始めます。拠点 A と拠点 B は、どちらも AS 64511 から 203.0.113.0/24 を広告しています。ISP は 2 つの経路を持ちます。拠点 A から直接（AS_PATH 64511）と、トランジット事業者を通る経路（64500 64511）です。短い方を使うので、利用者の DNS の問い合わせは拠点 A に届きます。',
 }
 
 // ---------- 状況ごと ----------
@@ -605,7 +605,7 @@ function propagateSteps(): Step[] {
         title: { en: 'Two sites, one address', ja: '2 つの拠点、1 つのアドレス' },
         description: {
           en: `A DNS service runs at two sites, and both have the address ${ADDR.service}. Both sites belong to AS 64511, and each will announce the prefix 203.0.113.0/24 with BGP. Site A is connected directly to your ISP (AS 64496). Site B is connected to a transit provider (AS 64500), which the ISP also buys connectivity from. The sessions between ISP and transit, and transit and Site B, are already up; the transit provider already has Site B’s route.`,
-          ja: `DNS のサービスが 2 つの拠点で動いていて、どちらもアドレス ${ADDR.service} を持つ。どちらの拠点も AS 64511 に属し、それぞれ BGP で 203.0.113.0/24 を広告する。拠点 A は ISP（AS 64496）に直接つながる。拠点 B はトランジット事業者（AS 64500）につながり、ISP もそのトランジット事業者から接続を買っている。ISP とトランジット、トランジットと拠点 B のセッションはもうできていて、トランジット事業者は拠点 B の経路をもう持っている。`,
+          ja: `DNS のサービスが 2 つの拠点で動いていて、どちらもアドレス ${ADDR.service} を持ちます。どちらの拠点も AS 64511 に属し、それぞれ BGP で 203.0.113.0/24 を広告します。拠点 A は ISP（AS 64496）に直接つながります。拠点 B はトランジット事業者（AS 64500）につながり、ISP もそのトランジット事業者から接続を買っています。ISP とトランジット、トランジットと拠点 B のセッションはもうできていて、トランジット事業者は拠点 B の経路をもう持っています。`,
         },
         events: [
           set(ISP, SESSION, 'Idle'),
@@ -625,7 +625,7 @@ function propagateSteps(): Step[] {
         },
         description: {
           en: 'BGP runs over TCP, port 179. The three segments of the handshake are drawn as one arrow (see the TCP theme). The ISP, which dials, is in Connect; Site A, which listens, is in Active.',
-          ja: 'BGP は TCP のポート 179 の上で動く。ハンドシェイクの 3 つのセグメントは 1 本の矢印にまとめる（TCP のテーマを参照）。接続を始める ISP は Connect、待ち受ける拠点 A は Active。',
+          ja: 'BGP は TCP のポート 179 の上で動きます。ハンドシェイクの 3 つのセグメントは 1 本の矢印にまとめます（TCP のテーマを参照してください）。接続を始める ISP は Connect、待ち受ける拠点 A は Active になります。',
         },
         events: [
           send({
@@ -634,7 +634,7 @@ function propagateSteps(): Step[] {
             to: SITE_A,
             label: 'TCP connection to port 179',
             status: 'delivered',
-            description: { en: 'SYN, SYN-ACK, ACK.', ja: 'SYN、SYN-ACK、ACK。' },
+            description: { en: 'SYN, SYN-ACK, ACK.', ja: 'SYN、SYN-ACK、ACK です。' },
             fields: toFields([
               { name: 'IP Src', value: ADDR.ispToA },
               { name: 'IP Dst', value: ADDR.siteA },
@@ -650,7 +650,7 @@ function propagateSteps(): Step[] {
         title: { en: 'The ISP sends OPEN', ja: 'ISP が OPEN を送る' },
         description: {
           en: `As soon as TCP is up, each side sends OPEN and waits in OpenSent. The ISP proposes Hold Time ${String(DEFAULT_HOLD_TIME)} s, the default suggested by RFC 4271, and says it can use four-octet AS numbers.`,
-          ja: `TCP がつながるとすぐ、両側は OPEN を送り、OpenSent で待つ。ISP は、RFC 4271 が既定として勧める Hold Time ${String(DEFAULT_HOLD_TIME)} 秒を提案し、4 オクテットの AS 番号を使えると伝える。`,
+          ja: `TCP がつながるとすぐ、両側は OPEN を送り、OpenSent で待ちます。ISP は、RFC 4271 が既定として勧める Hold Time ${String(DEFAULT_HOLD_TIME)} 秒を提案し、4 オクテットの AS 番号を使えると伝えます。`,
         },
         events: [
           send(openMessage('open-isp', ISP, SITE_A, DEFAULT_HOLD_TIME, ADDR.ispToA)),
@@ -665,7 +665,7 @@ function propagateSteps(): Step[] {
         },
         description: {
           en: `Site A proposes ${String(HOLD_A)} s. Each side uses the smaller of its own value and the peer’s, so both use ${String(HOLD_TIME)} s: if nothing arrives from the peer for that long, the session is declared dead. KEEPALIVEs are sent every third of that, ${String(KEEPALIVE_S)} s.`,
-          ja: `拠点 A は ${String(HOLD_A)} 秒を提案する。両側は自分と相手の値の小さい方を使うので、どちらも ${String(HOLD_TIME)} 秒になる。その間、相手から何も届かなければ、セッションは切れたとみなす。KEEPALIVE はその 3 分の 1 の ${String(KEEPALIVE_S)} 秒ごとに送る。`,
+          ja: `拠点 A は ${String(HOLD_A)} 秒を提案します。両側は自分と相手の値の小さい方を使うので、どちらも ${String(HOLD_TIME)} 秒になります。その間、相手から何も届かなければ、セッションは切れたとみなします。KEEPALIVE はその 3 分の 1 の ${String(KEEPALIVE_S)} 秒ごとに送ります。`,
         },
         events: [
           send(openMessage('open-a', SITE_A, ISP, HOLD_A, ADDR.siteA)),
@@ -677,7 +677,7 @@ function propagateSteps(): Step[] {
         title: { en: 'KEEPALIVEs confirm: Established', ja: 'KEEPALIVE で確かめる: Established' },
         description: {
           en: 'Each side accepts the peer’s OPEN, answers with a KEEPALIVE and moves to OpenConfirm. Accepting the OPEN sets the Hold Timer to the agreed value, and the peer’s KEEPALIVE restarts it. The session is now Established.',
-          ja: '両側は相手の OPEN を受け入れ、KEEPALIVE で答えて OpenConfirm に移る。OPEN を受け入れたところで Hold Timer は合意した値に設定され、相手の KEEPALIVE でやり直しになる。これでセッションは Established。',
+          ja: '両側は相手の OPEN を受け入れ、KEEPALIVE で答えて OpenConfirm に移ります。OPEN を受け入れたところで Hold Timer は合意した値に設定され、相手の KEEPALIVE でやり直しになります。これでセッションは Established になります。',
         },
         events: [
           send(keepalive('ka-isp', ISP, SITE_A)),
@@ -694,13 +694,13 @@ function propagateSteps(): Step[] {
         title: { en: 'Site A announces 203.0.113.0/24', ja: '拠点 A が 203.0.113.0/24 を広告する' },
         description: {
           en: 'Site A originates the route, so AS_PATH is just its own AS, 64511. NEXT_HOP is its address on this link. The ISP checks that its own AS is not in the path, stores the route, and, as it is the only one, installs it in its forwarding table.',
-          ja: '拠点 A が経路を作るので、AS_PATH は自分の AS の 64511 だけ。NEXT_HOP は、このリンクでの自分のアドレス。ISP は、経路に自分の AS がないことを確かめて経路を覚え、ほかにないので転送の表に入れる。',
+          ja: '拠点 A が経路を作るので、AS_PATH は自分の AS の 64511 だけです。NEXT_HOP は、このリンクでの自分のアドレスです。ISP は、経路に自分の AS がないことを確かめて経路を覚え、ほかにないので転送の表に入れます。',
         },
         events: [
           send(
             announce('update-a', SITE_A, ISP, DIRECT_A.asPath, ADDR.siteA, {
               en: 'An UPDATE announcing the anycast prefix.',
-              ja: 'エニーキャストのプレフィックスを広告する UPDATE。',
+              ja: 'エニーキャストのプレフィックスを広告する UPDATE です。',
             }),
           ),
           set(SITE_A, ANNOUNCE, ANNOUNCING),
@@ -715,13 +715,13 @@ function propagateSteps(): Step[] {
         },
         description: {
           en: 'The transit provider already has 203.0.113.0/24 from Site B. When it announces it to the ISP, it adds its own AS on the left (AS_PATH 64500 64511) and puts its own address in NEXT_HOP. The ISP now has two routes for the same prefix. With no local preference configured, the shorter AS_PATH wins: 1 AS against 2. The forwarding table keeps pointing to Site A.',
-          ja: 'トランジット事業者は、拠点 B から 203.0.113.0/24 をもう受け取っている。ISP に広告するときは、左端に自分の AS を付け足し（AS_PATH 64500 64511）、NEXT_HOP を自分のアドレスにする。ISP は、同じプレフィックスへの経路を 2 つ持つ。ローカルな優先度を設定していないので、AS_PATH の短い方が勝つ。AS 1 つ対 2 つ。転送の表は拠点 A を指したまま。',
+          ja: 'トランジット事業者は、拠点 B から 203.0.113.0/24 をもう受け取っています。ISP に広告するときは、左端に自分の AS を付け足し（AS_PATH 64500 64511）、NEXT_HOP を自分のアドレスにします。ISP は、同じプレフィックスへの経路を 2 つ持ちます。ローカルな優先度を設定していないので、AS_PATH の短い方が勝ちます。AS 1 つ対 2 つです。転送の表は拠点 A を指したままです。',
         },
         events: [
           send(
             announce('update-t', TRANSIT, ISP, VIA_TRANSIT.asPath, ADDR.transitToIsp, {
               en: 'Site B’s route, one AS longer.',
-              ja: '拠点 B の経路。AS が 1 つ長い。',
+              ja: '拠点 B の経路です。AS が 1 つ長いです。',
             }),
           ),
           ...ispRouting([DIRECT_A, VIA_TRANSIT]),
@@ -735,7 +735,7 @@ function propagateSteps(): Step[] {
         },
         description: {
           en: 'The transit provider also announces its best route to its other customer, Site B, which sees its own AS 64511 in the AS_PATH. That is a loop, so Site B does not use the route (RFC 4271 §9.1.2). This check is why AS_PATH exists at all. RFC 4271 puts the check on the receiver; some implementations also avoid sending such routes in the first place.',
-          ja: 'トランジット事業者は、もう 1 つの顧客の拠点 B にも最良の経路を広告する。拠点 B は、AS_PATH に自分の AS 64511 を見つける。ループなので、拠点 B はこの経路を使わない（RFC 4271 §9.1.2）。AS_PATH があるのは、そもそもこの確かめのため。RFC 4271 は受け取る側で確かめるとし、そうした経路をはじめから送らない実装もある。',
+          ja: 'トランジット事業者は、もう 1 つの顧客の拠点 B にも最良の経路を広告します。拠点 B は、AS_PATH に自分の AS 64511 を見つけます。ループなので、拠点 B はこの経路を使いません（RFC 4271 §9.1.2）。AS_PATH があるのは、そもそもこの確かめのためです。RFC 4271 は受け取る側で確かめるとしており、そうした経路をはじめから送らない実装もあります。',
         },
         events: [
           send(
@@ -745,7 +745,7 @@ function propagateSteps(): Step[] {
               SITE_B,
               VIA_TRANSIT.asPath,
               ADDR.transitToB,
-              { en: 'Site B’s own route, coming back.', ja: '戻ってきた拠点 B 自身の経路。' },
+              { en: 'Site B’s own route, coming back.', ja: '戻ってきた拠点 B 自身の経路です。' },
               'rejected',
             ),
           ),
@@ -759,7 +759,7 @@ function propagateSteps(): Step[] {
         title: { en: 'A DNS query goes to the nearest site', ja: 'DNS の問い合わせは近い拠点へ' },
         description: {
           en: `The PC asks ${ADDR.service}. The ISP’s forwarding table sends 203.0.113.0/24 to ${ADDR.siteA}, so the query reaches Site A. Customers of other networks may reach Site B instead: which site answers depends on where the query comes from. That region is the site’s catchment (RFC 4786).`,
-          ja: `PC は ${ADDR.service} に尋ねる。ISP の転送の表は 203.0.113.0/24 を ${ADDR.siteA} に送るので、問い合わせは拠点 A に届く。ほかのネットワークの利用者は、拠点 B に届くかもしれない。どの拠点が答えるかは、問い合わせがどこから来るかで決まる。その範囲を、その拠点の catchment と呼ぶ（RFC 4786）。`,
+          ja: `PC は ${ADDR.service} に尋ねます。ISP の転送の表は 203.0.113.0/24 を ${ADDR.siteA} に送るので、問い合わせは拠点 A に届きます。ほかのネットワークの利用者は、拠点 B に届くかもしれません。どの拠点が答えるかは、問い合わせがどこから来るかで決まります。その範囲を、その拠点の catchment と呼びます（RFC 4786）。`,
         },
         events: [...hops('query', [PC, ISP, SITE_A], QUERY)],
       },
@@ -768,7 +768,7 @@ function propagateSteps(): Step[] {
         title: { en: 'Site A answers', ja: '拠点 A が答える' },
         description: {
           en: 'The answer comes back from the same anycast address. The PC cannot tell which site answered, unless it asks (see “Try it yourself”).',
-          ja: '答えは同じエニーキャストのアドレスから戻る。PC には、尋ねない限り、どの拠点が答えたかわからない（「手元で試す」を参照）。',
+          ja: '答えは同じエニーキャストのアドレスから戻ります。PC には、尋ねない限り、どの拠点が答えたかわかりません（「手元で試す」を参照してください）。',
         },
         events: [
           ...hops('answer', [SITE_A, ISP, PC], REPLY),
@@ -780,7 +780,7 @@ function propagateSteps(): Step[] {
         title: { en: 'Every 30 seconds: KEEPALIVE', ja: '30 秒ごとに KEEPALIVE' },
         description: {
           en: `Nothing else needs to be said, so each side sends a KEEPALIVE every ${String(KEEPALIVE_S)} s. Each one that arrives restarts the peer’s Hold Timer. UPDATEs are sent only when something changes.`,
-          ja: `ほかに伝えることがないので、両側は ${String(KEEPALIVE_S)} 秒ごとに KEEPALIVE を送る。届くたびに、相手の Hold Timer はやり直しになる。UPDATE は、何かが変わったときだけ送る。`,
+          ja: `ほかに伝えることがないので、両側は ${String(KEEPALIVE_S)} 秒ごとに KEEPALIVE を送ります。届くたびに、相手の Hold Timer はやり直しになります。UPDATE は、何かが変わったときだけ送ります。`,
         },
         events: [
           timer(ISP, 'KeepaliveTimer', KEEPALIVE_S),
@@ -803,7 +803,7 @@ function withdrawSteps(): Step[] {
         title: { en: 'Site A’s DNS server hangs', ja: '拠点 A の DNS のサーバーが固まる' },
         description: {
           en: 'The DNS server process at Site A hangs and stops answering. The router part keeps running, so BGP still announces the route for a moment.',
-          ja: '拠点 A の DNS のサーバーのプロセスが固まって答えなくなる。ルーターの部分は動き続けるので、しばらくは BGP で経路を広告したまま。',
+          ja: '拠点 A の DNS のサーバーのプロセスが固まって答えなくなります。ルーターの部分は動き続けるので、しばらくは BGP で経路を広告したままです。',
         },
         events: [set(SITE_A, SERVICE, 'down (not answering)')],
       },
@@ -815,7 +815,7 @@ function withdrawSteps(): Step[] {
         },
         description: {
           en: 'The route still points to Site A, so the next query goes there, and the hung server never answers it.',
-          ja: '経路はまだ拠点 A を指しているので、次の問い合わせもそこへ行き、固まったサーバーは答えない。',
+          ja: '経路はまだ拠点 A を指しているので、次の問い合わせもそこへ行き、固まったサーバーは答えません。',
         },
         events: [...hops('dropped', [PC, ISP, SITE_A], QUERY, 'lost')],
       },
@@ -824,7 +824,7 @@ function withdrawSteps(): Step[] {
         title: { en: 'A health check withdraws the route', ja: 'ヘルスチェックが経路を取り下げる' },
         description: {
           en: 'A health check at Site A notices that DNS no longer answers and tells BGP to withdraw 203.0.113.0/24 (RFC 4786 §4.4.1: announce only while the service works). The ISP removes the route from Site A. The route through the transit provider is now the only one, and the forwarding table follows it.',
-          ja: '拠点 A のヘルスチェックが、DNS が答えなくなったことに気づき、BGP に 203.0.113.0/24 を取り下げさせる（RFC 4786 §4.4.1: サービスが動いている間だけ広告する）。ISP は拠点 A からの経路を消す。トランジット事業者を通る経路だけが残り、転送の表もそちらに変わる。',
+          ja: '拠点 A のヘルスチェックが、DNS が答えなくなったことに気づき、BGP に 203.0.113.0/24 を取り下げさせます（RFC 4786 §4.4.1: サービスが動いている間だけ広告します）。ISP は拠点 A からの経路を消します。トランジット事業者を通る経路だけが残り、転送の表もそちらに変わります。',
         },
         events: [
           send(withdrawMessage('withdraw')),
@@ -837,7 +837,7 @@ function withdrawSteps(): Step[] {
         title: { en: 'The PC retries: Site B answers', ja: 'PC が送り直す: 拠点 B が答える' },
         description: {
           en: 'The PC’s resolver retries after 2 seconds (RFC 1035 suggests 2 to 5). The same query to the same address now travels through the transit provider to Site B. UDP has no connection to lose, so the retry simply works.',
-          ja: 'PC のリゾルバーは 2 秒後に送り直す（RFC 1035 は 2〜5 秒を勧める）。同じアドレスへの同じ問い合わせが、今度はトランジット事業者を通って拠点 B に届く。UDP には失う接続がないので、送り直しはそのまま通る。',
+          ja: 'PC のリゾルバーは 2 秒後に送り直します（RFC 1035 は 2〜5 秒を勧めています）。同じアドレスへの同じ問い合わせが、今度はトランジット事業者を通って拠点 B に届きます。UDP には失う接続がないので、送り直しはそのまま通ります。',
         },
         events: [
           timer(PC, 'DNS retry', 2),
@@ -857,7 +857,7 @@ function holdTimerSteps(): Step[] {
     establishedSetup({
       ...ESTABLISHED_TEXT,
       en: `${ESTABLISHED_TEXT.en} The last KEEPALIVE from Site A has just arrived, so the ISP’s Hold Timer is at ${String(HOLD_TIME)} s.`,
-      ja: `${ESTABLISHED_TEXT.ja} 拠点 A の最後の KEEPALIVE が届いたところなので、ISP の Hold Timer は ${String(HOLD_TIME)} 秒。`,
+      ja: `${ESTABLISHED_TEXT.ja} 拠点 A の最後の KEEPALIVE が届いたところなので、ISP の Hold Timer は ${String(HOLD_TIME)} 秒です。`,
     }),
     ...inSection(SECTIONS.failure, [
       {
@@ -868,7 +868,7 @@ function holdTimerSteps(): Step[] {
         },
         description: {
           en: 'The whole site goes dark at once. No withdraw is sent, and the TCP connection is not closed. The ISP has no way to notice yet.',
-          ja: '拠点全体が一度に止まる。取り下げは送られず、TCP の接続も閉じられない。ISP には、まだ気づく方法がない。',
+          ja: '拠点全体が一度に止まります。取り下げは送られず、TCP の接続も閉じられません。ISP には、まだ気づく方法がありません。',
         },
         events: [
           set(SITE_A, SERVICE, 'down (power lost)'),
@@ -881,7 +881,7 @@ function holdTimerSteps(): Step[] {
         title: { en: '30 seconds: the KEEPALIVE goes nowhere', ja: '30 秒: KEEPALIVE は届かない' },
         description: {
           en: 'The ISP sends its regular KEEPALIVE, and nothing comes back. Its Hold Timer counts down: 60 s left.',
-          ja: 'ISP はいつもの KEEPALIVE を送るが、何も戻らない。Hold Timer は減っていく。残り 60 秒。',
+          ja: 'ISP はいつもの KEEPALIVE を送りますが、何も戻りません。Hold Timer は減っていき、残り 60 秒になります。',
         },
         events: [
           timer(ISP, 'KeepaliveTimer', KEEPALIVE_S),
@@ -894,7 +894,7 @@ function holdTimerSteps(): Step[] {
         title: { en: 'Queries disappear', ja: '問い合わせが消える' },
         description: {
           en: 'The forwarding table still points to Site A, so DNS queries from the ISP’s customers vanish. This is the cost of a silent failure: up to the Hold Time.',
-          ja: '転送の表はまだ拠点 A を指しているので、ISP の利用者の DNS の問い合わせは消える。黙って止まったときの代償で、最大で Hold Time だけ続く。',
+          ja: '転送の表はまだ拠点 A を指しているので、ISP の利用者の DNS の問い合わせは消えます。黙って止まったときの代償で、最大で Hold Time だけ続きます。',
         },
         events: [...hops('lost', [PC, ISP, SITE_A], QUERY, 'lost')],
       },
@@ -903,7 +903,7 @@ function holdTimerSteps(): Step[] {
         title: { en: '60 seconds: still nothing', ja: '60 秒: まだ何もない' },
         description: {
           en: 'Another KEEPALIVE, another silence: 30 s left.',
-          ja: 'もう 1 つの KEEPALIVE にも答えがない。残り 30 秒。',
+          ja: 'もう 1 つの KEEPALIVE にも答えがありません。残り 30 秒です。',
         },
         events: [
           timer(ISP, 'KeepaliveTimer', KEEPALIVE_S),
@@ -916,7 +916,7 @@ function holdTimerSteps(): Step[] {
         title: { en: '90 seconds: the Hold Timer expires', ja: '90 秒: Hold Timer が切れる' },
         description: {
           en: 'Nothing has arrived from Site A for 90 seconds. The ISP sends NOTIFICATION with Error Code 4 (Hold Timer Expired), closes the TCP connection, and returns to Idle. Closing the session deletes every route learned over it, so the transit route becomes the best. Operators often use shorter timers or a separate fast failure detection (BFD) to shrink this gap.',
-          ja: '拠点 A から 90 秒間何も届かなかった。ISP は Error Code 4（Hold Timer Expired）の NOTIFICATION を送り、TCP の接続を閉じて Idle に戻る。セッションを閉じると、そこで受け取った経路はすべて消えるので、トランジットの経路が最良になる。運用では、この空白を縮めるために、短いタイマーや、別の速い故障の検出（BFD）を使うことが多い。',
+          ja: '拠点 A から 90 秒間何も届きませんでした。ISP は Error Code 4（Hold Timer Expired）の NOTIFICATION を送り、TCP の接続を閉じて Idle に戻ります。セッションを閉じると、そこで受け取った経路はすべて消えるので、トランジットの経路が最良になります。運用では、この空白を縮めるために、短いタイマーや、別の速い故障の検出（BFD）を使うことが多いです。',
         },
         events: [
           timer(ISP, 'HoldTimer', HOLD_TIME - 2 * KEEPALIVE_S),
@@ -933,7 +933,7 @@ function holdTimerSteps(): Step[] {
               ],
               {
                 en: 'NOTIFICATION, then the session is closed. Site A is not there to receive it.',
-                ja: 'NOTIFICATION を送ってからセッションを閉じる。受け取る拠点 A はいない。',
+                ja: 'NOTIFICATION を送ってからセッションを閉じます。受け取る拠点 A はいません。',
               },
               'lost',
             ),
@@ -948,7 +948,7 @@ function holdTimerSteps(): Step[] {
         title: { en: 'Queries reach Site B', ja: '問い合わせが拠点 B に届く' },
         description: {
           en: 'The next query to the same address goes through the transit provider to Site B, and is answered.',
-          ja: '同じアドレスへの次の問い合わせは、トランジット事業者を通って拠点 B に届き、答えが返る。',
+          ja: '同じアドレスへの次の問い合わせは、トランジット事業者を通って拠点 B に届き、答えが返ります。',
         },
         events: [
           ...hops('retry', [PC, ISP, nextActorFor(after), SITE_B], QUERY),
@@ -987,7 +987,7 @@ function routeChangeSteps(): Step[] {
     establishedSetup(
       {
         en: `${ESTABLISHED_TEXT.en} The PC has also opened a TCP connection to ${ADDR.service} port 53, to send DNS over TCP, and the connection lives at Site A.`,
-        ja: `${ESTABLISHED_TEXT.ja} PC は TCP で DNS を送るため、${ADDR.service} のポート 53 に TCP の接続も開いていて、接続は拠点 A にある。`,
+        ja: `${ESTABLISHED_TEXT.ja} PC は TCP で DNS を送るため、${ADDR.service} のポート 53 に TCP の接続も開いていて、接続は拠点 A にあります。`,
       },
       [set(PC, TCP_STATE, tcpRow), set(SITE_A, TCP_STATE, tcpRow)],
     ),
@@ -997,7 +997,7 @@ function routeChangeSteps(): Step[] {
         title: { en: 'A query over TCP to Site A', ja: 'TCP での拠点 A への問い合わせ' },
         description: {
           en: 'The PC sends a DNS query on the open connection, and Site A answers. Over TCP, each DNS message is preceded by a two-octet length (RFC 1035 §4.2.2).',
-          ja: 'PC は開いた接続で DNS の問い合わせを送り、拠点 A が答える。TCP では、DNS のメッセージの前に 2 オクテットの長さを付ける（RFC 1035 §4.2.2）。',
+          ja: 'PC は開いた接続で DNS の問い合わせを送り、拠点 A が答えます。TCP では、DNS のメッセージの前に 2 オクテットの長さを付けます（RFC 1035 §4.2.2）。',
         },
         events: [
           ...hops('tcp-query', [PC, ISP, SITE_A], segmentPacket(query)),
@@ -1014,13 +1014,13 @@ function routeChangeSteps(): Step[] {
         },
         description: {
           en: 'To move traffic away gently before maintenance, Site A announces the same prefix again with its own AS three times (AS_PATH 64511 64511 64511). This is prepending. The new announcement replaces the old one from Site A. Now the route through the transit provider is shorter (2 against 3), and the ISP’s forwarding table switches to it.',
-          ja: '保守の前に通信をゆっくり移すため、拠点 A は同じプレフィックスを、自分の AS を 3 回並べて広告し直す（AS_PATH 64511 64511 64511）。これがプリペンド。新しい広告は、拠点 A からの古いものに置き換わる。今度はトランジット事業者を通る経路の方が短く（2 対 3）、ISP の転送の表はそちらに変わる。',
+          ja: '保守の前に通信をゆっくり移すため、拠点 A は同じプレフィックスを、自分の AS を 3 回並べて広告し直します（AS_PATH 64511 64511 64511）。これがプリペンドです。新しい広告は、拠点 A からの古いものに置き換わります。今度はトランジット事業者を通る経路の方が短く（2 対 3）、ISP の転送の表はそちらに変わります。',
         },
         events: [
           send(
             announce('prepend', SITE_A, ISP, prepended.asPath, ADDR.siteA, {
               en: 'The same prefix, with a longer AS_PATH.',
-              ja: '同じプレフィックス。AS_PATH が長い。',
+              ja: '同じプレフィックスで、AS_PATH が長いです。',
             }),
           ),
           set(SITE_A, ANNOUNCE, `${ANYCAST_PREFIX} [${formatAsPath(prepended.asPath)}]`),
@@ -1035,7 +1035,7 @@ function routeChangeSteps(): Step[] {
         },
         description: {
           en: 'The PC sends its next query on the same connection. The destination address is the same, but the route has changed, so the segment arrives at Site B. Site B has never seen this connection.',
-          ja: 'PC は同じ接続で次の問い合わせを送る。宛先のアドレスは同じだが、経路が変わったので、セグメントは拠点 B に届く。拠点 B は、この接続を知らない。',
+          ja: 'PC は同じ接続で次の問い合わせを送ります。宛先のアドレスは同じですが、経路が変わったので、セグメントは拠点 B に届きます。拠点 B は、この接続を知りません。',
         },
         events: [...hops('tcp-moved', [PC, ISP, nextActorFor(after), SITE_B], segmentPacket(next))],
       },
@@ -1047,7 +1047,7 @@ function routeChangeSteps(): Step[] {
         },
         description: {
           en: `A TCP host that gets a segment for a connection it does not have answers with a reset (RFC 9293 §3.10.7.1). Its sequence number is the incoming Ack, ${String(next.ack)}, so the PC accepts it and the connection is gone: “connection reset”. With UDP there would be nothing to break. This is why anycast works best for short, connectionless exchanges like DNS over UDP (RFC 7094 §4.2), and why operators keep routing stable for much longer than a typical connection (RFC 4786 §4.1).`,
-          ja: `知らない接続へのセグメントを受け取った TCP のホストは、リセットで答える（RFC 9293 §3.10.7.1）。シーケンス番号は届いた Ack の ${String(next.ack)} なので、PC は受け入れ、接続はなくなる。「connection reset」。UDP なら切れるものがない。だからエニーキャストは、UDP の DNS のような、短く接続のないやり取りにいちばん向き（RFC 7094 §4.2）、運用では、経路をふつうの接続よりずっと長く安定させる（RFC 4786 §4.1）。`,
+          ja: `知らない接続へのセグメントを受け取った TCP のホストは、リセットで答えます（RFC 9293 §3.10.7.1）。シーケンス番号は届いた Ack の ${String(next.ack)} なので、PC は受け入れ、接続はなくなります。「connection reset」です。UDP なら切れるものがありません。だからエニーキャストは、UDP の DNS のような、短く接続のないやり取りにいちばん向き（RFC 7094 §4.2）、運用では、経路をふつうの接続よりずっと長く安定させます（RFC 4786 §4.1）。`,
         },
         events: [
           ...hops('rst', [SITE_B, TRANSIT, ISP, PC], segmentPacket(rst)),
@@ -1059,7 +1059,7 @@ function routeChangeSteps(): Step[] {
         title: { en: 'A query over UDP simply works', ja: 'UDP の問い合わせはそのまま通る' },
         description: {
           en: 'The PC falls back to UDP. The query reaches Site B, which answers as Site A would have.',
-          ja: 'PC は UDP に戻る。問い合わせは拠点 B に届き、拠点 A と同じように答えが返る。',
+          ja: 'PC は UDP に戻ります。問い合わせは拠点 B に届き、拠点 A と同じように答えが返ります。',
         },
         events: [
           ...hops('udp-query', [PC, ISP, TRANSIT, SITE_B], QUERY),

@@ -278,7 +278,7 @@ function checkAttributes(from: 'A' | 'B', useCandidate = false): Attribute[] {
       length: 9,
       description: {
         en: 'The remote agent’s ufrag, a colon, then the sender’s own ufrag (short-term credential)',
-        ja: '相手の ufrag、コロン、自分の ufrag（短期の資格情報）',
+        ja: '相手の ufrag、コロン、自分の ufrag（短期の資格情報）です。',
       },
     },
     {
@@ -287,7 +287,7 @@ function checkAttributes(from: 'A' | 'B', useCandidate = false): Attribute[] {
       length: 4,
       description: {
         en: 'Computed with the peer-reflexive type preference (110), in case this check reveals a new address',
-        ja: 'peer reflexive の種類の優先度（110）で計算する。このチェックで新しいアドレスがわかったときのため',
+        ja: 'peer reflexive の種類の優先度（110）で計算します。このチェックで新しいアドレスがわかったときのためです。',
       },
     },
     from === 'A'
@@ -302,7 +302,7 @@ function checkAttributes(from: 'A' | 'B', useCandidate = false): Attribute[] {
       highlight: true,
       description: {
         en: 'Nomination: only the controlling agent sends it',
-        ja: '指名。controlling の側だけが送る',
+        ja: '指名です。controlling の側だけが送ります。',
       },
     })
   }
@@ -313,7 +313,7 @@ function checkAttributes(from: 'A' | 'B', useCandidate = false): Attribute[] {
       length: 20,
       description: {
         en: 'Keyed with the remote agent’s ice-pwd from the SDP',
-        ja: 'SDP で受け取った相手の ice-pwd を鍵にする',
+        ja: 'SDP で受け取った相手の ice-pwd を鍵にします。',
       },
     },
     {
@@ -322,7 +322,7 @@ function checkAttributes(from: 'A' | 'B', useCandidate = false): Attribute[] {
       length: 4,
       description: {
         en: 'Helps tell STUN apart from media on the same port. Mandatory in ICE checks',
-        ja: '同じポートのメディアと STUN を見分けるため。ICE のチェックでは必須',
+        ja: '同じポートのメディアと STUN を見分けるためのものです。ICE のチェックでは必須です。',
       },
     },
   )
@@ -333,7 +333,7 @@ function checkResponseAttributes(mappedIp: string, mappedPort: number): Attribut
   return [
     xorAttribute('XOR-MAPPED-ADDRESS', mappedIp, mappedPort, {
       en: 'The source address this check arrived from, as the receiver saw it',
-      ja: 'このチェックが届いた送信元のアドレス（受け取った側から見たもの）',
+      ja: 'このチェックが届いた送信元のアドレス（受け取った側から見たもの）です。',
     }),
     { name: 'MESSAGE-INTEGRITY', value: '(20 bytes, HMAC-SHA1)', length: 20 },
     { name: 'FINGERPRINT', value: '(CRC-32 XOR 0x5354554e)', length: 4 },
@@ -699,7 +699,10 @@ function indicationFields(
     attributes: [
       xorAttribute('XOR-PEER-ADDRESS', ip, port, {
         en: kind === 'send' ? 'Where the server should send the data' : 'Where the data came from',
-        ja: kind === 'send' ? 'サーバーにデータを送ってほしい相手' : 'データを送ってきた相手',
+        ja:
+          kind === 'send'
+            ? 'サーバーにデータを送ってほしい相手です。'
+            : 'データを送ってきた相手です。',
       }),
       {
         name: 'DATA',
@@ -707,7 +710,7 @@ function indicationFields(
         length: dataBytes,
         description: {
           en: 'The packet to relay, carried inside the indication. Indications have no MESSAGE-INTEGRITY',
-          ja: '中継するパケットを通知の中に入れて運ぶ。通知には MESSAGE-INTEGRITY がない',
+          ja: '中継するパケットを通知の中に入れて運びます。通知には MESSAGE-INTEGRITY がありません。',
         },
       },
     ],
@@ -758,16 +761,16 @@ function gather(flow: Flow) {
         network === 'udpBlocked'
           ? {
               en: 'PC A wants to start a video call with PC B. Each knows only its own private address (its host candidate), and private addresses are not reachable from the Internet. PC A’s network is stricter than usual: its firewall lets only TCP ports 80 and 443 out, so no UDP gets through.',
-              ja: 'PC A が PC B とビデオ通話を始めたい。どちらも自分のプライベートアドレス（ホスト候補）しか知らず、プライベートアドレスにはインターネットから届かない。PC A の網はふだんより厳しく、ファイアウォールが TCP の 80 番と 443 番しか外に出さないので、UDP は通らない。',
+              ja: 'PC A が PC B とビデオ通話を始めようとしています。どちらも自分のプライベートアドレス（ホスト候補）しか知らず、プライベートアドレスにはインターネットから届きません。PC A の網はふだんより厳しく、ファイアウォールが TCP の 80 番と 443 番しか外に出さないので、UDP は通りません。',
             }
           : network === 'symmetric'
             ? {
                 en: 'PC A wants to start a video call with PC B. Each knows only its own private address (its host candidate), which the Internet cannot reach. NAT A keeps one external port per internal port (endpoint-independent mapping), but NAT B picks a new external port for every destination (address- and port-dependent mapping, often called a “symmetric” NAT). Both only let in packets from addresses they have sent to.',
-                ja: 'PC A が PC B とビデオ通話を始めたい。どちらも自分のプライベートアドレス（ホスト候補）しか知らず、インターネットからは届かない。NAT A は内側のポートごとに外側のポートを 1 つ使う（宛先によらない対応づけ）が、NAT B は宛先ごとに新しい外側のポートを選ぶ（宛先のアドレスとポートごとの対応づけ。いわゆるシンメトリック NAT）。どちらも、送ったことのある相手からのパケットしか通さない。',
+                ja: 'PC A が PC B とビデオ通話を始めようとしています。どちらも自分のプライベートアドレス（ホスト候補）しか知らず、インターネットからは届きません。NAT A は内側のポートごとに外側のポートを 1 つ使います（宛先によらない対応づけ）が、NAT B は宛先ごとに新しい外側のポートを選びます（宛先のアドレスとポートごとの対応づけ。いわゆるシンメトリック NAT）。どちらも、送ったことのある相手からのパケットしか通しません。',
               }
             : {
                 en: 'PC A wants to start a video call with PC B. Each knows only its own private address (its host candidate), which the Internet cannot reach. Both NATs keep one external port per internal port, whatever the destination (endpoint-independent mapping), but only let in packets from addresses they have already sent to (address- and port-dependent filtering).',
-                ja: 'PC A が PC B とビデオ通話を始めたい。どちらも自分のプライベートアドレス（ホスト候補）しか知らず、インターネットからは届かない。どちらの NAT も、宛先によらず内側のポートごとに外側のポートを 1 つ使う（宛先によらない対応づけ）が、すでに送ったことのある相手からのパケットしか通さない（宛先のアドレスとポートごとのフィルタリング）。',
+                ja: 'PC A が PC B とビデオ通話を始めようとしています。どちらも自分のプライベートアドレス（ホスト候補）しか知らず、インターネットからは届きません。どちらの NAT も、宛先によらず内側のポートごとに外側のポートを 1 つ使います（宛先によらない対応づけ）が、すでに送ったことのある相手からのパケットしか通しません（宛先のアドレスとポートごとのフィルタリング）。',
               },
     },
     () => {
@@ -800,7 +803,7 @@ function gather(flow: Flow) {
         title: { en: 'UDP is blocked', ja: 'UDP が止められる' },
         description: {
           en: 'PC A sends a STUN Binding Request over UDP, and its network drops it. The Allocate over UDP to port 3478 is dropped too (not drawn). Over UDP a STUN client retransmits with a doubling timeout, and gives up after 39.5 seconds; PC A tries its other configured servers in parallel.',
-          ja: 'PC A は UDP で STUN の Binding Request を送るが、網が捨てる。UDP の 3478 番への Allocate も捨てられる（描いていない）。UDP の STUN のクライアントは待ち時間を倍にしながら再送し、39.5 秒であきらめる。PC A は、設定されたほかのサーバーを同時に試す。',
+          ja: 'PC A は UDP で STUN の Binding Request を送りますが、網が捨てます。UDP の 3478 番への Allocate も捨てられます（描いていません）。UDP の STUN のクライアントは待ち時間を倍にしながら再送し、39.5 秒であきらめます。PC A は、設定されたほかのサーバーを同時に試します。',
         },
       },
       () => {
@@ -814,7 +817,7 @@ function gather(flow: Flow) {
         title: { en: 'TURN over TLS on port 443', ja: 'TLS の上の TURN（443 番）' },
         description: {
           en: 'PC A falls back to its turns: server on TCP port 443, which the firewall allows. The TCP and TLS handshakes are not drawn (see those themes). From now on everything between PC A and the server is encrypted.',
-          ja: 'PC A は、ファイアウォールが通す TCP の 443 番の turns: のサーバーに切り替える。TCP と TLS のハンドシェイクは描かない（それぞれのテーマを参照）。これからは、PC A とサーバーの間はすべて暗号化される。',
+          ja: 'PC A は、ファイアウォールが通す TCP の 443 番の turns: のサーバーに切り替えます。TCP と TLS のハンドシェイクは描いていません（それぞれのテーマを参照してください）。これからは、PC A とサーバーの間はすべて暗号化されます。',
         },
       },
       () => {
@@ -829,7 +832,7 @@ function gather(flow: Flow) {
         title: { en: 'STUN: “what address do you see?”', ja: 'STUN:「どのアドレスに見える？」' },
         description: {
           en: 'PC A sends a STUN Binding Request to the server on UDP port 3478. It has no attributes: just the 20-byte header with the magic cookie and a random transaction ID. NAT A creates a mapping for it, like any outgoing packet.',
-          ja: 'PC A は、サーバーの UDP の 3478 番に STUN の Binding Request を送る。属性はなく、マジッククッキーと乱数のトランザクション ID を入れた 20 バイトのヘッダーだけ。NAT A は、外へ出るほかのパケットと同じように対応を作る。',
+          ja: 'PC A は、サーバーの UDP の 3478 番に STUN の Binding Request を送ります。属性はなく、マジッククッキーと乱数のトランザクション ID を入れた 20 バイトのヘッダーだけです。NAT A は、外へ出るほかのパケットと同じように対応を作ります。',
         },
       },
       () => {
@@ -846,7 +849,7 @@ function gather(flow: Flow) {
         },
         description: {
           en: 'The server copies the source address it saw, 203.0.113.5:40001, into XOR-MAPPED-ADDRESS. It is XORed with the magic cookie so that NATs which rewrite copies of their own address inside packets leave it alone; NAT A itself only rewrites the IP and UDP headers. PC A now has a server-reflexive (srflx) candidate. STUN alone does not get anyone through a NAT: it only tells PC A what the outside sees.',
-          ja: 'サーバーは、見えた送信元のアドレス 203.0.113.5:40001 を XOR-MAPPED-ADDRESS に入れる。マジッククッキーと XOR するのは、パケットの中にある自分のアドレスの写しまで書き換える NAT に触られないため。NAT A 自身が書き換えるのは IP と UDP のヘッダーだけ。これで PC A は server reflexive（srflx）の候補を持つ。STUN だけで NAT を越えられるわけではない。外からどう見えるかを教えるだけ。',
+          ja: 'サーバーは、見えた送信元のアドレス 203.0.113.5:40001 を XOR-MAPPED-ADDRESS に入れます。マジッククッキーと XOR するのは、パケットの中にある自分のアドレスの写しまで書き換える NAT に触られないためです。NAT A 自身が書き換えるのは IP と UDP のヘッダーだけです。これで PC A は server reflexive（srflx）の候補を持ちます。STUN だけで NAT を越えられるわけではなく、外からどう見えるかを教えるだけです。',
         },
       },
       () => {
@@ -860,7 +863,7 @@ function gather(flow: Flow) {
             attributes: [
               xorAttribute('XOR-MAPPED-ADDRESS', '203.0.113.5', 40001, {
                 en: 'X-Port = port XOR 0x2112, X-Address = address XOR 0x2112a442',
-                ja: 'X-Port = ポート XOR 0x2112、X-Address = アドレス XOR 0x2112a442',
+                ja: 'X-Port = ポート XOR 0x2112、X-Address = アドレス XOR 0x2112a442 です。',
               }),
             ],
           }),
@@ -878,7 +881,7 @@ function gather(flow: Flow) {
       title: { en: 'TURN: asking for a relay address', ja: 'TURN: 中継のアドレスを頼む' },
       description: {
         en: `PC A sends an Allocate request${tls ? ' over the TLS connection' : ' from the same port, so NAT A reuses its mapping'}. REQUESTED-TRANSPORT 17 asks for a UDP relay${tls ? ': between the server and the peer it is always UDP, even when PC A talks to the server over TLS' : ''}. It carries no credentials yet.`,
-        ja: `PC A は${tls ? ' TLS の接続で' : '同じポートから'} Allocate の要求を送る${tls ? '' : '（NAT A は対応を使い回す）'}。REQUESTED-TRANSPORT 17 は UDP の中継を頼む${tls ? '（PC A とサーバーの間が TLS でも、サーバーと相手の間はいつも UDP）' : ''}。資格情報はまだ付けない。`,
+        ja: `PC A は${tls ? ' TLS の接続で' : '同じポートから'} Allocate の要求を送ります${tls ? '' : '（NAT A は対応を使い回します）'}。REQUESTED-TRANSPORT 17 は UDP の中継を頼みます${tls ? '（PC A とサーバーの間が TLS でも、サーバーと相手の間はいつも UDP です）' : ''}。資格情報はまだ付けません。`,
       },
     },
     () => {
@@ -901,7 +904,7 @@ function gather(flow: Flow) {
       title: { en: 'The server asks who is asking: 401', ja: 'サーバーが誰かを確かめる: 401' },
       description: {
         en: 'A relay uses the server’s bandwidth, so TURN always requires long-term credentials. The server answers 401 (Unauthenticated) with its REALM and a NONCE, and says which password algorithms it supports.',
-        ja: '中継はサーバーの帯域を使うので、TURN はいつも長期の資格情報を求める。サーバーは 401（Unauthenticated）で答え、REALM と NONCE と、使えるパスワードのアルゴリズムを知らせる。',
+        ja: '中継はサーバーの帯域を使うので、TURN はいつも長期の資格情報を求めます。サーバーは 401（Unauthenticated）で答え、REALM と NONCE と、使えるパスワードのアルゴリズムを知らせます。',
       },
     },
     () => {
@@ -921,7 +924,7 @@ function gather(flow: Flow) {
               length: 32,
               description: {
                 en: 'Starts with obMatJos2 and a bit field saying the server supports PASSWORD-ALGORITHMS',
-                ja: 'obMatJos2 と、サーバーが PASSWORD-ALGORITHMS を使えることを示すビットで始まる',
+                ja: 'obMatJos2 と、サーバーが PASSWORD-ALGORITHMS を使えることを示すビットで始まります。',
               },
             },
             { name: 'PASSWORD-ALGORITHMS', value: 'MD5, SHA-256', length: 8 },
@@ -937,7 +940,7 @@ function gather(flow: Flow) {
       title: { en: 'Allocate again, with credentials', ja: '資格情報を付けて Allocate をもう一度' },
       description: {
         en: 'PC A sends the Allocate again, with a new transaction ID, adding USERNAME, REALM, NONCE and an HMAC-SHA256 over the message. The server creates the allocation and identifies it by its 5-tuple: the protocol and PC A’s server-reflexive address and the server’s address.',
-        ja: 'PC A は新しいトランザクション ID で Allocate を送り直し、USERNAME、REALM、NONCE と、メッセージの HMAC-SHA256 を足す。サーバーは割り当てを作り、5-tuple（プロトコル、PC A の server reflexive のアドレス、サーバーのアドレス）で見分ける。',
+        ja: 'PC A は新しいトランザクション ID で Allocate を送り直し、USERNAME、REALM、NONCE と、メッセージの HMAC-SHA256 を足します。サーバーは割り当てを作り、5-tuple（プロトコル、PC A の server reflexive のアドレス、サーバーのアドレス）で見分けます。',
       },
     },
     () => {
@@ -964,7 +967,7 @@ function gather(flow: Flow) {
       title: { en: 'A relayed address on the server', ja: 'サーバーの上の中継のアドレス' },
       description: {
         en: `The server reserves 198.51.100.3:55000 for PC A (XOR-RELAYED-ADDRESS) for 600 seconds, and also reports the mapped address. PC A now has a relayed candidate. It gets the lowest priority: relaying costs the server bandwidth and adds delay, so it is used only when nothing else works.${tls ? ' The mapped address is a TCP mapping, so it is not offered as a UDP candidate.' : ''}`,
-        ja: `サーバーは 198.51.100.3:55000 を 600 秒のあいだ PC A のために取っておき（XOR-RELAYED-ADDRESS）、マップされたアドレスも知らせる。これで PC A は relay の候補を持つ。優先度はいちばん低い。中継はサーバーの帯域を使い、遅れも増えるので、ほかに手がないときだけ使う。${tls ? 'マップされたアドレスは TCP の対応なので、UDP の候補としては出さない。' : ''}`,
+        ja: `サーバーは 198.51.100.3:55000 を 600 秒のあいだ PC A のために取っておき（XOR-RELAYED-ADDRESS）、マップされたアドレスも知らせます。これで PC A は relay の候補を持ちます。優先度はいちばん低いです。中継はサーバーの帯域を使い、遅れも増えるので、ほかに手がないときだけ使います。${tls ? 'マップされたアドレスは TCP の対応なので、UDP の候補としては出しません。' : ''}`,
       },
     },
     () => {
@@ -978,7 +981,7 @@ function gather(flow: Flow) {
           attributes: [
             xorAttribute('XOR-RELAYED-ADDRESS', RELAY_IP, RELAY_PORT, {
               en: 'The address on the server that relays for PC A',
-              ja: 'サーバーの上で PC A のために中継するアドレス',
+              ja: 'サーバーの上で PC A のために中継するアドレスです。',
             }),
             xorAttribute('XOR-MAPPED-ADDRESS', '203.0.113.5', 40001),
             { name: 'LIFETIME', value: '600 (seconds)', length: 4, highlight: true },
@@ -1028,7 +1031,7 @@ function gather(flow: Flow) {
       title: { en: 'Signalling: PC A sends an offer', ja: 'シグナリング: PC A がオファーを送る' },
       description: {
         en: `PC A puts its candidates, ufrag and password into an SDP offer, and the app’s signalling server (for example over WebSocket) passes it to PC B. That path is not drawn: ICE does not define signalling. The offerer is the controlling agent. This page sends the candidates only after gathering them all; Trickle ICE would send each one as soon as it is found. ${offerLines.join(' | ')}`,
-        ja: `PC A は候補と ufrag とパスワードを SDP のオファーに入れ、アプリケーションのシグナリングのサーバー（たとえば WebSocket）が PC B に渡す。この通り道は描かない。ICE はシグナリングを決めていない。オファーを出す側が controlling（制御する側）。このページでは、候補を集め終えてから送る。Trickle ICE なら、見つけた候補からすぐに送る。${offerLines.join(' | ')}`,
+        ja: `PC A は候補と ufrag とパスワードを SDP のオファーに入れ、アプリケーションのシグナリングのサーバー（たとえば WebSocket）が PC B に渡します。この通り道は描いていません（ICE はシグナリングを決めていません）。オファーを出す側が controlling（制御する側）です。このページでは、候補を集め終えてから送ります。Trickle ICE なら、見つけた候補からすぐに送ります。${offerLines.join(' | ')}`,
       },
     },
     () => {
@@ -1052,7 +1055,7 @@ function gather(flow: Flow) {
       title: { en: 'PC B asks the STUN server too', ja: 'PC B も STUN のサーバーに聞く' },
       description: {
         en: 'After receiving the offer, PC B gathers its own candidates. It sends a Binding Request to the same server; NAT B creates a mapping to 192.0.2.77:60001. On this page PC B does not use TURN.',
-        ja: 'オファーを受け取った PC B は、自分の候補を集める。同じサーバーに Binding Request を送り、NAT B は 192.0.2.77:60001 への対応を作る。このページでは、PC B は TURN を使わない。',
+        ja: 'オファーを受け取った PC B は、自分の候補を集めます。同じサーバーに Binding Request を送り、NAT B は 192.0.2.77:60001 への対応を作ります。このページでは、PC B は TURN を使いません。',
       },
     },
     () => {
@@ -1066,7 +1069,7 @@ function gather(flow: Flow) {
       title: { en: 'PC B learns its public address', ja: 'PC B が自分のグローバルアドレスを知る' },
       description: {
         en: 'The server answers with XOR-MAPPED-ADDRESS 192.0.2.77:60001, and PC B has a server-reflexive candidate.',
-        ja: 'サーバーは XOR-MAPPED-ADDRESS 192.0.2.77:60001 で答え、PC B は server reflexive の候補を持つ。',
+        ja: 'サーバーは XOR-MAPPED-ADDRESS 192.0.2.77:60001 で答え、PC B は server reflexive の候補を持ちます。',
       },
     },
     () => {
@@ -1108,7 +1111,7 @@ function gather(flow: Flow) {
       },
       description: {
         en: `PC B sends its answer the same way. Each side pairs its candidates with the other side’s and sorts the pairs by priority: 2^32 × MIN(G, D) + 2 × MAX(G, D) + (G > D ? 1 : 0), where G is the controlling side’s candidate priority. Server-reflexive candidates are checked from their base (the host candidate), so they are not paired separately. ${answerLines.join(' | ')}`,
-        ja: `PC B も同じようにアンサーを送る。どちらの側も、自分の候補と相手の候補を組にし、優先度の順に並べる。優先度は 2^32 × MIN(G, D) + 2 × MAX(G, D) + (G > D ? 1 : 0) で、G は controlling の側の候補の優先度。server reflexive の候補は基底（ホスト候補）から送るので、別の組にはしない。${answerLines.join(' | ')}`,
+        ja: `PC B も同じようにアンサーを送ります。どちらの側も、自分の候補と相手の候補を組にし、優先度の順に並べます。優先度は 2^32 × MIN(G, D) + 2 × MAX(G, D) + (G > D ? 1 : 0) で、G は controlling の側の候補の優先度です。server reflexive の候補は基底（ホスト候補）から送るので、別の組にはしません。${answerLines.join(' | ')}`,
       },
     },
     () => {
@@ -1150,7 +1153,7 @@ function gather(flow: Flow) {
       title: { en: 'A TURN permission for PC B', ja: 'PC B のための TURN の許可' },
       description: {
         en: 'Now that it knows PC B’s addresses, PC A asks the server to accept packets from them at the relayed address. One CreatePermission can carry several XOR-PEER-ADDRESS attributes. A permission is for an IP address only (the port is ignored) and lasts 300 seconds.',
-        ja: 'PC B のアドレスがわかったので、PC A は、中継のアドレスでそこからのパケットを受け付けるようサーバーに頼む。1 つの CreatePermission に XOR-PEER-ADDRESS をいくつも入れられる。許可は IP アドレスだけに対するもの（ポートは見ない）で、300 秒続く。',
+        ja: 'PC B のアドレスがわかったので、PC A は、中継のアドレスでそこからのパケットを受け付けるようサーバーに頼みます。1 つの CreatePermission に XOR-PEER-ADDRESS をいくつも入れられます。許可は IP アドレスだけに対するもの（ポートは見ません）で、300 秒続きます。',
       },
     },
     () => {
@@ -1165,7 +1168,7 @@ function gather(flow: Flow) {
             xorAttribute('XOR-PEER-ADDRESS', '10.0.0.20', 0),
             xorAttribute('XOR-PEER-ADDRESS', '192.0.2.77', 0, {
               en: 'Only the IP address counts; the port (here 0) is ignored',
-              ja: '意味があるのは IP アドレスだけ。ポート（ここでは 0）は見ない',
+              ja: '意味があるのは IP アドレスだけです。ポート（ここでは 0）は見ません。',
             }),
             ...CREDENTIALS,
           ],
@@ -1217,7 +1220,7 @@ function direct(flow: Flow) {
       },
       description: {
         en: 'PC A sends a connectivity check (a Binding Request with ICE attributes) from its host address to PC B’s server-reflexive address. NAT A creates a mapping for this destination with the same external port. NAT B has never sent anything to 203.0.113.5:40001, so its filter drops the packet. (The host-to-host check, not drawn, fails too: private addresses are not routed on the Internet.)',
-        ja: 'PC A は、ホストのアドレスから PC B の server reflexive のアドレスへ接続性チェック（ICE の属性を付けた Binding Request）を送る。NAT A はこの宛先への対応を、同じ外側のポートで作る。NAT B は 203.0.113.5:40001 に何も送ったことがないので、フィルターがパケットを捨てる（ホストどうしのチェックも失敗する。描いていないが、プライベートアドレスはインターネットで経路が広告されない）。',
+        ja: 'PC A は、ホストのアドレスから PC B の server reflexive のアドレスへ接続性チェック（ICE の属性を付けた Binding Request）を送ります。NAT A はこの宛先への対応を、同じ外側のポートで作ります。NAT B は 203.0.113.5:40001 に何も送ったことがないので、フィルターがパケットを捨てます（ホストどうしのチェックも失敗します。描いていませんが、プライベートアドレスはインターネットで経路が広告されません）。',
       },
     },
     () => {
@@ -1243,7 +1246,7 @@ function direct(flow: Flow) {
       title: { en: 'PC B’s check gets through', ja: 'PC B のチェックは通る' },
       description: {
         en: 'PC B sends its own check to 203.0.113.5:40001. NAT B keeps the same external port 60001 (endpoint-independent mapping). NAT A lets it in, because PC A has just sent to 192.0.2.77:60001: that outgoing check opened the way. This is hole punching, and it only works because both sides send.',
-        ja: 'PC B も 203.0.113.5:40001 へチェックを送る。NAT B は同じ外側のポート 60001 を使う（宛先によらない対応づけ）。NAT A はこれを通す。PC A がちょうど 192.0.2.77:60001 に送ったから。その外向きのチェックが道を開けた。これがホールパンチングで、両側が送るから通る。',
+        ja: 'PC B も 203.0.113.5:40001 へチェックを送ります。NAT B は同じ外側のポート 60001 を使います（宛先によらない対応づけ）。NAT A はこれを通します。PC A がちょうど 192.0.2.77:60001 に送ったため、その外向きのチェックが道を開けました。これがホールパンチングで、両側が送るから通ります。',
       },
     },
     () => {
@@ -1268,7 +1271,7 @@ function direct(flow: Flow) {
       title: { en: 'PC A answers PC B’s check', ja: 'PC A が PC B のチェックに答える' },
       description: {
         en: 'PC A answers with the source address it saw, 192.0.2.77:60001, and NAT B lets the answer in (PC B sent to 203.0.113.5:40001). PC B’s pair has succeeded. Because PC A received a check on a pair it was still checking, it cancels its own check, puts the pair back to Waiting and schedules a triggered check on it.',
-        ja: 'PC A は見えた送信元のアドレス 192.0.2.77:60001 で答え、NAT B はその応答を通す（PC B が 203.0.113.5:40001 に送ったから）。PC B のペアは成功した。PC A は、まだチェックしている途中のペアでチェックを受け取ったので、自分のチェックを取りやめ、ペアを Waiting に戻して、そのペアでトリガーされたチェックを予定する。',
+        ja: 'PC A は見えた送信元のアドレス 192.0.2.77:60001 で答え、NAT B はその応答を通します（PC B が 203.0.113.5:40001 に送ったためです）。PC B のペアは成功しました。PC A は、まだチェックしている途中のペアでチェックを受け取ったので、自分のチェックを取りやめ、ペアを Waiting に戻して、そのペアでトリガーされたチェックを予定します。',
       },
     },
     () => {
@@ -1313,7 +1316,7 @@ function direct(flow: Flow) {
       },
       description: {
         en: 'PC A checks the same pair again. This time NAT B has a mapping with 203.0.113.5:40001 as its remote, so the check passes.',
-        ja: 'PC A は同じペアをもう一度チェックする。今度は NAT B に 203.0.113.5:40001 を相手とする対応があるので、チェックは通る。',
+        ja: 'PC A は同じペアをもう一度チェックします。今度は NAT B に 203.0.113.5:40001 を相手とする対応があるので、チェックは通ります。',
       },
     },
     () => {
@@ -1339,7 +1342,7 @@ function direct(flow: Flow) {
       title: { en: 'Both directions work', ja: '両方の向きが通る' },
       description: {
         en: 'PC B answers with 203.0.113.5:40001. PC A’s pair has succeeded too. The valid pair is built from the mapped address: PC A’s server-reflexive address with PC B’s.',
-        ja: 'PC B は 203.0.113.5:40001 で答える。PC A のペアも成功した。有効なペアはマップされたアドレスから作るので、PC A と PC B の server reflexive のアドレスの組になる。',
+        ja: 'PC B は 203.0.113.5:40001 で答えます。PC A のペアも成功しました。有効なペアはマップされたアドレスから作るので、PC A と PC B の server reflexive のアドレスの組になります。',
       },
     },
     () => {
@@ -1373,7 +1376,7 @@ function direct(flow: Flow) {
       },
       description: {
         en: 'Only the controlling agent nominates. PC A checks the valid pair once more with USE-CANDIDATE, and when it succeeds both sides select it and stop checking the other pairs. (When to nominate is up to the agent; this page nominates the first valid pair.)',
-        ja: '指名できるのは controlling の側だけ。PC A は USE-CANDIDATE を付けて有効なペアをもう一度チェックし、成功すると両側がそれを選び、ほかのペアのチェックをやめる（いつ指名するかは各実装が決める。このページでは最初の有効なペアを指名する）。',
+        ja: '指名できるのは controlling の側だけです。PC A は USE-CANDIDATE を付けて有効なペアをもう一度チェックし、成功すると両側がそれを選び、ほかのペアのチェックをやめます（いつ指名するかは各実装が決めます。このページでは最初の有効なペアを指名します）。',
       },
     },
     () => {
@@ -1406,7 +1409,7 @@ function direct(flow: Flow) {
       title: { en: 'Media flows directly', ja: 'メディアが直接流れる' },
       description: {
         en: 'Audio and video now go straight between the two NATs, as SRTP. (The DTLS handshake that sets up its keys is not drawn.) While the call lasts, each side keeps sending checks every 4–6 seconds to confirm that the other still wants the traffic (consent freshness).',
-        ja: '音声と映像は、2 つの NAT の間を SRTP で直接流れる（その鍵を決める DTLS のハンドシェイクは描かない）。通話の間、どちらの側も 4〜6 秒ごとにチェックを送り、相手がまだこの通信を望んでいるかを確かめる（consent freshness）。',
+        ja: '音声と映像は、2 つの NAT の間を SRTP で直接流れます（その鍵を決める DTLS のハンドシェイクは描いていません）。通話の間、どちらの側も 4〜6 秒ごとにチェックを送り、相手がまだこの通信を望んでいるかを確かめます（consent freshness）。',
       },
     },
     () => {
@@ -1421,7 +1424,7 @@ function direct(flow: Flow) {
       title: { en: 'The unused relay is released', ja: '使わない中継を返す' },
       description: {
         en: 'Three seconds after ICE has completed, PC A frees the candidates it does not use. For the relay it sends Refresh with LIFETIME 0, which deletes the allocation together with its permissions.',
-        ja: 'ICE が完了してから 3 秒後、PC A は使わない候補を放す。中継には LIFETIME 0 の Refresh を送り、割り当てを許可ごと消す。',
+        ja: 'ICE が完了してから 3 秒後、PC A は使わない候補を放します。中継には LIFETIME 0 の Refresh を送り、割り当てを許可ごと消します。',
       },
     },
     () => {
@@ -1470,7 +1473,7 @@ function relayed(flow: Flow, permissionExpires: boolean) {
         title: { en: 'PC A’s direct checks cannot leave', ja: 'PC A の直接のチェックは出られない' },
         description: {
           en: 'PC A tries its host-to-server-reflexive pair over UDP, and its own network drops it. Only the relayed candidate can work.',
-          ja: 'PC A はホストから server reflexive へのペアを UDP で試すが、自分の網が捨てる。使えるのは relay の候補だけ。',
+          ja: 'PC A はホストから server reflexive へのペアを UDP で試しますが、自分の網が捨てます。使えるのは relay の候補だけです。',
         },
       },
       () => {
@@ -1500,7 +1503,7 @@ function relayed(flow: Flow, permissionExpires: boolean) {
         },
         description: {
           en: 'As in the normal case, PC A’s check to 192.0.2.77:60001 is dropped: NAT B’s port 60001 has only ever sent to the STUN server. (The host-to-host check, not drawn, fails too.)',
-          ja: 'ふつうの場合と同じく、192.0.2.77:60001 への PC A のチェックは捨てられる。NAT B の 60001 番は、STUN のサーバーにしか送ったことがない（ホストどうしのチェックも失敗する。描いていない）。',
+          ja: 'ふつうの場合と同じく、192.0.2.77:60001 への PC A のチェックは捨てられます。NAT B の 60001 番は、STUN のサーバーにしか送ったことがありません（ホストどうしのチェックも失敗します。描いていません）。',
         },
       },
       () => {
@@ -1529,7 +1532,7 @@ function relayed(flow: Flow, permissionExpires: boolean) {
         },
         description: {
           en: 'PC B sends its check to 203.0.113.5:40001, but NAT B picks a new external port, 60002, for this new destination. NAT A only expects packets from 192.0.2.77:60001, so it drops this one. The two sides can never agree on a port: hole punching fails in both directions.',
-          ja: 'PC B は 203.0.113.5:40001 へチェックを送るが、NAT B はこの新しい宛先に新しい外側のポート 60002 を選ぶ。NAT A が待っているのは 192.0.2.77:60001 からのパケットだけなので、これを捨てる。両側がポートで合意できないので、どちらの向きでもホールパンチングは失敗する。',
+          ja: 'PC B は 203.0.113.5:40001 へチェックを送りますが、NAT B はこの新しい宛先に新しい外側のポート 60002 を選びます。NAT A が待っているのは 192.0.2.77:60001 からのパケットだけなので、これを捨てます。両側がポートで合意できないので、どちらの向きでもホールパンチングは失敗します。',
         },
       },
       () => {
@@ -1562,11 +1565,11 @@ function relayed(flow: Flow, permissionExpires: boolean) {
       description: symmetric
         ? {
             en: 'PC B checks its pair with PC A’s relayed address. NAT B opens yet another port, 60003. The server has a permission for 192.0.2.77, and permissions compare only the IP address, so it relays the check to PC A inside a Data indication. PC A has never heard of 192.0.2.77:60003, so it adds it as a peer-reflexive remote candidate.',
-            ja: 'PC B は、PC A の中継のアドレスとのペアをチェックする。NAT B はさらに別のポート 60003 を開ける。サーバーには 192.0.2.77 の許可があり、許可は IP アドレスだけを比べるので、チェックを Data の通知に入れて PC A に中継する。PC A は 192.0.2.77:60003 を知らなかったので、peer reflexive の相手の候補として加える。',
+            ja: 'PC B は、PC A の中継のアドレスとのペアをチェックします。NAT B はさらに別のポート 60003 を開けます。サーバーには 192.0.2.77 の許可があり、許可は IP アドレスだけを比べるので、チェックを Data の通知に入れて PC A に中継します。PC A は 192.0.2.77:60003 を知らなかったので、peer reflexive の相手の候補として加えます。',
           }
         : {
             en: `PC B checks its pair with PC A’s relayed address. NAT B reuses port 60001 (endpoint-independent mapping). The server has a permission for 192.0.2.77, so it relays the check to PC A inside a Data indication${tls ? ', over the TLS connection' : ''}. The source is PC B’s known server-reflexive address, so no new candidate appears.`,
-            ja: `PC B は、PC A の中継のアドレスとのペアをチェックする。NAT B は 60001 番を使い回す（宛先によらない対応づけ）。サーバーには 192.0.2.77 の許可があるので、チェックを Data の通知に入れて${tls ? ' TLS の接続で' : ''} PC A に中継する。送信元は、すでに知っている PC B の server reflexive のアドレスなので、新しい候補は現れない。`,
+            ja: `PC B は、PC A の中継のアドレスとのペアをチェックします。NAT B は 60001 番を使い回します（宛先によらない対応づけ）。サーバーには 192.0.2.77 の許可があるので、チェックを Data の通知に入れて${tls ? ' TLS の接続で' : ''} PC A に中継します。送信元は、すでに知っている PC B の server reflexive のアドレスなので、新しい候補は現れません。`,
           },
     },
     () => {
@@ -1623,11 +1626,11 @@ function relayed(flow: Flow, permissionExpires: boolean) {
       description: symmetric
         ? {
             en: 'PC A answers inside a Send indication. The server sends the answer from 198.51.100.3:55000, and NAT B lets it in, because port 60003 was opened towards exactly that address. The answer tells PC B its address as seen from the relay, 192.0.2.77:60003, which PC B adds as a peer-reflexive local candidate.',
-            ja: 'PC A は Send の通知に応答を入れる。サーバーは 198.51.100.3:55000 から応答を送り、NAT B はそれを通す。60003 番は、ちょうどそのアドレスに向けて開けたものだから。応答は、中継から見た PC B のアドレス 192.0.2.77:60003 を知らせ、PC B はそれを peer reflexive の自分の候補として加える。',
+            ja: 'PC A は Send の通知に応答を入れます。サーバーは 198.51.100.3:55000 から応答を送り、NAT B はそれを通します。60003 番は、ちょうどそのアドレスに向けて開けたものだからです。応答は、中継から見た PC B のアドレス 192.0.2.77:60003 を知らせ、PC B はそれを peer reflexive の自分の候補として加えます。',
           }
         : {
             en: 'PC A answers inside a Send indication. The server sends the answer from 198.51.100.3:55000, and NAT B lets it in, because PC B has just sent to that address. PC B’s pair with the relayed candidate has succeeded.',
-            ja: 'PC A は Send の通知に応答を入れる。サーバーは 198.51.100.3:55000 から応答を送り、NAT B はそれを通す。PC B がちょうどそのアドレスに送ったから。PC B の、relay の候補とのペアは成功した。',
+            ja: 'PC A は Send の通知に応答を入れます。サーバーは 198.51.100.3:55000 から応答を送り、NAT B はそれを通します。PC B がちょうどそのアドレスに送ったためです。PC B の、relay の候補とのペアは成功しました。',
           },
     },
     () => {
@@ -1699,7 +1702,7 @@ function relayed(flow: Flow, permissionExpires: boolean) {
       title: { en: 'PC A checks the relayed pair', ja: 'PC A が中継のペアをチェックする' },
       description: {
         en: `The check PC A received creates a triggered check on the pair (relayed, ${peerAtRelay})${symmetric ? ', which is added to the checklist in priority order' : ''}. PC A sends it through the server inside a Send indication.`,
-        ja: `PC A が受け取ったチェックから、ペア（relay、${peerAtRelay}）のトリガーされたチェックが生まれる${symmetric ? '（優先度の順にチェックリストに加える）' : ''}。PC A はそれを Send の通知に入れて、サーバーを通して送る。`,
+        ja: `PC A が受け取ったチェックから、ペア（relay、${peerAtRelay}）のトリガーされたチェックが生まれます${symmetric ? '（優先度の順にチェックリストに加えます）' : ''}。PC A はそれを Send の通知に入れて、サーバーを通して送ります。`,
       },
     },
     () => {
@@ -1731,7 +1734,7 @@ function relayed(flow: Flow, permissionExpires: boolean) {
       title: { en: 'The relayed pair works', ja: '中継のペアが通る' },
       description: {
         en: 'PC B answers, and the server relays the answer to PC A in a Data indication. The mapped address in it is 198.51.100.3:55000, PC A’s relayed candidate, so PC A has a valid pair.',
-        ja: 'PC B が応答し、サーバーはそれを Data の通知で PC A に中継する。中のマップされたアドレスは PC A の relay の候補 198.51.100.3:55000 なので、PC A は有効なペアを持つ。',
+        ja: 'PC B が応答し、サーバーはそれを Data の通知で PC A に中継します。中のマップされたアドレスは PC A の relay の候補 198.51.100.3:55000 なので、PC A は有効なペアを持ちます。',
       },
     },
     () => {
@@ -1762,7 +1765,7 @@ function relayed(flow: Flow, permissionExpires: boolean) {
       title: { en: 'PC A nominates the relayed pair', ja: 'PC A が中継のペアを指名する' },
       description: {
         en: 'PC A nominates the relayed pair with USE-CANDIDATE, through the server. Both sides select it and remove the other pairs, including the direct ones that never succeeded.',
-        ja: 'PC A はサーバーを通して、USE-CANDIDATE で中継のペアを指名する。両側がそれを選び、成功しなかった直接のペアも含めて、ほかのペアを除く。',
+        ja: 'PC A はサーバーを通して、USE-CANDIDATE で中継のペアを指名します。両側がそれを選び、成功しなかった直接のペアも含めて、ほかのペアを除きます。',
       },
     },
     () => {
@@ -1833,7 +1836,7 @@ function relayed(flow: Flow, permissionExpires: boolean) {
           { name: 'CHANNEL-NUMBER', value: '0x4000', length: 4, highlight: true },
           xorAttribute('XOR-PEER-ADDRESS', ip, port, {
             en: 'A channel is bound to the peer’s full transport address, IP and port',
-            ja: 'チャネルは、相手のトランスポートアドレス（IP とポート）全体に結びつける',
+            ja: 'チャネルは、相手のトランスポートアドレス（IP とポート）全体に結びつけます。',
           }),
           ...CREDENTIALS,
         ],
@@ -1858,7 +1861,7 @@ function relayed(flow: Flow, permissionExpires: boolean) {
       title: { en: 'A channel for cheaper relaying', ja: '安く中継するためのチャネル' },
       description: {
         en: `Every Send or Data indication adds 36 bytes of STUN around each media packet. PC A binds channel 0x4000 to ${peerAtRelay}, after which each packet needs only a 4-byte header. Binding a channel also refreshes the permission for that IP address. A channel lasts 600 seconds.`,
-        ja: `Send や Data の通知は、メディアのパケットごとに STUN の 36 バイトを加える。PC A はチャネル 0x4000 を ${peerAtRelay} に結びつけ、その後はパケットごとに 4 バイトのヘッダーで済む。チャネルを結びつけると、その IP アドレスの許可も更新される。チャネルは 600 秒続く。`,
+        ja: `Send や Data の通知は、メディアのパケットごとに STUN の 36 バイトを加えます。PC A はチャネル 0x4000 を ${peerAtRelay} に結びつけ、その後はパケットごとに 4 バイトのヘッダーで済みます。チャネルを結びつけると、その IP アドレスの許可も更新されます。チャネルは 600 秒続きます。`,
       },
     },
     () => {
@@ -1878,7 +1881,7 @@ function relayed(flow: Flow, permissionExpires: boolean) {
       highlight: true,
       description: {
         en: 'Channel number (2 bytes) and length (2 bytes). Not a STUN message: no magic cookie, no transaction ID',
-        ja: 'チャネル番号（2 バイト）と長さ（2 バイト）。STUN のメッセージではないので、マジッククッキーもトランザクション ID もない',
+        ja: 'チャネル番号（2 バイト）と長さ（2 バイト）です。STUN のメッセージではないので、マジッククッキーもトランザクション ID もありません。',
       },
     },
     { name: 'Payload', value: `SRTP (${String(srtpBytes)} bytes)` },
@@ -1889,7 +1892,7 @@ function relayed(flow: Flow, permissionExpires: boolean) {
             value: `${String(paddedSize(4 + srtpBytes) - (4 + srtpBytes))} bytes (to ${String(paddedSize(4 + srtpBytes))})`,
             description: {
               en: 'Over TCP and TLS, ChannelData is padded to a multiple of 4 bytes',
-              ja: 'TCP・TLS の上では、ChannelData を 4 バイトの倍数に詰める',
+              ja: 'TCP・TLS の上では、ChannelData を 4 バイトの倍数に詰めます。',
             },
           },
         ]
@@ -1902,7 +1905,7 @@ function relayed(flow: Flow, permissionExpires: boolean) {
       title: { en: 'Media through the relay', ja: '中継を通るメディア' },
       description: {
         en: `PC A sends media to the server as ChannelData${tls ? ' over TLS' : ''}; the server sends it on as plain UDP from 198.51.100.3:55000. In the other direction, the server wraps what PC B sends into ChannelData for PC A. Everything passes through the server, which costs its bandwidth.`,
-        ja: `PC A は${tls ? ' TLS の上で' : ''}メディアを ChannelData でサーバーに送り、サーバーは 198.51.100.3:55000 からふつうの UDP で送り出す。逆の向きでは、サーバーは PC B から来たものを ChannelData に包んで PC A に送る。すべてがサーバーを通るので、サーバーの帯域を使う。`,
+        ja: `PC A は${tls ? ' TLS の上で' : ''}メディアを ChannelData でサーバーに送り、サーバーは 198.51.100.3:55000 からふつうの UDP で送り出します。逆の向きでは、サーバーは PC B から来たものを ChannelData に包んで PC A に送ります。すべてがサーバーを通るので、サーバーの帯域を使います。`,
       },
     },
     () => {
@@ -1937,11 +1940,11 @@ function relayed(flow: Flow, permissionExpires: boolean) {
       description: permissionExpires
         ? {
             en: 'Four minutes have passed. The permissions have only 60 seconds left, and PC A does not refresh them. (Sending data does not refresh anything.)',
-            ja: '4 分たった。許可の残りは 60 秒だけだが、PC A は更新しない（データを送っても、何も更新されない）。',
+            ja: '4 分たちました。許可の残りは 60 秒だけですが、PC A は更新しません（データを送っても、何も更新されません）。',
           }
         : {
             en: 'Four minutes have passed. The permission would expire after 300 seconds and sending data does not refresh it, so PC A binds the channel again, which refreshes both the channel and the permission for 192.0.2.77.',
-            ja: '4 分たった。許可は 300 秒で切れ、データを送っても更新されないので、PC A はチャネルを結びつけ直す。これでチャネルと、192.0.2.77 の許可の両方が更新される。',
+            ja: '4 分たちました。許可は 300 秒で切れ、データを送っても更新されないので、PC A はチャネルを結びつけ直します。これでチャネルと、192.0.2.77 の許可の両方が更新されます。',
           },
     },
     () => {
@@ -1973,7 +1976,7 @@ function relayed(flow: Flow, permissionExpires: boolean) {
       title: { en: 'Refresh keeps the allocation', ja: 'Refresh で割り当てを保つ' },
       description: {
         en: 'PC A sends Refresh with LIFETIME 600, and the allocation is good for another 600 seconds. Refresh extends only the allocation, not its permissions or channels.',
-        ja: 'PC A は LIFETIME 600 の Refresh を送り、割り当ては 600 秒延びる。Refresh が延ばすのは割り当てだけで、許可やチャネルは延ばさない。',
+        ja: 'PC A は LIFETIME 600 の Refresh を送り、割り当ては 600 秒延びます。Refresh が延ばすのは割り当てだけで、許可やチャネルは延ばしません。',
       },
     },
     () => {
@@ -2012,7 +2015,7 @@ function relayed(flow: Flow, permissionExpires: boolean) {
       title: { en: 'The permission expires', ja: '許可の期限が切れる' },
       description: {
         en: 'Another minute later, 300 seconds after they were last installed or refreshed (by CreatePermission, then ChannelBind), the permissions expire. The allocation and the channel are still there; only the permissions for PC B’s addresses are gone.',
-        ja: 'さらに 1 分後、最後に作られるか更新されてから（CreatePermission、続いて ChannelBind）300 秒たって、許可の期限が切れる。割り当てもチャネルも残っているが、PC B のアドレスの許可だけがない。',
+        ja: 'さらに 1 分後、最後に作られるか更新されてから（CreatePermission、続いて ChannelBind）300 秒たって、許可の期限が切れます。割り当てもチャネルも残っていますが、PC B のアドレスの許可だけがありません。',
       },
     },
     () => {
@@ -2031,7 +2034,7 @@ function relayed(flow: Flow, permissionExpires: boolean) {
       title: { en: 'PC B’s media is dropped', ja: 'PC B のメディアが捨てられる' },
       description: {
         en: 'PC B keeps sending media to the relayed address, and the server silently discards it: there is no permission for 192.0.2.77. Without anything coming back, consent expires after 30 seconds and the call breaks. Permissions must be refreshed more often than channels and allocations.',
-        ja: 'PC B は中継のアドレスにメディアを送り続けるが、サーバーは黙って捨てる。192.0.2.77 の許可がないから。何も返らないので、30 秒で consent が切れ、通話は途切れる。許可は、チャネルや割り当てより頻繁に更新しなければならない。',
+        ja: 'PC B は中継のアドレスにメディアを送り続けますが、サーバーは黙って捨てます。192.0.2.77 の許可がないためです。何も返らないので、30 秒で consent が切れ、通話は途切れます。許可は、チャネルや割り当てより頻繁に更新しなければなりません。',
       },
     },
     () => {
@@ -2092,7 +2095,7 @@ export const natTraversalScenario: Scenario<NatTraversalOptions> = {
       },
       description: {
         en: 'Has an effect only when the data goes through the TURN server.',
-        ja: 'データが TURN のサーバーを通るときだけ影響する。',
+        ja: 'データが TURN のサーバーを通るときだけ影響します。',
       },
       defaultValue: false,
     },

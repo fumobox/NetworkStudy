@@ -8,7 +8,7 @@ export const dnsResolutionQuiz: Quiz = {
       id: 'stub-asks',
       prompt: {
         en: 'Where does the stub resolver in your PC send its query?',
-        ja: 'PC のスタブリゾルバーは、問い合わせをどこに送る？',
+        ja: 'PC のスタブリゾルバーは、問い合わせをどこに送りますか？',
       },
       choices: [
         {
@@ -22,14 +22,14 @@ export const dnsResolutionQuiz: Quiz = {
       answerId: 'resolver',
       explanation: {
         en: 'The stub resolver sends a recursive query (RD set) to the resolver it is configured to use, and lets that resolver do the rest of the work.',
-        ja: 'スタブリゾルバーは、設定されているリゾルバーに再帰問い合わせ（RD あり）を送り、残りの仕事はそのリゾルバーに任せる。',
+        ja: 'スタブリゾルバーは、設定されているリゾルバーに再帰問い合わせ（RD あり）を送り、残りの仕事はそのリゾルバーに任せます。',
       },
     },
     {
       id: 'root-reply',
       prompt: {
         en: 'What does a root server return when asked for www.example.com?',
-        ja: 'www.example.com を聞かれたルートサーバーは何を返す？',
+        ja: 'www.example.com を聞かれたルートサーバーは何を返しますか？',
       },
       choices: [
         {
@@ -55,14 +55,14 @@ export const dnsResolutionQuiz: Quiz = {
       answerId: 'referral',
       explanation: {
         en: 'The root does not know the address, but it knows who is responsible for com. It returns NS records for com. (with their addresses in the Additional section), and the resolver asks there next.',
-        ja: 'ルートはアドレスを知らないが、com. の担当は知っている。com. の NS レコード（と、Additional セクションにそのアドレス）を返し、リゾルバーは次にそこへ聞く。',
+        ja: 'ルートはアドレスを知りませんが、com. の担当は知っています。com. の NS レコード（と、Additional セクションにそのアドレス）を返し、リゾルバーは次にそこへ聞きます。',
       },
     },
     {
       id: 'why-glue',
       prompt: {
         en: 'The .com referral includes the address of ns1.example.com (glue). Why is it needed?',
-        ja: '.com の委任には ns1.example.com のアドレス（glue）が入っている。なぜ必要？',
+        ja: '.com の委任には ns1.example.com のアドレス（glue）が入っています。なぜ必要ですか？',
       },
       choices: [
         {
@@ -88,21 +88,21 @@ export const dnsResolutionQuiz: Quiz = {
       answerId: 'circular',
       explanation: {
         en: 'To find the address of ns1.example.com you would have to ask the example.com servers, which is the very thing you are trying to reach. The glue in the referral breaks that loop.',
-        ja: 'ns1.example.com のアドレスを知るには example.com のサーバーに聞く必要があるが、それこそがたどり着こうとしているサーバー。委任に入っている glue が、この堂々巡りを断ち切る。',
+        ja: 'ns1.example.com のアドレスを知るには example.com のサーバーに聞く必要がありますが、それこそがたどり着こうとしているサーバーです。委任に入っている glue が、この堂々巡りを断ち切ります。',
       },
     },
     {
       id: 'aa-flag',
       prompt: {
         en: 'What does the AA flag in a response mean?',
-        ja: '応答の AA フラグは何を意味する？',
+        ja: '応答の AA フラグは何を意味しますか？',
       },
       choices: [
         { id: 'cache', text: { en: 'It comes from a cache', ja: 'キャッシュからの答え' } },
-        { id: 'recursion', text: { en: 'Recursion is available', ja: '再帰が使える' } },
+        { id: 'recursion', text: { en: 'Recursion is available', ja: '再帰が使えます' } },
         {
           id: 'encrypted',
-          text: { en: 'The response is encrypted', ja: '応答が暗号化されている' },
+          text: { en: 'The response is encrypted', ja: '応答が暗号化されています' },
         },
         {
           id: 'authoritative',
@@ -115,14 +115,14 @@ export const dnsResolutionQuiz: Quiz = {
       answerId: 'authoritative',
       explanation: {
         en: 'AA (authoritative answer) is set by the server responsible for the zone. An answer from a resolver’s cache does not have it, and RA is the flag that means recursion is available.',
-        ja: 'AA（authoritative answer）は、ゾーンを担当するサーバーが付ける。リゾルバーのキャッシュからの答えには付かない。再帰が使えることを示すのは RA フラグ。',
+        ja: 'AA（authoritative answer）は、ゾーンを担当するサーバーが付けます。リゾルバーのキャッシュからの答えには付きません。再帰が使えることを示すのは RA フラグです。',
       },
     },
     {
       id: 'negative-cache',
       prompt: {
         en: 'After getting NXDOMAIN, why does the resolver not ask again right away?',
-        ja: 'NXDOMAIN を受け取ったリゾルバーが、すぐには同じ問い合わせをしないのはなぜ？',
+        ja: 'NXDOMAIN を受け取ったリゾルバーが、すぐには同じ問い合わせをしないのはなぜですか？',
       },
       choices: [
         {
@@ -142,7 +142,7 @@ export const dnsResolutionQuiz: Quiz = {
       answerId: 'negative-cache',
       explanation: {
         en: 'The NXDOMAIN response carries the zone’s SOA record. The resolver remembers the negative answer for min(SOA TTL, SOA MINIMUM) seconds (RFC 2308).',
-        ja: 'NXDOMAIN の応答にはゾーンの SOA レコードが入っている。リゾルバーは否定応答を min(SOA の TTL, SOA の MINIMUM) 秒のあいだ覚えておく（RFC 2308）。',
+        ja: 'NXDOMAIN の応答にはゾーンの SOA レコードが入っています。リゾルバーは否定応答を min(SOA の TTL, SOA の MINIMUM) 秒のあいだ覚えておきます（RFC 2308）。',
       },
     },
   ],

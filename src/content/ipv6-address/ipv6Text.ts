@@ -7,16 +7,16 @@ export const IPV6_TEXT = {
   address: { en: 'IPv6 address', ja: 'IPv6 アドレス' },
   addressHint: {
     en: 'Eight groups of up to four hex digits, separated by colons. One run of zero groups may be written as ::.',
-    ja: '4 桁までの 16 進数を 8 つ、コロンで区切る。0 のグループの続きを 1 か所だけ :: と書ける。',
+    ja: '4 桁までの 16 進数を 8 つ、コロンで区切ります。0 のグループの続きを 1 か所だけ :: と書けます。',
   },
   addressInvalid: {
     en: 'Not a valid IPv6 address. The results below are for the last valid address.',
-    ja: 'IPv6 アドレスの形になっていない。下の結果は、最後に入力した正しいアドレスのもの。',
+    ja: 'IPv6 アドレスの形になっていません。下の結果は、最後に入力した正しいアドレスのものです。',
   },
   prefix: { en: 'Prefix length', ja: 'プレフィックス長' },
   prefixHint: {
     en: 'How many bits from the left are the prefix (0 to 128). Most LANs use /64.',
-    ja: '左から何ビットがプレフィックスか（0〜128）。ほとんどの LAN は /64 を使う。',
+    ja: '左から何ビットがプレフィックスか（0〜128）です。ほとんどの LAN は /64 を使います。',
   },
   examples: { en: 'Try these addresses', ja: '試すアドレス' },
   results: { en: 'Results', ja: '結果' },
@@ -43,15 +43,15 @@ export const IPV6_TEXT = {
   },
   canonicalNote: {
     en: 'Lower case, no leading zeros, :: for the longest run of two or more zero groups (the first one if there is a tie).',
-    ja: '小文字で、先頭の 0 を省き、2 つ以上続く 0 のグループのうちいちばん長いところ（同じ長さなら最初）を :: にする。',
+    ja: '小文字で、先頭の 0 を省き、2 つ以上続く 0 のグループのうちいちばん長いところ（同じ長さなら最初）を :: にします。',
   },
   solicitedNodeNote: {
     en: 'ff02::1:ff and the last 24 bits of the address. Neighbor Discovery sends its questions to this address instead of broadcasting.',
-    ja: 'ff02::1:ff と、アドレスの下位 24 ビット。近隣探索は、ブロードキャストの代わりにこのアドレスに尋ねる。',
+    ja: 'ff02::1:ff と、アドレスの下位 24 ビットです。近隣探索は、ブロードキャストの代わりにこのアドレスに尋ねます。',
   },
   eui64Yes: (mac: string): LocalizedText => ({
     en: `Yes: ff:fe in the middle, from MAC address ${mac}`,
-    ja: `はい。中央に ff:fe があり、MAC アドレス ${mac} から作られている`,
+    ja: `はい。中央に ff:fe があり、MAC アドレス ${mac} から作られています。`,
   }),
   eui64No: {
     en: 'No (random or manually chosen)',
@@ -71,39 +71,39 @@ export const IPV6_TEXT = {
   kindNotes: {
     unspecified: {
       en: 'Means “no address yet”, for example as the source during duplicate address detection.',
-      ja: '「まだアドレスがない」という意味。重複アドレス検出のときの送信元などに使う。',
+      ja: '「まだアドレスがない」という意味です。重複アドレス検出のときの送信元などに使います。',
     },
     loopback: {
       en: 'The device itself, like 127.0.0.1 in IPv4.',
-      ja: '自分自身。IPv4 の 127.0.0.1 にあたる。',
+      ja: '自分自身です。IPv4 の 127.0.0.1 にあたります。',
     },
     ipv4Mapped: {
       en: 'An IPv4 address written as IPv6, used inside programs that handle both.',
-      ja: 'IPv4 のアドレスを IPv6 の形で表したもの。両方を扱うプログラムの中で使う。',
+      ja: 'IPv4 のアドレスを IPv6 の形で表したものです。両方を扱うプログラムの中で使います。',
     },
     multicast: {
       en: 'A group address: every device that joined the group receives the packet.',
-      ja: 'グループのアドレス。グループに入った機器がみなパケットを受け取る。',
+      ja: 'グループのアドレスです。グループに入った機器がみなパケットを受け取ります。',
     },
     linkLocal: {
       en: 'Valid only on one link (one LAN). Every IPv6 interface has one; routers never forward it.',
-      ja: '1 つのリンク（1 つの LAN）の中だけで使える。IPv6 のどのインターフェースにもあり、ルーターは転送しない。',
+      ja: '1 つのリンク（1 つの LAN）の中だけで使えます。IPv6 のどのインターフェースにもあり、ルーターは転送しません。',
     },
     uniqueLocal: {
       en: 'For use inside an organization, like the private addresses of IPv4.',
-      ja: '組織の中で使うアドレス。IPv4 のプライベートアドレスにあたる。',
+      ja: '組織の中で使うアドレスです。IPv4 のプライベートアドレスにあたります。',
     },
     documentation: {
       en: 'Reserved for examples in books and manuals (2001:db8::/32, 3fff::/20); never used on the Internet.',
-      ja: '本やマニュアルの例のために予約されたアドレス（2001:db8::/32、3fff::/20）。インターネットでは使わない。',
+      ja: '本やマニュアルの例のために予約されたアドレスです（2001:db8::/32、3fff::/20）。インターネットでは使いません。',
     },
     globalUnicast: {
       en: 'A public address, reachable across the Internet.',
-      ja: 'インターネットで通じる公開のアドレス。',
+      ja: 'インターネットで通じる公開のアドレスです。',
     },
     reserved: {
       en: 'Not assigned for normal use, or no longer used (such as the old site-local fec0::/10).',
-      ja: 'ふつうの用途に割り当てられていないか、もう使われていないアドレス（古いサイトローカルの fec0::/10 など）。',
+      ja: 'ふつうの用途に割り当てられていないか、もう使われていないアドレスです（古いサイトローカルの fec0::/10 など）。',
     },
   } satisfies Record<AddressKind, LocalizedText>,
   scopes: {
@@ -140,18 +140,18 @@ export const IPV6_TEXT = {
   },
   binaryLead: (prefix: number): LocalizedText => ({
     en: `The first ${String(prefix)} bits (bold and underlined) are the prefix; the rest is the interface ID.`,
-    ja: `先頭の ${String(prefix)} ビット（太字と下線）がプレフィックスで、残りがインターフェース ID。`,
+    ja: `先頭の ${String(prefix)} ビット（太字と下線）がプレフィックスで、残りがインターフェース ID です。`,
   }),
   mac: {
     title: { en: 'From a MAC address (EUI-64)', ja: 'MAC アドレスから（EUI-64）' },
     lead: {
       en: 'An interface ID can be made from a 48-bit MAC address: insert ff:fe in the middle and flip the U/L bit (the second lowest bit of the first byte).',
-      ja: '48 ビットの MAC アドレスからインターフェース ID を作れる。中央に ff:fe を挟み、U/L ビット（最初のバイトの下から 2 ビット目）を反転する。',
+      ja: '48 ビットの MAC アドレスからインターフェース ID を作れます。中央に ff:fe を挟み、U/L ビット（最初のバイトの下から 2 ビット目）を反転します。',
     },
     input: { en: 'MAC address', ja: 'MAC アドレス' },
     invalid: {
       en: 'Not a valid MAC address (six bytes such as 00:00:5e:00:53:0a).',
-      ja: 'MAC アドレスの形になっていない（00:00:5e:00:53:0a のような 6 バイト）。',
+      ja: 'MAC アドレスの形になっていません（00:00:5e:00:53:0a のような 6 バイトです）。',
     },
     firstByte: { en: 'First byte', ja: '最初のバイト' },
     flipped: { en: 'After flipping the U/L bit', ja: 'U/L ビットを反転した後' },
@@ -159,7 +159,7 @@ export const IPV6_TEXT = {
     linkLocal: { en: 'Link-local address', ja: 'リンクローカルアドレス' },
     note: {
       en: 'Many operating systems now use a random interface ID instead (RFC 7217, RFC 8981), so that the MAC address cannot be read from the IPv6 address.',
-      ja: '今は多くの OS が、代わりにランダムなインターフェース ID を使う（RFC 7217、RFC 8981）。IPv6 アドレスから MAC アドレスを読み取れないようにするため。',
+      ja: '今は多くの OS が、代わりにランダムなインターフェース ID を使います（RFC 7217、RFC 8981）。IPv6 アドレスから MAC アドレスを読み取れないようにするためです。',
     },
     use: {
       en: 'Show this address above',

@@ -8,7 +8,7 @@ export const firewallQuiz: Quiz = {
       id: 'reply',
       prompt: {
         en: 'The only inbound rule drops new connections. Why is the server’s SYN, ACK let in?',
-        ja: '内向きのルールは、新しい接続を捨てるものだけ。サーバーの SYN, ACK が通るのはなぜ？',
+        ja: '内向きのルールは、新しい接続を捨てるものだけです。サーバーの SYN, ACK が通るのはなぜですか？',
       },
       choices: [
         {
@@ -33,49 +33,49 @@ export const firewallQuiz: Quiz = {
       answerId: 'entry',
       explanation: {
         en: 'The firewall looks up every packet in its state table before the rules. The SYN, ACK has the SYN’s addresses and ports swapped, so it belongs to that entry and rule 1 (ESTABLISHED, RELATED → accept) lets it in. No rule opens the PC’s port.',
-        ja: 'ファイアウォールは、ルールの前にどのパケットも状態表で引く。SYN, ACK は SYN のアドレスとポートを入れ替えたものなので、そのエントリーに属し、ルール 1（ESTABLISHED, RELATED → accept）が通す。PC のポートを開けるルールはない。',
+        ja: 'ファイアウォールは、ルールの前にどのパケットも状態表で引きます。SYN, ACK は SYN のアドレスとポートを入れ替えたものなので、そのエントリーに属し、ルール 1（ESTABLISHED, RELATED → accept）が通します。PC のポートを開けるルールはありません。',
       },
     },
     {
       id: 'udp',
       prompt: {
         en: 'UDP has no handshake. How does the DNS answer get in?',
-        ja: 'UDP にはハンドシェイクがない。DNS の応答はどうやって通る？',
+        ja: 'UDP にはハンドシェイクがありません。DNS の応答はどうやって通りますか？',
       },
       choices: [
         {
           id: 'entry',
           text: {
             en: 'The query created an entry from its addresses and ports; a matching reply is accepted until the entry times out',
-            ja: '問い合わせがアドレスとポートからエントリーを作り、エントリーがタイムアウトするまでは、当てはまる返事を通す',
+            ja: '問い合わせがアドレスとポートからエントリーを作り、エントリーがタイムアウトするまでは、当てはまる返事を通します',
           },
         },
         {
           id: 'always',
           text: {
             en: 'UDP is always allowed in',
-            ja: 'UDP はいつも内向きに通す',
+            ja: 'UDP はいつも内向きに通します',
           },
         },
         {
           id: 'syn',
           text: {
             en: 'The firewall waits for the resolver to send a SYN',
-            ja: 'ファイアウォールは、リゾルバーが SYN を送るのを待つ',
+            ja: 'ファイアウォールは、リゾルバーが SYN を送るのを待ちます',
           },
         },
       ],
       answerId: 'entry',
       explanation: {
         en: 'For UDP the firewall keeps a pseudo-connection: an entry made from the first outgoing packet and kept alive only by an idle timer. After it expires, the same answer would be NEW and blocked.',
-        ja: 'UDP では、ファイアウォールは擬似的な接続を持つ。最初の外向きのパケットから作り、アイドルタイマーだけで保つエントリー。消えた後は、同じ応答でも NEW になり止められる。',
+        ja: 'UDP では、ファイアウォールは擬似的な接続を持ちます。最初の外向きのパケットから作り、アイドルタイマーだけで保つエントリーです。消えた後は、同じ応答でも NEW になり止められます。',
       },
     },
     {
       id: 'drop',
       prompt: {
         en: 'With rule 3 set to drop, what does the sender of an unsolicited SYN see?',
-        ja: 'ルール 3 が drop のとき、頼んでいない SYN を送った側には何が見える？',
+        ja: 'ルール 3 が drop のとき、頼んでいない SYN を送った側には何が見えますか？',
       },
       choices: [
         { id: 'rst', text: { en: 'An RST', ja: 'RST' } },
@@ -84,21 +84,21 @@ export const firewallQuiz: Quiz = {
           id: 'nothing',
           text: {
             en: 'Nothing: it retransmits the SYN and eventually gives up',
-            ja: '何も見えない。SYN を再送し、いずれあきらめる',
+            ja: '何も見えません。SYN を再送し、いずれあきらめます',
           },
         },
       ],
       answerId: 'nothing',
       explanation: {
         en: 'drop discards the packet silently, so the sender waits and retransmits; a port scanner reports the port as “filtered”. With reject, the firewall answers instead: RST for TCP (“closed”, connection refused) or an ICMP error for UDP.',
-        ja: 'drop はパケットを黙って捨てるので、送り手は待って再送する。ポートスキャナーはそのポートを「filtered」と報告する。reject なら、ファイアウォールが代わりに答える。TCP には RST（「closed」、接続の拒否）、UDP には ICMP のエラー。',
+        ja: 'drop はパケットを黙って捨てるので、送り手は待って再送します。ポートスキャナーはそのポートを「filtered」と報告します。reject なら、ファイアウォールが代わりに答えます。TCP には RST（「closed」、接続の拒否）、UDP には ICMP のエラーを返します。',
       },
     },
     {
       id: 'icmp',
       prompt: {
         en: 'Why should a firewall let in ICMP errors that are RELATED to a tracked connection?',
-        ja: '追跡している接続に RELATED な ICMP のエラーを、ファイアウォールが通すべきなのはなぜ？',
+        ja: '追跡している接続に RELATED な ICMP のエラーを、ファイアウォールが通すべきなのはなぜですか？',
       },
       choices: [
         {
@@ -126,7 +126,7 @@ export const firewallQuiz: Quiz = {
       answerId: 'errors',
       explanation: {
         en: 'An ICMP error carries the start of the packet that caused it, including the ports, so the firewall can tell which connection it is about. Letting those through is safe and needed; RFC 6092 requires it for UDP and TCP flows.',
-        ja: 'ICMP のエラーには、原因になったパケットの先頭（ポートも含む）が入っているので、ファイアウォールはどの接続についてのものかわかる。それを通すのは安全で、必要でもある。RFC 6092 は UDP と TCP の流れについて、それを求めている。',
+        ja: 'ICMP のエラーには、原因になったパケットの先頭（ポートも含む）が入っているので、ファイアウォールはどの接続についてのものかわかります。それを通すのは安全で、必要でもあります。RFC 6092 は UDP と TCP の流れについて、それを求めています。',
       },
     },
   ],

@@ -230,26 +230,32 @@ function withLayers(fields: readonly PacketField[]): PacketField[] {
 }
 
 const FIELD_TEXT = {
-  ethDst: { en: 'Ethernet destination MAC address', ja: 'Ethernet の宛先の MAC アドレス' },
-  ethSrc: { en: 'Ethernet source MAC address', ja: 'Ethernet の送信元の MAC アドレス' },
-  arpType: { en: 'EtherType: 0x0806 is ARP', ja: 'EtherType。0x0806 は ARP' },
-  ipType: { en: 'EtherType: 0x0800 is IPv4', ja: 'EtherType。0x0800 は IPv4' },
-  htype: { en: 'Hardware type: 1 is Ethernet', ja: 'ハードウェアの種類。1 は Ethernet' },
-  ptype: { en: 'Protocol type: 0x0800 is IPv4', ja: 'プロトコルの種類。0x0800 は IPv4' },
-  hlen: { en: 'Length of a MAC address (bytes)', ja: 'MAC アドレスの長さ（バイト）' },
-  plen: { en: 'Length of an IPv4 address (bytes)', ja: 'IPv4 アドレスの長さ（バイト）' },
-  request: { en: 'Operation: 1 is a request', ja: '操作。1 は要求' },
-  reply: { en: 'Operation: 2 is a reply', ja: '操作。2 は応答' },
-  sha: { en: 'Sender MAC address', ja: '送信元の MAC アドレス' },
-  spa: { en: 'Sender IP address', ja: '送信元の IP アドレス' },
-  tha: { en: 'Target MAC address', ja: '対象の MAC アドレス' },
+  ethDst: { en: 'Ethernet destination MAC address', ja: 'Ethernet の宛先の MAC アドレスです' },
+  ethSrc: { en: 'Ethernet source MAC address', ja: 'Ethernet の送信元の MAC アドレスです' },
+  arpType: { en: 'EtherType: 0x0806 is ARP', ja: 'EtherType です。0x0806 は ARP を表します' },
+  ipType: { en: 'EtherType: 0x0800 is IPv4', ja: 'EtherType です。0x0800 は IPv4 を表します' },
+  htype: {
+    en: 'Hardware type: 1 is Ethernet',
+    ja: 'ハードウェアの種類です。1 は Ethernet を表します',
+  },
+  ptype: {
+    en: 'Protocol type: 0x0800 is IPv4',
+    ja: 'プロトコルの種類です。0x0800 は IPv4 を表します',
+  },
+  hlen: { en: 'Length of a MAC address (bytes)', ja: 'MAC アドレスの長さ（バイト）です' },
+  plen: { en: 'Length of an IPv4 address (bytes)', ja: 'IPv4 アドレスの長さ（バイト）です' },
+  request: { en: 'Operation: 1 is a request', ja: '操作です。1 は要求を表します' },
+  reply: { en: 'Operation: 2 is a reply', ja: '操作です。2 は応答を表します' },
+  sha: { en: 'Sender MAC address', ja: '送信元の MAC アドレスです' },
+  spa: { en: 'Sender IP address', ja: '送信元の IP アドレスです' },
+  tha: { en: 'Target MAC address', ja: '対象の MAC アドレスです' },
   thaUnknown: {
     en: 'Target MAC address: unknown yet, so all zeros',
-    ja: '対象の MAC アドレス。まだわからないので 0 を入れる',
+    ja: '対象の MAC アドレスです。まだわからないので 0 を入れます',
   },
-  tpa: { en: 'Target IP address', ja: '対象の IP アドレス' },
-  ipSrc: { en: 'Source IP address', ja: '送信元の IP アドレス' },
-  ipDst: { en: 'Destination IP address', ja: '宛先の IP アドレス' },
+  tpa: { en: 'Target IP address', ja: '対象の IP アドレスです' },
+  ipSrc: { en: 'Source IP address', ja: '送信元の IP アドレスです' },
+  ipDst: { en: 'Destination IP address', ja: '宛先の IP アドレスです' },
 } satisfies Record<string, LocalizedText>
 
 interface ArpFrame {
@@ -341,11 +347,11 @@ export const FORGED_REPLY: ArpFrame = {
   },
   shaText: {
     en: 'Sender MAC address: the attacker’s own, the same as Eth Src, so the frame looks consistent',
-    ja: '送信元の MAC アドレス。攻撃者自身のもので、Eth Src と同じなので、フレームに矛盾はない',
+    ja: '送信元の MAC アドレスです。攻撃者自身のもので、Eth Src と同じなので、フレームに矛盾はありません',
   },
   spaText: {
     en: 'Sender IP address: the gateway’s address, but the gateway did not send this. Nothing in ARP proves it',
-    ja: '送信元の IP アドレス。ゲートウェイのアドレスだが、送ったのはゲートウェイではない。ARP には、それを確かめる手段がない',
+    ja: '送信元の IP アドレスです。ゲートウェイのアドレスですが、送ったのはゲートウェイではありません。ARP には、それを確かめる手段がありません',
   },
 }
 
@@ -429,13 +435,16 @@ function dhcpAckMessage(
         name: 'yiaddr',
         value: ADDRESSES.pc.ip,
         highlight: true,
-        description: { en: 'The address given to the client', ja: 'クライアントに渡すアドレス' },
+        description: {
+          en: 'The address given to the client',
+          ja: 'クライアントに渡すアドレスです',
+        },
       },
       {
         name: 'chaddr',
         value: ADDRESSES.pc.mac,
         highlight: true,
-        description: { en: 'Client’s MAC address', ja: 'クライアントの MAC アドレス' },
+        description: { en: 'Client’s MAC address', ja: 'クライアントの MAC アドレスです' },
       },
       { name: 'Option 53 (Message type)', value: '5 (DHCPACK)' },
       { name: 'Option 51 (Lease time)', value: `${String(LEASE_S)} s` },
@@ -475,13 +484,13 @@ function normalStep(id: string, title: LocalizedText, description: LocalizedText
       send(
         ipMessage(`${id}-pc`, PC, SWITCH, frame, {
           en: 'A packet for a server on the Internet, in a frame addressed to the gateway’s MAC address.',
-          ja: 'インターネットのサーバー宛てのパケット。フレームはゲートウェイの MAC アドレス宛て。',
+          ja: 'インターネットのサーバー宛てのパケットです。フレームはゲートウェイの MAC アドレス宛てです。',
         }),
       ),
       send(
         ipMessage(`${id}-gw`, SWITCH, GATEWAY, frame, {
           en: 'The switch finds the gateway’s MAC address on port 2 and sends the frame there only.',
-          ja: 'スイッチは、ゲートウェイの MAC アドレスをポート 2 に見つけ、そこにだけ送る。',
+          ja: 'スイッチは、ゲートウェイの MAC アドレスをポート 2 に見つけ、そこにだけ送ります。',
         }),
       ),
       set(SWITCH, DAI, forward(ADDRESSES.gateway.port)),
@@ -505,19 +514,19 @@ function forgeStep(dai: DaiConfig | null): Step {
       },
       description: {
         en: `The attacker sends an ARP reply saying “${ADDRESSES.gateway.ip} is at ${ADDRESSES.attacker.mac}”, straight to PC A. The frame is honest about its own source (Eth Src and SHA are both the attacker’s MAC address), so the switch’s MAC address table stays correct and the switch simply delivers it. Only SPA lies. The attacker sends it to PC A alone: a broadcast would also reach the gateway, and a host that sees its own address claimed by another MAC address treats it as a conflict (RFC 5227 §2.4) and may defend its address with an announcement of its own.`,
-        ja: `攻撃者は「${ADDRESSES.gateway.ip} は ${ADDRESSES.attacker.mac}」という ARP の応答を、PC A に直接送る。フレームは自分の送信元についてはうそをつかない（Eth Src も SHA も攻撃者の MAC アドレス）ので、スイッチの MAC アドレステーブルは正しいままで、スイッチはただ届ける。うそは SPA だけ。攻撃者は PC A にだけ送る。ブロードキャストにするとゲートウェイにも届き、自分のアドレスを別の MAC アドレスが名乗るのを見たホストは衝突として扱い（RFC 5227 §2.4）、自分の Announcement でアドレスを守ることがあるから。`,
+        ja: `攻撃者は「${ADDRESSES.gateway.ip} は ${ADDRESSES.attacker.mac}」という ARP の応答を、PC A に直接送ります。フレームは自分の送信元についてはうそをつかない（Eth Src も SHA も攻撃者の MAC アドレス）ので、スイッチの MAC アドレステーブルは正しいままで、スイッチはただ届けます。うそは SPA だけです。攻撃者は PC A にだけ送ります。ブロードキャストにするとゲートウェイにも届き、自分のアドレスを別の MAC アドレスが名乗るのを見たホストは衝突として扱い（RFC 5227 §2.4）、自分の Announcement でアドレスを守ることがあるからです。`,
       },
       events: [
         send(
           arpMessage('forge-attacker', ATTACKER, SWITCH, FORGED_REPLY, {
             en: 'A forged ARP reply. Nothing in it proves who sent it.',
-            ja: '偽の ARP の応答。誰が送ったかを確かめられるものは、何も入っていない。',
+            ja: '偽の ARP の応答です。誰が送ったかを確かめられるものは、何も入っていません。',
           }),
         ),
         send(
           arpMessage('forge-pc', SWITCH, PC, FORGED_REPLY, {
             en: 'The switch delivers it to port 1 like any other frame. It does not look inside ARP.',
-            ja: 'スイッチは、ほかのフレームと同じようにポート 1 に届ける。ARP の中は見ない。',
+            ja: 'スイッチは、ほかのフレームと同じようにポート 1 に届けます。ARP の中は見ません。',
           }),
         ),
         set(SWITCH, DAI, `${forward(ADDRESSES.pc.port)} (no inspection)`),
@@ -533,7 +542,7 @@ function forgeStep(dai: DaiConfig | null): Step {
     },
     description: {
       en: `The same forged reply arrives on port 3, which is not trusted, so DAI inspects it before forwarding. The binding table has no row for the pair ${ADDRESSES.gateway.ip} ↔ ${ADDRESSES.attacker.mac}: the attacker’s MAC address is bound to ${ADDRESSES.attacker.ip}, the address its own DHCP lease gave it. The switch drops the reply and logs it. PC A never sees it.`,
-      ja: `同じ偽の応答が、信頼しないポート 3 に届くので、DAI は転送する前に確かめる。束縛表には ${ADDRESSES.gateway.ip} ↔ ${ADDRESSES.attacker.mac} の組の行がない。攻撃者の MAC アドレスに結びついているのは、自分の DHCP のリースで得た ${ADDRESSES.attacker.ip}。スイッチは応答を捨てて記録する。PC A には届かない。`,
+      ja: `同じ偽の応答が、信頼しないポート 3 に届くので、DAI は転送する前に確かめます。束縛表には ${ADDRESSES.gateway.ip} ↔ ${ADDRESSES.attacker.mac} の組の行がありません。攻撃者の MAC アドレスに結びついているのは、自分の DHCP のリースで得た ${ADDRESSES.attacker.ip} です。スイッチは応答を捨てて記録します。PC A には届きません。`,
     },
     events: [
       send(
@@ -544,7 +553,7 @@ function forgeStep(dai: DaiConfig | null): Step {
           FORGED_REPLY,
           {
             en: 'The same forged ARP reply, byte for byte. Only the network’s defence is different.',
-            ja: '1 バイトも違わない同じ偽の ARP の応答。違うのはネットワークの守りだけ。',
+            ja: '1 バイトも違わない同じ偽の ARP の応答です。違うのはネットワークの守りだけです。',
           },
           'rejected',
         ),
@@ -580,24 +589,24 @@ function resolveSteps(dai: DaiConfig): Step[] {
         byAcl.verdict === 'permit' && byAcl.by === 'acl'
           ? {
               en: 'This time the ARP ACL has a row for PC A’s pair, so DAI permits the request without looking at the binding table, and the switch floods it as usual. The gateway is the target and adds PC A to its cache; the attacker is not the target.',
-              ja: '今度は ARP ACL に PC A の組の行があるので、DAI は束縛表を見ずに要求を許し、スイッチはいつものように流す。ゲートウェイは対象なので PC A をキャッシュに加え、攻撃者は対象ではない。',
+              ja: '今度は ARP ACL に PC A の組の行があるので、DAI は束縛表を見ずに要求を許し、スイッチはいつものように流します。ゲートウェイは対象なので PC A をキャッシュに加え、攻撃者は対象ではありません。',
             }
           : {
               en: 'PC A broadcasts an ARP request for the gateway. It arrives on port 1, which is not trusted, so DAI checks the sender pair (SPA and SHA) against the binding table. The pair is there, so the switch floods the request as usual. The gateway is the target and adds PC A to its cache; the attacker is not the target.',
-              ja: 'PC A は、ゲートウェイを尋ねる ARP の要求をブロードキャストする。信頼しないポート 1 に届くので、DAI は送信元の組（SPA と SHA）を束縛表で確かめる。組はあるので、スイッチはいつものように要求を流す。ゲートウェイは対象なので PC A をキャッシュに加え、攻撃者は対象ではない。',
+              ja: 'PC A は、ゲートウェイを尋ねる ARP の要求をブロードキャストします。信頼しないポート 1 に届くので、DAI は送信元の組（SPA と SHA）を束縛表で確かめます。組はあるので、スイッチはいつものように要求を流します。ゲートウェイは対象なので PC A をキャッシュに加え、攻撃者は対象ではありません。',
             },
       events: [
         send(
           arpMessage('req-pc', PC, SWITCH, ARP_REQUEST, {
             en: 'An ARP request, broadcast: “Who has 192.168.1.1? Tell 192.168.1.10.”',
-            ja: 'ARP の要求。ブロードキャストで「192.168.1.1 を持っているのは誰？ 192.168.1.10 に教えて」。',
+            ja: 'ARP の要求です。ブロードキャストで「192.168.1.1 を持っているのは誰？ 192.168.1.10 に教えて」と尋ねます。',
           }),
         ),
         set(SWITCH, DAI, describeDai(byAcl, fromPc)),
         send(
           arpMessage('req-gw', SWITCH, GATEWAY, ARP_REQUEST, {
             en: 'The permitted request, flooded to port 2.',
-            ja: '許された要求を、ポート 2 に流す。',
+            ja: '許された要求を、ポート 2 に流します。',
           }),
         ),
         send(
@@ -608,7 +617,7 @@ function resolveSteps(dai: DaiConfig): Step[] {
             ARP_REQUEST,
             {
               en: 'Also flooded to port 3. The attacker is not the target.',
-              ja: 'ポート 3 にも流す。攻撃者は対象ではない。',
+              ja: 'ポート 3 にも流します。攻撃者は対象ではありません。',
             },
             'rejected',
           ),
@@ -624,20 +633,20 @@ function resolveSteps(dai: DaiConfig): Step[] {
       },
       description: {
         en: 'The gateway’s reply arrives on port 2, which is trusted, so DAI lets it through without checking. That is why the gateway needs no binding. PC A is the target and adds the gateway to its cache.',
-        ja: 'ゲートウェイの応答は信頼するポート 2 に届くので、DAI は確かめずに通す。だからゲートウェイには束縛が要らない。PC A は対象なので、ゲートウェイをキャッシュに加える。',
+        ja: 'ゲートウェイの応答は信頼するポート 2 に届くので、DAI は確かめずに通します。だからゲートウェイには束縛が要りません。PC A は対象なので、ゲートウェイをキャッシュに加えます。',
       },
       events: [
         send(
           arpMessage('reply-gw', GATEWAY, SWITCH, ARP_REPLY, {
             en: 'The genuine reply: “192.168.1.1 is at 00:00:5e:00:53:01.”',
-            ja: '本当の応答。「192.168.1.1 は 00:00:5e:00:53:01」。',
+            ja: '本当の応答です。「192.168.1.1 は 00:00:5e:00:53:01」と答えます。',
           }),
         ),
         set(SWITCH, DAI, describeDai(inspectArp(fromGateway, dai), fromGateway)),
         send(
           arpMessage('reply-pc', SWITCH, PC, ARP_REPLY, {
             en: 'Forwarded to port 1.',
-            ja: 'ポート 1 に送る。',
+            ja: 'ポート 1 に送ります。',
           }),
         ),
         set(PC, CACHE, cacheTable(pcCache.cache)),
@@ -671,7 +680,7 @@ function poisonSteps(): Step[] {
       title: { en: 'An ordinary LAN', ja: 'ふつうの LAN' },
       description: {
         en: 'PC A got its address by DHCP and has already asked for the gateway’s MAC address with ARP (see the ARP theme). The attacker is an ordinary host on port 3 of the same switch. Nothing on this LAN checks ARP.',
-        ja: 'PC A は DHCP でアドレスを得て、ゲートウェイの MAC アドレスも ARP ですでに調べてある（ARP のテーマを参照）。攻撃者は、同じスイッチのポート 3 につながったふつうのホスト。この LAN には、ARP を確かめるものが何もない。',
+        ja: 'PC A は DHCP でアドレスを得て、ゲートウェイの MAC アドレスも ARP ですでに調べてあります（ARP のテーマを参照してください）。攻撃者は、同じスイッチのポート 3 につながったふつうのホストです。この LAN には、ARP を確かめるものが何もありません。',
       },
       events: [
         set(PC, CACHE, cacheTable([GATEWAY_ENTRY])),
@@ -688,7 +697,7 @@ function poisonSteps(): Step[] {
       },
       {
         en: 'PC A sends a packet to a server on the Internet. The IP destination is the server, and the frame is addressed to the MAC address its ARP cache has for the gateway.',
-        ja: 'PC A がインターネットのサーバーにパケットを送る。IP の宛先はサーバーで、フレームは、ARP キャッシュにあるゲートウェイの MAC アドレス宛て。',
+        ja: 'PC A がインターネットのサーバーにパケットを送ります。IP の宛先はサーバーで、フレームは、ARP キャッシュにあるゲートウェイの MAC アドレス宛てです。',
       },
     ),
     forgeStep(null),
@@ -697,7 +706,7 @@ function poisonSteps(): Step[] {
       title: { en: 'PC A overwrites its cache', ja: 'PC A がキャッシュを書き換える' },
       description: {
         en: `RFC 826 says: if the sender’s IP address is already in the table, replace its MAC address with the new one, before even looking at whether the packet is a request or a reply. Nothing asks whether PC A sent a request. So PC A now maps ${ADDRESSES.gateway.ip} to the attacker. Operating systems add their own rules (Linux, for example, does not create new entries from unsolicited ARP by default), but they update an entry that already exists, and PC A always has one for its gateway.`,
-        ja: `RFC 826 は、送信元の IP アドレスがもう表にあれば、要求か応答かを見る前に、その MAC アドレスを新しいものに書き換える、とする。PC A が要求を送ったかは問わない。そのため PC A は、${ADDRESSES.gateway.ip} を攻撃者に結びつける。OS は独自の規則を足す（たとえば Linux は、既定では頼んでいない ARP で新しい行を作らない）が、すでにある行は書き換える。そして PC A には、ゲートウェイの行がいつもある。`,
+        ja: `RFC 826 は、送信元の IP アドレスがもう表にあれば、要求か応答かを見る前に、その MAC アドレスを新しいものに書き換えるとしています。PC A が要求を送ったかは問いません。そのため PC A は、${ADDRESSES.gateway.ip} を攻撃者に結びつけます。OS は独自の規則を足しますが（たとえば Linux は、既定では頼んでいない ARP で新しい行を作りません）、すでにある行は書き換えます。そして PC A には、ゲートウェイの行がいつもあります。`,
       },
       events: [
         set(PC, CACHE, cacheTable(poisoned.cache)),
@@ -710,19 +719,19 @@ function poisonSteps(): Step[] {
       title: { en: 'PC A’s next packet goes to the attacker', ja: 'PC A の次のパケットは攻撃者へ' },
       description: {
         en: 'PC A sends the next packet exactly as before, and the IP header still says the server. Only the frame’s destination MAC address has changed, so the switch correctly delivers it to port 3. PC A notices nothing.',
-        ja: 'PC A は、前とまったく同じように次のパケットを送り、IP のヘッダーの宛先もサーバーのまま。フレームの宛先の MAC アドレスだけが変わったので、スイッチは正しくポート 3 に届ける。PC A は何も気づかない。',
+        ja: 'PC A は、前とまったく同じように次のパケットを送り、IP のヘッダーの宛先もサーバーのままです。フレームの宛先の MAC アドレスだけが変わったので、スイッチは正しくポート 3 に届けます。PC A は何も気づきません。',
       },
       events: [
         send(
           ipMessage('hijacked-pc', PC, SWITCH, hijacked, {
             en: 'The same IP packet, now in a frame addressed to the attacker’s MAC address.',
-            ja: '同じ IP パケット。フレームは攻撃者の MAC アドレス宛てになった。',
+            ja: '同じ IP パケットです。フレームは攻撃者の MAC アドレス宛てになりました。',
           }),
         ),
         send(
           ipMessage('hijacked-attacker', SWITCH, ATTACKER, hijacked, {
             en: 'The switch delivers it to the MAC address the frame asks for.',
-            ja: 'スイッチは、フレームが求める MAC アドレスに届ける。',
+            ja: 'スイッチは、フレームが求める MAC アドレスに届けます。',
           }),
         ),
         set(SWITCH, DAI, forward(ADDRESSES.attacker.port)),
@@ -737,19 +746,19 @@ function poisonSteps(): Step[] {
       },
       description: {
         en: 'The attacker forwards the packet to the real gateway, so nothing breaks and nobody complains. It can read everything that is not encrypted (plain DNS, plain HTTP), sees where PC A connects even under TLS, and could change unencrypted data. Encryption and authentication at higher layers (TLS with HSTS, DNSSEC) are what keep such an attacker from reading or changing the content.',
-        ja: '攻撃者はパケットを本当のゲートウェイに渡すので、何も壊れず、誰も困らない。暗号化されていないもの（ふつうの DNS、ふつうの HTTP）はすべて読め、TLS でも PC A がどこにつなぐかは見え、暗号化されていないデータなら書き換えられる。中身を読ませず、書き換えさせないのは、上の層の暗号化と認証（HSTS 付きの TLS、DNSSEC）。',
+        ja: '攻撃者はパケットを本当のゲートウェイに渡すので、何も壊れず、誰も困りません。暗号化されていないもの（ふつうの DNS、ふつうの HTTP）はすべて読め、TLS でも PC A がどこにつなぐかは見え、暗号化されていないデータなら書き換えられます。中身を読ませず、書き換えさせないのは、上の層の暗号化と認証（HSTS 付きの TLS、DNSSEC）です。',
       },
       events: [
         send(
           ipMessage('relay-attacker', ATTACKER, SWITCH, relayed, {
             en: 'The attacker sends the packet on, now in a frame from its MAC address to the gateway’s.',
-            ja: '攻撃者はパケットを先へ送る。フレームは攻撃者の MAC アドレスからゲートウェイの MAC アドレス宛て。',
+            ja: '攻撃者はパケットを先へ送ります。フレームは攻撃者の MAC アドレスからゲートウェイの MAC アドレス宛てです。',
           }),
         ),
         send(
           ipMessage('relay-gw', SWITCH, GATEWAY, relayed, {
             en: 'Delivered to the gateway on port 2.',
-            ja: 'ポート 2 のゲートウェイに届く。',
+            ja: 'ポート 2 のゲートウェイに届きます。',
           }),
         ),
         set(SWITCH, DAI, forward(ADDRESSES.gateway.port)),
@@ -768,19 +777,19 @@ function poisonSteps(): Step[] {
       },
       description: {
         en: `The gateway’s cache was not touched, so the server’s answer goes straight to PC A. To see both directions, the attacker also sends the gateway a forged reply claiming ${ADDRESSES.pc.ip}. And it has to keep repeating the lies: entries expire and are checked again, and a genuine ARP packet from the gateway would repair PC A’s cache. That stream of conflicting ARP packets is what monitoring tools look for.`,
-        ja: `ゲートウェイのキャッシュは変わっていないので、サーバーからの答えは PC A に直接届く。両方の向きを見るには、攻撃者はゲートウェイにも ${ADDRESSES.pc.ip} を名乗る偽の応答を送る。そして、うそを繰り返し続けなければならない。行は期限が来ると確かめ直され、ゲートウェイからの本当の ARP のパケットが届けば PC A のキャッシュは直る。監視の道具が探すのは、この食い違う ARP のパケットの流れ。`,
+        ja: `ゲートウェイのキャッシュは変わっていないので、サーバーからの答えは PC A に直接届きます。両方の向きを見るには、攻撃者はゲートウェイにも ${ADDRESSES.pc.ip} を名乗る偽の応答を送ります。そして、うそを繰り返し続けなければなりません。行は期限が来ると確かめ直され、ゲートウェイからの本当の ARP のパケットが届けば PC A のキャッシュは直ります。監視の道具が探すのは、この食い違う ARP のパケットの流れです。`,
       },
       events: [
         send(
           ipMessage('reply-gw', GATEWAY, SWITCH, FROM_SERVER, {
             en: 'The server’s answer, in a frame from the gateway to PC A’s real MAC address.',
-            ja: 'サーバーからの答え。フレームはゲートウェイから PC A の本当の MAC アドレス宛て。',
+            ja: 'サーバーからの答えです。フレームはゲートウェイから PC A の本当の MAC アドレス宛てです。',
           }),
         ),
         send(
           ipMessage('reply-pc', SWITCH, PC, FROM_SERVER, {
             en: 'Delivered to PC A on port 1, bypassing the attacker.',
-            ja: '攻撃者を通らず、ポート 1 の PC A に届く。',
+            ja: '攻撃者を通らず、ポート 1 の PC A に届きます。',
           }),
         ),
         set(SWITCH, DAI, forward(ADDRESSES.pc.port)),
@@ -815,7 +824,7 @@ function daiSteps(): Step[] {
     daiSetup(
       {
         en: 'The same LAN, but the switch now runs DHCP snooping and Dynamic ARP Inspection (DAI), features of switches such as Cisco’s. Port 2, where the gateway and DHCP server is, is trusted; the others are not. The attacker got its own address by DHCP too, so the binding table already has a row for it. PC A is just starting up.',
-        ja: '同じ LAN だが、スイッチは DHCP スヌーピングと Dynamic ARP Inspection（DAI）を使う。Cisco などのスイッチの機能。ゲートウェイと DHCP サーバーのあるポート 2 は信頼し、ほかは信頼しない。攻撃者も DHCP で自分のアドレスを得たので、束縛表にはもうその行がある。PC A は起動したところ。',
+        ja: '同じ LAN ですが、スイッチは DHCP スヌーピングと Dynamic ARP Inspection（DAI）を使います。Cisco などのスイッチの機能です。ゲートウェイと DHCP サーバーのあるポート 2 は信頼し、ほかは信頼しません。攻撃者も DHCP で自分のアドレスを得たので、束縛表にはもうその行があります。PC A は起動したところです。',
       },
       [ATTACKER_BINDING],
     ),
@@ -827,13 +836,13 @@ function daiSteps(): Step[] {
       },
       description: {
         en: 'PC A gets its address by DHCP (the DISCOVER, OFFER and REQUEST are not drawn; see the DHCP theme). The server’s DHCPACK arrives on trusted port 2, so the switch records the binding: 192.168.1.10 belongs to 00:00:5e:00:53:0a on port 1, for the length of the lease. A DHCPACK from an untrusted port would be dropped, which also stops a fake DHCP server. RFC 7513 (SAVI for DHCP) states the same rule for the IETF’s version of this idea.',
-        ja: 'PC A は DHCP でアドレスを得る（DISCOVER、OFFER、REQUEST は描かない。DHCP のテーマを参照）。サーバーの DHCPACK は信頼するポート 2 に届くので、スイッチは束縛を記録する。192.168.1.10 は、ポート 1 の 00:00:5e:00:53:0a のもので、リース期間のあいだ有効。信頼しないポートからの DHCPACK は捨てるので、偽の DHCP サーバーも止まる。RFC 7513（SAVI for DHCP）は、IETF の同じ考え方に同じ規則を置く。',
+        ja: 'PC A は DHCP でアドレスを得ます（DISCOVER、OFFER、REQUEST は描きません。DHCP のテーマを参照してください）。サーバーの DHCPACK は信頼するポート 2 に届くので、スイッチは束縛を記録します。192.168.1.10 は、ポート 1 の 00:00:5e:00:53:0a のもので、リース期間のあいだ有効です。信頼しないポートからの DHCPACK は捨てるので、偽の DHCP サーバーも止まります。RFC 7513（SAVI for DHCP）は、IETF の同じ考え方に同じ規則を置いています。',
       },
       events: [
         send(
           dhcpAckMessage('ack-gw', GATEWAY, SWITCH, {
             en: 'The DHCP server’s DHCPACK: yiaddr and chaddr are what the switch records.',
-            ja: 'DHCP サーバーの DHCPACK。スイッチが記録するのは yiaddr と chaddr。',
+            ja: 'DHCP サーバーの DHCPACK です。スイッチが記録するのは yiaddr と chaddr です。',
           }),
         ),
         set(SWITCH, BINDINGS, bindingTable(bindings)),
@@ -845,7 +854,7 @@ function daiSteps(): Step[] {
         send(
           dhcpAckMessage('ack-pc', SWITCH, PC, {
             en: 'Forwarded to PC A on port 1.',
-            ja: 'ポート 1 の PC A に送る。',
+            ja: 'ポート 1 の PC A に送ります。',
           }),
         ),
       ],
@@ -854,7 +863,7 @@ function daiSteps(): Step[] {
     forgeStep(config),
     intactStep({
       en: 'PC A’s cache still maps 192.168.1.1 to the gateway’s MAC address, so its packets go where they should. DAI did not have to recognise an attack: it only let through ARP packets whose sender pair it could vouch for.',
-      ja: 'PC A のキャッシュは今も 192.168.1.1 をゲートウェイの MAC アドレスに結びつけているので、パケットは正しい先に届く。DAI は攻撃を見分けたのではない。送信元の組を保証できる ARP のパケットだけを通した。',
+      ja: 'PC A のキャッシュは今も 192.168.1.1 をゲートウェイの MAC アドレスに結びつけているので、パケットは正しい先に届きます。DAI は攻撃を見分けたのではありません。送信元の組を保証できる ARP のパケットだけを通したのです。',
     }),
   ]
 }
@@ -873,7 +882,7 @@ function arpAclSteps(): Step[] {
     daiSetup(
       {
         en: 'DAI is on as before, but PC A’s address was configured by hand, as for a printer or a server. It never used DHCP, so the binding table has no row for it.',
-        ja: '前と同じく DAI が有効だが、PC A のアドレスは、プリンターやサーバーのように手で設定した。DHCP を使っていないので、束縛表に PC A の行はない。',
+        ja: '前と同じく DAI が有効ですが、PC A のアドレスは、プリンターやサーバーのように手で設定しました。DHCP を使っていないので、束縛表に PC A の行はありません。',
       },
       [ATTACKER_BINDING],
     ),
@@ -885,7 +894,7 @@ function arpAclSteps(): Step[] {
       },
       description: {
         en: 'PC A asks for the gateway, honestly. But DAI cannot find the pair in the binding table, and to DAI an unknown pair looks exactly like a forged one. The request is dropped, PC A retries and fails the same way (see the ARP theme), and it cannot reach anything beyond the LAN. This is the most common surprise when DAI is turned on.',
-        ja: 'PC A は正直にゲートウェイを尋ねる。しかし DAI は束縛表にその組を見つけられず、DAI にとって知らない組は偽物とまったく同じに見える。要求は捨てられ、PC A は送り直しても同じように失敗し（ARP のテーマを参照）、LAN の外に届かない。DAI を有効にしたときに、いちばんよく起きる驚き。',
+        ja: 'PC A は正直にゲートウェイを尋ねます。しかし DAI は束縛表にその組を見つけられず、DAI にとって知らない組は偽物とまったく同じに見えます。要求は捨てられ、PC A は送り直しても同じように失敗し（ARP のテーマを参照してください）、LAN の外に届きません。DAI を有効にしたときに、いちばんよく起きる驚きです。',
       },
       events: [
         send(
@@ -896,7 +905,7 @@ function arpAclSteps(): Step[] {
             ARP_REQUEST,
             {
               en: 'A genuine ARP request from a host with a static address.',
-              ja: '静的なアドレスのホストからの、本当の ARP の要求。',
+              ja: '静的なアドレスのホストからの、本当の ARP の要求です。',
             },
             'rejected',
           ),
@@ -912,7 +921,7 @@ function arpAclSteps(): Step[] {
       },
       description: {
         en: 'Hosts with static addresses are listed by hand in an ARP ACL on the switch. DAI checks the ACL before the binding table. The ACL is a written promise from the administrator, so it must be kept up to date when the host changes.',
-        ja: '静的なアドレスのホストは、スイッチの ARP ACL に手で書く。DAI は束縛表より先に ACL を見る。ACL は管理者が書いた約束なので、ホストが変わったら書き直す必要がある。',
+        ja: '静的なアドレスのホストは、スイッチの ARP ACL に手で書きます。DAI は束縛表より先に ACL を見ます。ACL は管理者が書いた約束なので、ホストが変わったら書き直す必要があります。',
       },
       events: [set(SWITCH, ACL, `permit ${aclEntry.ip} ↔ ${aclEntry.mac}`)],
     },
@@ -933,7 +942,7 @@ function staticEntrySteps(): Step[] {
       },
       description: {
         en: 'The switch checks nothing, as in the first situation. Instead, an administrator wrote the gateway’s MAC address into PC A’s ARP cache as a static entry. Static entries are a feature of the operating system, not of RFC 826.',
-        ja: '最初の状況と同じく、スイッチは何も確かめない。代わりに、管理者が PC A の ARP キャッシュに、ゲートウェイの MAC アドレスを静的なエントリーとして書いた。静的なエントリーは OS の機能で、RFC 826 にはない。',
+        ja: '最初の状況と同じく、スイッチは何も確かめません。代わりに、管理者が PC A の ARP キャッシュに、ゲートウェイの MAC アドレスを静的なエントリーとして書きました。静的なエントリーは OS の機能で、RFC 826 にはありません。',
       },
       events: [
         set(PC, CACHE, cacheTable([fixed])),
@@ -948,7 +957,7 @@ function staticEntrySteps(): Step[] {
       title: { en: 'PC A ignores it', ja: 'PC A は無視する' },
       description: {
         en: 'The forged reply arrives, but ARP never overwrites a static entry, so PC A’s cache keeps the gateway’s real MAC address.',
-        ja: '偽の応答は届くが、ARP は静的なエントリーを書き換えないので、PC A のキャッシュはゲートウェイの本当の MAC アドレスのまま。',
+        ja: '偽の応答は届きますが、ARP は静的なエントリーを書き換えないので、PC A のキャッシュはゲートウェイの本当の MAC アドレスのままです。',
       },
       events: [
         set(PC, CACHE, cacheTable(result.cache)),
@@ -957,7 +966,7 @@ function staticEntrySteps(): Step[] {
     },
     intactStep({
       en: 'PC A’s packets reach the gateway. But the protection is narrow: it covers only this one entry on this one host. The gateway’s cache can still be poisoned (the other direction), every entry must be changed by hand when a network card is replaced, and it does not scale beyond a few critical machines.',
-      ja: 'PC A のパケットはゲートウェイに届く。しかし守りは狭い。守れるのは、このホストのこの 1 行だけ。ゲートウェイのキャッシュはまだだませる（逆の向き）し、ネットワークカードを取り替えたらすべての行を手で直す必要があり、大事な数台より多くには広げられない。',
+      ja: 'PC A のパケットはゲートウェイに届きます。しかし守りは狭いです。守れるのは、このホストのこの 1 行だけです。ゲートウェイのキャッシュはまだだませます（逆の向き）し、ネットワークカードを取り替えたらすべての行を手で直す必要があり、大事な数台より多くには広げられません。',
     }),
   ]
 }

@@ -115,11 +115,11 @@ const send = (message: Message): StepEvent => ({ kind: 'message', message })
 const FIELD_TEXT = {
   sack: {
     en: 'Byte ranges received beyond the Ack number. The right edge is the first byte NOT received',
-    ja: 'Ack の番号より先に受け取ったバイトの範囲。右端は、受け取っていない最初のバイト',
+    ja: 'Ack の番号より先に受け取ったバイトの範囲です。右端は、受け取っていない最初のバイトを示します',
   },
   ack: {
     en: 'Cumulative acknowledgment: every byte before this number has arrived',
-    ja: '累積の確認応答。この番号より前のバイトはすべて届いている',
+    ja: '累積の確認応答です。この番号より前のバイトはすべて届いています',
   },
 } satisfies Record<string, LocalizedText>
 
@@ -266,11 +266,11 @@ function buildSteps(options: TcpSackOptions): readonly Step[] {
       description: sack
         ? {
             en: 'The connection is open, and both sides sent SACK-Permitted in their SYNs, so the receiver may report exactly which ranges arrived. The sender has 8000 bytes to send, in eight segments of 1000 bytes.',
-            ja: '接続ができていて、両者は SYN で SACK-Permitted を送ったので、受信側はどの範囲が届いたかを正確に知らせられる。送信側は 8000 バイトを、1000 バイトずつ 8 つのセグメントで送る。',
+            ja: '接続ができていて、両者は SYN で SACK-Permitted を送ったので、受信側はどの範囲が届いたかを正確に知らせられます。送信側は 8000 バイトを、1000 バイトずつ 8 つのセグメントで送ります。',
           }
         : {
             en: 'The connection is open, but SACK was not negotiated: the receiver can only report the next byte it expects (a cumulative ACK). The sender has 8000 bytes to send, in eight segments of 1000 bytes.',
-            ja: '接続ができているが、SACK は取り決めなかった。受信側が知らせられるのは、次に受け取りたいバイトだけ（累積の確認応答）。送信側は 8000 バイトを、1000 バイトずつ 8 つのセグメントで送る。',
+            ja: '接続はできていますが、SACK は取り決めませんでした。受信側が知らせられるのは、次に受け取りたいバイトだけです（累積の確認応答）。送信側は 8000 バイトを、1000 バイトずつ 8 つのセグメントで送ります。',
           },
       events: state(),
     },
@@ -282,7 +282,7 @@ function buildSteps(options: TcpSackOptions): readonly Step[] {
     title: { en: 'All eight segments are sent', ja: '8 つのセグメントをすべて送る' },
     description: {
       en: `The sender sends all eight segments without waiting. The segment${LOST[loss].length > 1 ? 's' : ''} starting at ${lostList} ${LOST[loss].length > 1 ? 'are' : 'is'} lost on the way.`,
-      ja: `送信側は待たずに 8 つのセグメントを送る。${lostListJa} から始まるセグメントが途中で失われる。`,
+      ja: `送信側は待たずに 8 つのセグメントを送ります。${lostListJa} から始まるセグメントが途中で失われます。`,
     },
     events: [
       ...Array.from({ length: SEGMENTS }, (_, i) => send(dataMessage(i + 1, false))),
@@ -301,7 +301,7 @@ function buildSteps(options: TcpSackOptions): readonly Step[] {
       title: { en: 'Seven ACKs, but no duplicate', ja: '7 つの ACK、重複はない' },
       description: {
         en: 'Segments 1 to 7 arrive in order, so every ACK acknowledges new data (summarized here as one message). The last segment was lost, and no segment follows it, so no duplicate ACK can ever tell the sender about the loss.',
-        ja: 'セグメント 1〜7 は順番どおりに届くので、どの ACK も新しいデータを確認応答する（ここでは 1 つのメッセージにまとめた）。失われたのは最後のセグメントで、その後に続くセグメントがないので、重複 ACK でロスを知らせることはできない。',
+        ja: 'セグメント 1〜7 は順番どおりに届くので、どの ACK も新しいデータを確認応答します（ここでは 1 つのメッセージにまとめました）。失われたのは最後のセグメントで、その後に続くセグメントがないため、重複 ACK でロスを知らせることはできません。',
       },
       events: [
         send({
@@ -321,7 +321,7 @@ function buildSteps(options: TcpSackOptions): readonly Step[] {
       title: { en: 'Only the timeout helps', ja: 'タイムアウトを待つしかない' },
       description: {
         en: 'The sender has to wait for the retransmission timer (RTO; RFC 6298 says it should be at least 1 second, though real stacks often use less) and then resends the last segment. Modern TCP stacks shorten this wait with a tail loss probe (RACK-TLP, RFC 8985).',
-        ja: '送信側は再送タイマー（RTO。RFC 6298 は 1 秒以上にすべきとするが、実際の実装はもっと短いことが多い）を待ってから、最後のセグメントを再送するしかない。今の TCP の実装は、テールロスプローブ（RACK-TLP、RFC 8985）でこの待ちを短くする。',
+        ja: '送信側は再送タイマー（RTO。RFC 6298 は 1 秒以上にすべきとしていますが、実際の実装はもっと短いことが多いです）を待ってから、最後のセグメントを再送するしかありません。今の TCP の実装は、テールロスプローブ（RACK-TLP、RFC 8985）でこの待ち時間を短くしています。',
       },
       events: [
         { kind: 'timer', actorId: SENDER, name: 'RTO', durationMs: RTO_MS },
@@ -337,7 +337,7 @@ function buildSteps(options: TcpSackOptions): readonly Step[] {
       title: { en: 'Everything is acknowledged', ja: 'すべて確認応答される' },
       description: {
         en: 'The retransmission arrives and the receiver acknowledges all 8000 bytes.',
-        ja: '再送が届き、受信側は 8000 バイトすべてを確認応答する。',
+        ja: '再送が届き、受信側は 8000 バイトすべてを確認応答します。',
       },
       events: [send(finalAck), ...state()],
     })
@@ -467,7 +467,7 @@ function stepTexts(sack: boolean, loss: LossPattern): Readonly<Record<StepKind, 
       title: { en: 'The first segment is acknowledged', ja: '最初のセグメントが確認応答される' },
       description: {
         en: 'Segment 1 arrived in order, so the ACK acknowledges it: the receiver now expects byte 2001.',
-        ja: 'セグメント 1 は順番どおりに届いたので、ACK はそれを確認応答する。受信側が次に受け取りたいのはシーケンス番号 2001。',
+        ja: 'セグメント 1 は順番どおりに届いたので、ACK はそれを確認応答します。受信側が次に受け取りたいのはシーケンス番号 2001 です。',
       },
     },
     dupacks: {
@@ -475,25 +475,25 @@ function stepTexts(sack: boolean, loss: LossPattern): Readonly<Record<StepKind, 
       description: sack
         ? {
             en: 'Later segments arrive, but 2001 is missing, so the Ack number cannot move: these are duplicate ACKs, sent at once. Their SACK blocks tell the sender exactly which later ranges did arrive.',
-            ja: '後のセグメントは届くが、2001 が抜けているので Ack の番号は進めない。これが重複 ACK で、すぐに送られる。SACK のブロックが、後のどの範囲が届いたかを送信側に正確に伝える。',
+            ja: '後のセグメントは届きますが、2001 が抜けているので Ack の番号は進めません。これが重複 ACK で、すぐに送られます。SACK のブロックが、後のどの範囲が届いたかを送信側に正確に伝えます。',
           }
         : {
             en: 'Later segments arrive, but 2001 is missing, so the Ack number cannot move: these are duplicate ACKs, sent at once. Without SACK they only say “still waiting for 2001”; the sender cannot tell which later segments arrived.',
-            ja: '後のセグメントは届くが、2001 が抜けているので Ack の番号は進めない。これが重複 ACK で、すぐに送られる。SACK がないので「まだ 2001 を待っている」としか伝わらず、後のどのセグメントが届いたかは送信側にわからない。',
+            ja: '後のセグメントは届きますが、2001 が抜けているので Ack の番号は進めません。これが重複 ACK で、すぐに送られます。SACK がないため「まだ 2001 を待っている」としか伝わらず、後のどのセグメントが届いたかは送信側にわかりません。',
           },
     },
     'fast-retransmit': {
       title: { en: 'Third duplicate ACK: fast retransmit', ja: '3 つ目の重複 ACK: 高速再送' },
       description: {
         en: 'After three duplicate ACKs the sender concludes that 2001 was lost and resends it at once, without waiting for the retransmission timer. (How cwnd and ssthresh change at this point is shown in the congestion control theme.)',
-        ja: '重複 ACK が 3 つ届いたので、送信側は 2001 が失われたと判断し、再送タイマーを待たずにすぐに再送する（このとき cwnd と ssthresh がどう変わるかは、輻輳制御のテーマを参照）。',
+        ja: '重複 ACK が 3 つ届いたので、送信側は 2001 が失われたと判断し、再送タイマーを待たずにすぐに再送します（このとき cwnd と ssthresh がどう変わるかは、輻輳制御のテーマを参照してください）。',
       },
     },
     'sack-retransmit': {
       title: { en: 'SACK reveals the second hole', ja: 'SACK で 2 つ目の抜けがわかる' },
       description: {
         en: `The SACK blocks now show 3000 bytes received after 5001, which is at least (3 − 1) × 1000 + 1 bytes: the sender treats 5001 as lost too and resends it in the same round trip.`,
-        ja: `SACK のブロックから、5001 より後に 3000 バイト届いたことがわかる。(3 − 1) × 1000 + 1 バイト以上なので、送信側は 5001 も失われたとみなし、同じ往復の中で再送する。`,
+        ja: `SACK のブロックから、5001 より後に 3000 バイト届いたことがわかります。(3 − 1) × 1000 + 1 バイト以上なので、送信側は 5001 も失われたとみなし、同じ往復の中で再送します。`,
       },
     },
     'more-dupacks': {
@@ -501,16 +501,16 @@ function stepTexts(sack: boolean, loss: LossPattern): Readonly<Record<StepKind, 
       description: sack
         ? {
             en: 'More segments arrive after the hole, and the SACK blocks grow. Nothing new needs to be resent yet.',
-            ja: '抜けの後にさらにセグメントが届き、SACK のブロックが広がる。まだ新しく再送するものはない。',
+            ja: '抜けの後にさらにセグメントが届き、SACK のブロックが広がります。まだ新しく再送するものはありません。',
           }
         : loss === 'two'
           ? {
               en: 'More duplicate ACKs arrive, but without SACK they carry no new information: the sender cannot know that 5001 is also missing.',
-              ja: 'さらに重複 ACK が届くが、SACK がないので新しいことは何もわからない。5001 も抜けていることを、送信側は知りようがない。',
+              ja: 'さらに重複 ACK が届きますが、SACK がないので新しいことは何もわかりません。5001 も抜けていることを、送信側は知りようがありません。',
             }
           : {
               en: 'More duplicate ACKs arrive, but without SACK they carry no new information. (Here nothing else is missing, but the sender has no way to know that.)',
-              ja: 'さらに重複 ACK が届くが、SACK がないので新しいことは何もわからない（ここではほかに抜けはないが、送信側にはそれも確かめられない）。',
+              ja: 'さらに重複 ACK が届きますが、SACK がないので新しいことは何もわかりません（ここではほかに抜けはありませんが、送信側にはそれも確かめられません）。',
             },
     },
     'partial-ack': {
@@ -520,14 +520,14 @@ function stepTexts(sack: boolean, loss: LossPattern): Readonly<Record<StepKind, 
       },
       description: {
         en: 'The retransmitted 2001 arrived, but the ACK stops at 5001, not at the end: a partial ACK. Only now does the sender learn that 5001 is missing, and it resends it (NewReno). Without SACK, finding the second hole cost one more round trip.',
-        ja: '再送した 2001 は届いたが、ACK は最後までではなく 5001 で止まる。これが部分的な確認応答。ここで初めて送信側は 5001 が抜けていると知り、再送する（NewReno）。SACK がないと、2 つ目の抜けを見つけるのに 1 往復よけいにかかる。',
+        ja: '再送した 2001 は届きましたが、ACK は最後までではなく 5001 で止まります。これが部分的な確認応答です。ここで初めて送信側は 5001 が抜けていると知り、再送します（NewReno）。SACK がないと、2 つ目の抜けを見つけるのに 1 往復よけいにかかります。',
       },
     },
     recovering: {
       title: { en: 'The first retransmission arrives', ja: '1 つ目の再送が届く' },
       description: {
         en: 'The retransmitted 2001 fills the first gap, so the Ack jumps to 5001. The SACK block still shows 6001-9001 (bytes 6001–9000); 5001 has already been resent, so nothing else is needed.',
-        ja: '再送した 2001 で最初の抜けが埋まり、Ack は 5001 まで進む。SACK のブロックはまだ 6001-9001（6001〜9000 バイト）を示している。5001 はすでに再送したので、ほかにすることはない。',
+        ja: '再送した 2001 で最初の抜けが埋まり、Ack は 5001 まで進みます。SACK のブロックはまだ 6001-9001（6001〜9000 バイト）を示しています。5001 はすでに再送したので、ほかにすることはありません。',
       },
     },
     recovered: {
@@ -536,11 +536,11 @@ function stepTexts(sack: boolean, loss: LossPattern): Readonly<Record<StepKind, 
         loss === 'two' && sack
           ? {
               en: 'The second retransmission fills the last gap, and the receiver acknowledges all 8000 bytes. Only the two lost segments were resent, both within one round trip.',
-              ja: '2 つ目の再送で最後の抜けが埋まり、受信側は 8000 バイトすべてを確認応答する。再送したのは失われた 2 つのセグメントだけで、どちらも 1 往復のうちに送った。',
+              ja: '2 つ目の再送で最後の抜けが埋まり、受信側は 8000 バイトすべてを確認応答します。再送したのは失われた 2 つのセグメントだけで、どちらも 1 往復のうちに送りました。',
             }
           : {
               en: 'The retransmission fills the last gap, and the receiver acknowledges all 8000 bytes.',
-              ja: '再送で最後の抜けが埋まり、受信側は 8000 バイトすべてを確認応答する。',
+              ja: '再送で最後の抜けが埋まり、受信側は 8000 バイトすべてを確認応答します。',
             },
     },
   }

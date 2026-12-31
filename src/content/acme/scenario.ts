@@ -310,11 +310,11 @@ function zone(situation: Situation, withTxt = false): StateTable {
 
 const NONCE_TEXT: LocalizedText = {
   en: 'A one-time value from the CA’s previous response. A captured request cannot be sent again.',
-  ja: 'CA の直前の応答でもらった、1 回だけ使える値。盗み見た要求を送り直すことはできない。',
+  ja: 'CA の直前の応答でもらった、1 回だけ使える値です。盗み見た要求を送り直すことはできません。',
 }
 const JWS_TEXT: LocalizedText = {
   en: 'Made with the private account key over the whole request (JWS). Not computed here.',
-  ja: 'アカウントの秘密鍵で、要求の全体に付ける署名（JWS）。ここでは計算しない。',
+  ja: 'アカウントの秘密鍵で、要求の全体に付ける署名（JWS）です。ここでは計算しません。',
 }
 
 interface AcmeExchange {
@@ -354,7 +354,7 @@ function acmeClient(applicant: Applicant): Acme {
               value: JSON.stringify(applicant.key),
               description: {
                 en: 'The public half of the account key. The CA remembers it, and from now on it recognizes this account by its signature.',
-                ja: 'アカウント鍵の公開鍵。CA はこれを覚え、これ以降は署名でこのアカウントだとわかる。',
+                ja: 'アカウント鍵の公開鍵です。CA はこれを覚え、これ以降は署名でこのアカウントだとわかります。',
               },
             }
           : { name: 'protected.kid', value: applicant.accountUrl },
@@ -386,7 +386,7 @@ const AS_GET: PacketField = {
   value: '(empty)',
   description: {
     en: 'POST-as-GET: a read is also a signed POST, with an empty payload.',
-    ja: 'POST-as-GET。読むだけのときも、中身が空の署名付きの POST で送る。',
+    ja: 'POST-as-GET です。読むだけのときも、中身が空の署名付きの POST で送ります。',
   },
 }
 
@@ -409,7 +409,7 @@ function accountStep(acme: Acme, situation: Situation): StepBody {
         highlight: true,
         description: {
           en: 'The account URL. Later requests name it as kid instead of repeating the key.',
-          ja: 'アカウントの URL。この後の要求は、鍵の代わりにこれを kid に書く。',
+          ja: 'アカウントの URL です。この後の要求は、鍵の代わりにこれを kid に書きます。',
         },
       },
       { name: 'status', value: 'valid' },
@@ -423,11 +423,11 @@ function accountStep(acme: Acme, situation: Situation): StepBody {
     description: attack
       ? {
           en: 'An attacker makes a key pair and registers with the CA like anybody else. There is nothing to stop them: an account proves nothing about any domain. It is only a key that later requests are signed with.',
-          ja: '攻撃者が鍵のペアを作り、ほかの人と同じように CA に登録する。止めるものはない。アカウントは、どのドメインについても何も示さない。この後の要求に署名する鍵というだけ。',
+          ja: '攻撃者が鍵のペアを作り、ほかの人と同じように CA に登録します。止めるものはありません。アカウントは、どのドメインについても何も示しません。この後の要求に署名する鍵というだけです。',
         }
       : {
           en: `The software on the web server (the ACME client) makes a key pair, the account key, and registers the public half with the CA. Every later request is signed with the private half. All of this runs over HTTPS. An account alone proves nothing about ${HOST}.`,
-          ja: `Web サーバーのソフトウェア（ACME クライアント）が鍵のペア（アカウント鍵）を作り、公開鍵を CA に登録する。この後の要求には、すべて秘密鍵で署名する。やり取りはどれも HTTPS の上。アカウントだけでは、${HOST} について何も示していない。`,
+          ja: `Web サーバーのソフトウェア（ACME クライアント）が鍵のペア（アカウント鍵）を作り、公開鍵を CA に登録します。この後の要求には、すべて秘密鍵で署名します。やり取りはどれも HTTPS の上です。アカウントだけでは、${HOST} について何も示していません。`,
         },
     events: [
       set(DNS, RECORDS, zone(situation)),
@@ -462,7 +462,7 @@ function orderStep(acme: Acme, situation: Situation): StepBody {
         value: `https://${ACME_HOST}/acme/authz/31`,
         description: {
           en: 'What must be proven first: one authorization for each name.',
-          ja: '先に示さなければならないこと。名前ごとに 1 つの認可がある。',
+          ja: '先に示さなければならないことです。名前ごとに 1 つの認可があります。',
         },
       },
       {
@@ -470,7 +470,7 @@ function orderStep(acme: Acme, situation: Situation): StepBody {
         value: `https://${ACME_HOST}/acme/order/7/finalize`,
         description: {
           en: 'Where the CSR goes, but only once the order is ready.',
-          ja: 'CSR の送り先。ただし、注文が ready になってから。',
+          ja: 'CSR の送り先です。ただし、注文が ready になってからです。',
         },
       },
     ],
@@ -479,16 +479,16 @@ function orderStep(acme: Acme, situation: Situation): StepBody {
     situation === 'attacker'
       ? {
           en: `The attacker orders a certificate for ${HOST}, a name they do not control. The CA accepts the order: asking is free. The order stays pending until its authorization is valid.`,
-          ja: `攻撃者が、自分では管理していない ${HOST} の証明書を注文する。CA は注文を受け付ける。頼むだけならだれでもできる。注文は、その認可が valid になるまで pending のまま。`,
+          ja: `攻撃者が、自分では管理していない ${HOST} の証明書を注文します。CA は注文を受け付けます。頼むだけならだれでもできます。注文は、その認可が valid になるまで pending のままです。`,
         }
       : situation === 'wildcard'
         ? {
             en: `The server orders a certificate for ${WILDCARD}: every name with exactly one label in front of example.com, such as ${HOST}. It covers neither example.com itself nor a.b.example.com. The order is pending until control of example.com is proven.`,
-            ja: `サーバーが ${WILDCARD} の証明書を注文する。example.com の前にラベルがちょうど 1 つ付く名前（${HOST} など）のすべてに使える。example.com そのものや a.b.example.com には使えない。注文は、example.com の管理を示すまで pending。`,
+            ja: `サーバーが ${WILDCARD} の証明書を注文します。example.com の前にラベルがちょうど 1 つ付く名前（${HOST} など）のすべてに使えます。example.com そのものや a.b.example.com には使えません。注文は、example.com の管理を示すまで pending です。`,
           }
         : {
             en: `The server orders a certificate for ${HOST}. The CA answers with an order that is still pending, and points to an authorization: the proof it wants before it issues anything. No CSR and no certificate key are involved yet.`,
-            ja: `サーバーが ${HOST} の証明書を注文する。CA は、まだ pending の注文を返し、認可（発行の前に求める証明）の場所を示す。CSR も証明書の鍵も、まだ出てこない。`,
+            ja: `サーバーが ${HOST} の証明書を注文します。CA は、まだ pending の注文を返し、認可（発行の前に求める証明）の場所を示します。CSR も証明書の鍵も、まだ出てきません。`,
           }
   return {
     id: 'order',
@@ -543,7 +543,7 @@ function challengeStep(acme: Acme, situation: Situation): StepBody {
         value: wildcard ? 'dns-01' : 'http-01\ndns-01',
         description: {
           en: 'Ways to prove control. Passing any one of them is enough.',
-          ja: '管理を示す方法。どれか 1 つに合格すればよい。',
+          ja: '管理を示す方法です。どれか 1 つに合格すればよいです。',
         },
       },
       {
@@ -552,7 +552,7 @@ function challengeStep(acme: Acme, situation: Situation): StepBody {
         highlight: true,
         description: {
           en: 'A random value chosen by the CA, so an old answer cannot be reused.',
-          ja: 'CA が選んだ乱数。前の答えを使い回せないようにする。',
+          ja: 'CA が選んだ乱数です。前の答えを使い回せないようにします。',
         },
       },
     ],
@@ -563,11 +563,11 @@ function challengeStep(acme: Acme, situation: Situation): StepBody {
     description: wildcard
       ? {
           en: 'For a wildcard the CA offers only dns-01. A file on one web server says something about one host, not about every name under example.com, so the Baseline Requirements do not accept http-01 here. The authorization is for example.com, with wildcard set to true.',
-          ja: 'ワイルドカードには、CA は dns-01 だけを出す。1 台の Web サーバーのファイルが示すのは 1 つのホストのことで、example.com の下のすべての名前のことではない。だから Baseline Requirements は、ここで http-01 を認めない。認可は example.com に対するもので、wildcard が true になる。',
+          ja: 'ワイルドカードには、CA は dns-01 だけを出します。1 台の Web サーバーのファイルが示すのは 1 つのホストのことで、example.com の下のすべての名前のことではありません。だから Baseline Requirements は、ここで http-01 を認めません。認可は example.com に対するもので、wildcard が true になります。',
         }
       : {
           en: `The authorization lists challenges: tasks only someone who controls ${HOST} can do. http-01 means “put this on the web server at that name”, and dns-01 means “put this in its DNS”. One is enough. This run uses http-01.`,
-          ja: `認可には、チャレンジが並んでいる。${HOST} を管理している人にしかできない課題のこと。http-01 は「その名前の Web サーバーにこれを置く」、dns-01 は「その DNS にこれを置く」。どれか 1 つでよい。ここでは http-01 を使う。`,
+          ja: `認可には、チャレンジが並んでいます。${HOST} を管理している人にしかできない課題のことです。http-01 は「その名前の Web サーバーにこれを置く」、dns-01 は「その DNS にこれを置く」という意味です。どれか 1 つでよいです。ここでは http-01 を使います。`,
         },
     events: [request, set(CA, OBJECTS, objects(ALL_PENDING)), response],
   }
@@ -589,7 +589,7 @@ function respondStep(acme: Acme, situation: Situation): StepBody {
         value: '{}',
         description: {
           en: 'An empty object: “I am ready, please check”. The answer itself is not sent here; the CA goes and looks for it.',
-          ja: '空のオブジェクト。「用意できたので確かめてほしい」の意味。答えそのものはここでは送らない。CA が見に行く。',
+          ja: '空のオブジェクトです。「用意できたので確かめてほしい」という意味です。答えそのものはここでは送らず、CA が見に行きます。',
         },
       },
     ],
@@ -610,7 +610,7 @@ function respondStep(acme: Acme, situation: Situation): StepBody {
       },
       description: {
         en: `To pass, the token joined with the attacker’s key thumbprint would have to appear on the web server at ${HOST}. The attacker can work out the value but has no way to put it there. They tell the CA to check anyway.`,
-        ja: `合格するには、トークンと攻撃者の鍵のサムプリントをつないだ値が、${HOST} の Web サーバーになければならない。攻撃者は、値は計算できても、そこに置く手段がない。それでも、CA に「確かめてよい」と伝える。`,
+        ja: `合格するには、トークンと攻撃者の鍵のサムプリントをつないだ値が、${HOST} の Web サーバーになければなりません。攻撃者は、値は計算できても、そこに置く手段がありません。それでも、CA に「確かめてよい」と伝えます。`,
       },
       events,
     }
@@ -623,7 +623,7 @@ function respondStep(acme: Acme, situation: Situation): StepBody {
       title: { en: 'A TXT record holds the answer', ja: '答えを TXT レコードに置く' },
       description: {
         en: `The server joins the token and the thumbprint of its account key (the key authorization), hashes that with SHA-256, and publishes the result as a TXT record at ${name}. How the record gets there is not part of ACME; most clients call the DNS provider’s API. Then it tells the CA to check.`,
-        ja: `サーバーは、トークンとアカウント鍵のサムプリントをつなぎ（key authorization）、SHA-256 のハッシュを取って、${name} の TXT レコードとして公開する。レコードの置き方は ACME の範囲外で、多くのクライアントは DNS 事業者の API を呼ぶ。それから CA に「確かめてよい」と伝える。`,
+        ja: `サーバーは、トークンとアカウント鍵のサムプリントをつなぎ（key authorization）、SHA-256 のハッシュを取って、${name} の TXT レコードとして公開します。レコードの置き方は ACME の範囲外で、多くのクライアントは DNS 事業者の API を呼びます。それから CA に「確かめてよい」と伝えます。`,
       },
       events: [
         send({
@@ -641,13 +641,13 @@ function respondStep(acme: Acme, situation: Situation): StepBody {
               highlight: true,
               description: {
                 en: 'base64url(SHA-256(token.thumbprint)), computed from the values shown here.',
-                ja: 'base64url(SHA-256(token.thumbprint))。ここに出ている値から計算したもの。',
+                ja: 'base64url(SHA-256(token.thumbprint)) です。ここに出ている値から計算したものです。',
               },
             },
           ],
           description: {
             en: 'A call to the DNS provider’s API. It differs from provider to provider.',
-            ja: 'DNS 事業者の API の呼び出し。形は事業者ごとに違う。',
+            ja: 'DNS 事業者の API の呼び出しです。形は事業者ごとに違います。',
           },
         }),
         set(DNS, RECORDS, zone(situation, true)),
@@ -661,7 +661,7 @@ function respondStep(acme: Acme, situation: Situation): StepBody {
     title: { en: 'A file holds the answer', ja: '答えをファイルに置く' },
     description: {
       en: 'The server joins the token and the thumbprint (a hash) of its account key with a dot. This is the key authorization. It puts that text at /.well-known/acme-challenge/ followed by the token, then tells the CA to check. The thumbprint ties the answer to this account: the same file is useless to anybody else.',
-      ja: 'サーバーは、トークンと、アカウント鍵のサムプリント（ハッシュ）を . でつなぐ。これが key authorization。その文字列を /.well-known/acme-challenge/ の下のトークンの名前で置いてから、CA に「確かめてよい」と伝える。サムプリントがあるので、答えはこのアカウントだけのもの。ほかの人がこのファイルを使うことはできない。',
+      ja: 'サーバーは、トークンと、アカウント鍵のサムプリント（ハッシュ）を . でつなぎます。これが key authorization です。その文字列を /.well-known/acme-challenge/ の下のトークンの名前で置いてから、CA に「確かめてよい」と伝えます。サムプリントがあるので、答えはこのアカウントだけのものになり、ほかの人がこのファイルを使うことはできません。',
     },
     events: [
       set(SERVER, RESPONSE, `/.well-known/acme-challenge/${applicant.token}\n${keyAuth}`),
@@ -704,7 +704,7 @@ function challengeGet(token: string): StepEvent {
         value: '80',
         description: {
           en: 'The first request always goes to port 80 over plain HTTP: the server may not have a certificate yet. The CA may follow a redirect from there, even to HTTPS.',
-          ja: '最初の要求は、必ずポート 80 への暗号化なしの HTTP。サーバーには、まだ証明書がないかもしれないから。そこからのリダイレクトは、HTTPS へのものでも、CA がたどってよい。',
+          ja: '最初の要求は、必ずポート 80 への暗号化なしの HTTP です。サーバーには、まだ証明書がないかもしれないからです。そこからのリダイレクトは、HTTPS へのものでも、CA がたどってよいです。',
         },
       },
     ],
@@ -718,7 +718,7 @@ function validateHttpStep(): StepBody {
     title: { en: 'The CA fetches the file itself', ja: 'CA が自分でファイルを取りに来る' },
     description: {
       en: `The CA looks up ${HOST} in DNS and asks that address for the file over plain HTTP. The body matches the key authorization the CA worked out itself, so whoever holds this account also controls what ${HOST} serves. Public CAs repeat the check from several distant places (drawn once here), so fooling one network path is not enough.`,
-      ja: `CA は DNS で ${HOST} を引き、そのアドレスに、暗号化なしの HTTP でファイルを求める。中身は、CA が自分で計算した key authorization と一致した。つまり、このアカウントの持ち主は、${HOST} が返す内容も管理している。公開の CA は、離れた複数の場所から同じことを確かめる（図では 1 回だけ描く）。1 つの経路をだますだけでは足りない。`,
+      ja: `CA は DNS で ${HOST} を引き、そのアドレスに、暗号化なしの HTTP でファイルを求めます。中身は、CA が自分で計算した key authorization と一致しました。つまり、このアカウントの持ち主は、${HOST} が返す内容も管理しています。公開の CA は、離れた複数の場所から同じことを確かめます（図では 1 回だけ描きます）。1 つの経路をだますだけでは足りません。`,
     },
     events: [
       ...addressLookup(),
@@ -737,7 +737,7 @@ function validateHttpStep(): StepBody {
             highlight: true,
             description: {
               en: 'token.thumbprint, computed from the token and the account key shown here.',
-              ja: 'token.thumbprint。ここに出ているトークンとアカウント鍵から計算したもの。',
+              ja: 'token.thumbprint です。ここに出ているトークンとアカウント鍵から計算したものです。',
             },
           },
         ],
@@ -757,7 +757,7 @@ function validateDnsStep(): StepBody {
     title: { en: 'The CA reads the TXT record', ja: 'CA が TXT レコードを読む' },
     description: {
       en: `The CA asks DNS for the TXT record at ${name} and compares it with the hash it worked out itself. They match, so whoever holds this account also controls the DNS of example.com. The CA never contacted a web server: dns-01 also works for hosts that cannot be reached from the Internet.`,
-      ja: `CA は DNS に ${name} の TXT レコードを尋ね、自分で計算したハッシュと比べる。一致したので、このアカウントの持ち主は example.com の DNS も管理している。CA は Web サーバーには一度も触れていない。dns-01 は、インターネットから届かないホストにも使える。`,
+      ja: `CA は DNS に ${name} の TXT レコードを尋ね、自分で計算したハッシュと比べます。一致したので、このアカウントの持ち主は example.com の DNS も管理しています。CA は Web サーバーには一度も触れていません。dns-01 は、インターネットから届かないホストにも使えます。`,
     },
     events: [
       send({
@@ -812,7 +812,7 @@ function caaStep(situation: 'http01' | 'wildcard' | 'caa'): StepBody {
                 highlight: true,
                 description: {
                   en: `Only the CA known as ${record.value} may issue for example.com and the names below it.`,
-                  ja: `example.com とその下の名前に発行してよいのは、${record.value} という CA だけ。`,
+                  ja: `example.com とその下の名前に発行してよいのは、${record.value} という CA だけです。`,
                 },
               },
             ]
@@ -822,7 +822,7 @@ function caaStep(situation: 'http01' | 'wildcard' | 'caa'): StepBody {
                 value: '(empty)',
                 description: {
                   en: 'No CAA record at this name, so the CA climbs to the parent.',
-                  ja: 'この名前には CAA レコードがないので、CA は 1 つ上の名前へ進む。',
+                  ja: 'この名前には CAA レコードがないので、CA は 1 つ上の名前へ進みます。',
                 },
               },
             ],
@@ -837,11 +837,11 @@ function caaStep(situation: 'http01' | 'wildcard' | 'caa'): StepBody {
     situation === 'wildcard'
       ? {
           en: 'For a wildcard the search starts at example.com.',
-          ja: 'ワイルドカードの場合は、example.com から探し始める。',
+          ja: 'ワイルドカードの場合は、example.com から探し始めます。',
         }
       : {
           en: `There is no record at ${HOST}, so the CA climbs to example.com.`,
-          ja: `${HOST} にはレコードがないので、CA は example.com に上がる。`,
+          ja: `${HOST} にはレコードがないので、CA は example.com に上がります。`,
         }
   if (!decision.allowed) {
     return {
@@ -849,7 +849,7 @@ function caaStep(situation: 'http01' | 'wildcard' | 'caa'): StepBody {
       title: { en: 'CAA names a different CA', ja: 'CAA には別の CA が書いてある' },
       description: {
         en: `Before issuing, a CA must check the domain’s CAA records. ${path.en} It finds that only ${OTHER_ISSUER} may issue. This CA is ${ISSUER}, so it must refuse, even though the server has just proven control of the domain. This CA reports it as a failed challenge.`,
-        ja: `発行の前に、CA はドメインの CAA レコードを必ず確かめる。${path.ja}そこには、発行してよいのは ${OTHER_ISSUER} だけと書いてある。この CA は ${ISSUER} なので、サーバーがドメインの管理を示したばかりでも、断らなければならない。この CA は、チャレンジの失敗として知らせる。`,
+        ja: `発行の前に、CA はドメインの CAA レコードを必ず確かめます。${path.ja}そこには、発行してよいのは ${OTHER_ISSUER} だけと書いてあります。この CA は ${ISSUER} なので、サーバーがドメインの管理を示したばかりでも、断らなければなりません。この CA は、チャレンジの失敗として知らせます。`,
       },
       events: [...lookups, set(CA, CHECKS, result), set(CA, OBJECTS, objects(REFUSED))],
     }
@@ -859,7 +859,7 @@ function caaStep(situation: 'http01' | 'wildcard' | 'caa'): StepBody {
     title: { en: 'CAA: may this CA issue?', ja: 'CAA: この CA が発行してよいか' },
     description: {
       en: `Before issuing, a CA must check the domain’s CAA records, where the owner lists the CAs it uses. ${path.en} It finds its own name, ${ISSUER}, so it may go on. No record at all would also mean “any CA may issue”. The challenge and the authorization become valid, and the order becomes ready.`,
-      ja: `発行の前に、CA はドメインの CAA レコードを必ず確かめる。所有者が、自分の使う CA を書いておく場所。${path.ja}自分の名前 ${ISSUER} があったので、先に進める。レコードがどこにもなければ「どの CA でもよい」になる。チャレンジと認可は valid に、注文は ready になる。`,
+      ja: `発行の前に、CA はドメインの CAA レコードを必ず確かめます。所有者が、自分の使う CA を書いておく場所です。${path.ja}自分の名前 ${ISSUER} があったので、先に進めます。レコードがどこにもなければ「どの CA でもよい」になります。チャレンジと認可は valid に、注文は ready になります。`,
     },
     events: [
       ...lookups,
@@ -894,7 +894,7 @@ function blockedStep(): StepBody {
           value: http01Url(HOST, HTTP_TOKEN),
           description: {
             en: 'The request the CA wants to send once the connection is open.',
-            ja: '接続が開いたら CA が送りたい要求。',
+            ja: '接続が開いたら CA が送りたい要求です。',
           },
         },
       ],
@@ -910,7 +910,7 @@ function blockedStep(): StepBody {
     title: { en: 'The CA cannot reach port 80', ja: 'CA がポート 80 に届かない' },
     description: {
       en: 'The file is in place, but a firewall in front of the server drops connections to port 80. “We only use HTTPS” is a common reason to close it. http-01 cannot use another port, so the CA gets no answer, tries again, and gives up. How often and how long it tries is up to the CA (10 seconds is an example).',
-      ja: 'ファイルは置いてあるが、サーバーの前のファイアウォールが、ポート 80 への接続を捨てている。「HTTPS しか使わないから」と閉じていることは多い。http-01 はほかのポートを使えないので、CA には答えが返らず、もう一度試してからあきらめる。試す回数と待つ時間は CA が決める（10 秒は例の値）。',
+      ja: 'ファイルは置いてありますが、サーバーの前のファイアウォールが、ポート 80 への接続を捨てています。「HTTPS しか使わないから」と閉じていることは多いです。http-01 はほかのポートを使えないので、CA には答えが返らず、もう一度試してからあきらめます。試す回数と待つ時間は CA が決めます（10 秒は例の値です）。',
     },
     events: [
       ...addressLookup(),
@@ -930,7 +930,7 @@ function attackFailsStep(): StepBody {
     title: { en: 'The CA asks the real server', ja: 'CA は本物のサーバーに尋ねる' },
     description: {
       en: `The CA does not ask the attacker for the proof. It looks up ${HOST} in DNS and goes to the real server, which knows nothing about this order and answers 404. Even a file from the real server’s own order would not help: it ends in the thumbprint of a different account key.`,
-      ja: `CA は、証拠を攻撃者に求めない。DNS で ${HOST} を引き、本物のサーバーに行く。本物のサーバーはこの注文を知らないので、404 を返す。もし本物のサーバー自身の注文のファイルがあっても、役に立たない。末尾のサムプリントが、別のアカウント鍵のものだから。`,
+      ja: `CA は、証拠を攻撃者に求めません。DNS で ${HOST} を引き、本物のサーバーに行きます。本物のサーバーはこの注文を知らないので、404 を返します。もし本物のサーバー自身の注文のファイルがあっても、役に立ちません。末尾のサムプリントが、別のアカウント鍵のものだからです。`,
     },
     events: [
       ...addressLookup(),
@@ -948,7 +948,7 @@ function attackFailsStep(): StepBody {
             value: keyAuthorization(HTTP_TOKEN, ATTACKER_KEY),
             description: {
               en: `What the CA wanted to see: the token and the thumbprint of the attacker’s account key (${jwkThumbprint(ATTACKER_KEY)}).`,
-              ja: `CA が期待していた中身。トークンと、攻撃者のアカウント鍵のサムプリント（${jwkThumbprint(ATTACKER_KEY)}）。`,
+              ja: `CA が期待していた中身です。トークンと、攻撃者のアカウント鍵のサムプリント（${jwkThumbprint(ATTACKER_KEY)}）です。`,
             },
           },
         ],
@@ -972,21 +972,21 @@ const FAILURE_TEXT: Readonly<
     title: { en: 'The order fails', ja: '注文は失敗する' },
     description: {
       en: 'The client asks for the result and learns that the challenge is invalid (error type: connection). invalid is final: the server must open port 80, or switch to dns-01, and then place a new order. If this was a renewal, the old certificate keeps working until it expires, which is why clients renew well ahead of time.',
-      ja: 'クライアントが結果を尋ねると、チャレンジは invalid（エラーの型は connection）。invalid は最後の状態なので、ポート 80 を開けるか dns-01 に切り替えてから、注文をやり直す。更新のときの失敗なら、古い証明書は期限まで使える。だからクライアントは、期限よりかなり前に更新する。',
+      ja: 'クライアントが結果を尋ねると、チャレンジは invalid でした（エラーの型は connection）。invalid は最後の状態なので、ポート 80 を開けるか dns-01 に切り替えてから、注文をやり直します。更新のときの失敗なら、古い証明書は期限まで使えます。だからクライアントは、期限よりかなり前に更新します。',
     },
   },
   caa: {
     title: { en: 'The order is refused', ja: '注文は断られる' },
     description: {
       en: `The client asks for the result and gets the error type caa. The fix is in DNS, not on the web server: the owner adds a CAA record for ${ISSUER}, or orders from ${OTHER_ISSUER} instead. If the owner did not place this order at all, CAA has just stopped a certificate nobody wanted.`,
-      ja: `クライアントが結果を尋ねると、エラーの型は caa。直す場所は Web サーバーではなく DNS。所有者が ${ISSUER} の CAA レコードを足すか、${OTHER_ISSUER} に注文する。もし所有者に注文した覚えがないなら、望んでいない証明書を CAA が止めたことになる。`,
+      ja: `クライアントが結果を尋ねると、エラーの型は caa でした。直す場所は Web サーバーではなく DNS です。所有者が ${ISSUER} の CAA レコードを足すか、${OTHER_ISSUER} に注文します。もし所有者に注文した覚えがないなら、望んでいない証明書を CAA が止めたことになります。`,
     },
   },
   attacker: {
     title: { en: 'No certificate for the attacker', ja: '攻撃者に証明書は渡らない' },
     description: {
       en: `The attacker gets an invalid order and no certificate. Domain validation holds as long as the attacker controls neither the web server, nor the DNS, nor the network path to them. It says nothing about who runs a site: for a domain of their own, such as a look-alike name, the attacker would get a certificate like anyone else.`,
-      ja: `攻撃者に残るのは invalid の注文だけで、証明書はない。攻撃者が、Web サーバーも、DNS も、そこへの経路も握っていないかぎり、ドメインの検証は破れない。ただし、サイトをだれが運営しているかは何も示さない。見た目の似た名前など、攻撃者が自分で持っているドメインなら、ほかの人と同じように証明書を取れる。`,
+      ja: '攻撃者に残るのは invalid の注文だけで、証明書はありません。攻撃者が、Web サーバーも、DNS も、そこへの経路も握っていないかぎり、ドメインの検証は破れません。ただし、サイトをだれが運営しているかは何も示しません。見た目の似た名前など、攻撃者が自分で持っているドメインなら、ほかの人と同じように証明書を取れます。',
     },
   },
 }
@@ -1038,7 +1038,7 @@ function finalizeStep(acme: Acme, situation: 'http01' | 'wildcard'): StepBody {
         highlight: true,
         description: {
           en: 'A new key pair, not the account key. Only the public half is in the CSR.',
-          ja: '新しい鍵のペア。アカウント鍵とは別。CSR に入るのは公開鍵だけ。',
+          ja: '新しい鍵のペアで、アカウント鍵とは別です。CSR に入るのは公開鍵だけです。',
         },
       },
       {
@@ -1046,7 +1046,7 @@ function finalizeStep(acme: Acme, situation: 'http01' | 'wildcard'): StepBody {
         value: identifier,
         description: {
           en: 'Must be exactly the names in the order.',
-          ja: '注文した名前とちょうど同じでなければならない。',
+          ja: '注文した名前とちょうど同じでなければなりません。',
         },
       },
       {
@@ -1054,7 +1054,7 @@ function finalizeStep(acme: Acme, situation: 'http01' | 'wildcard'): StepBody {
         value: '(signature)',
         description: {
           en: 'Made with the private certificate key: it shows the server holds that key.',
-          ja: '証明書の秘密鍵で付けた署名。サーバーがその鍵を持っていることを示す。',
+          ja: '証明書の秘密鍵で付けた署名です。サーバーがその鍵を持っていることを示します。',
         },
       },
     ],
@@ -1067,7 +1067,7 @@ function finalizeStep(acme: Acme, situation: 'http01' | 'wildcard'): StepBody {
     title: { en: 'Now the server sends a CSR', ja: 'ここで CSR を送る' },
     description: {
       en: 'The order is ready. Only now does the server send a certificate signing request (CSR): the names, the public half of a second key pair made for this certificate, and a signature. The private key stays on the server. The CA never sees it and never needs it.',
-      ja: '注文が ready になった。ここで初めて、サーバーは CSR（証明書署名要求）を送る。中身は、名前と、この証明書のために作った 2 つ目の鍵のペアの公開鍵と、署名。秘密鍵はサーバーから出ない。CA が見ることはなく、必要もない。',
+      ja: '注文が ready になりました。ここで初めて、サーバーは CSR（証明書署名要求）を送ります。中身は、名前と、この証明書のために作った 2 つ目の鍵のペアの公開鍵と、署名です。秘密鍵はサーバーから出ません。CA が見ることはなく、必要もありません。',
     },
     events: [
       poll.request,
@@ -1090,7 +1090,7 @@ function precertStep(situation: 'http01' | 'wildcard'): StepBody {
     },
     description: {
       en: 'The CA signs a precertificate: the same contents plus a “poison” extension, so that nobody can use it as a certificate. It sends this to Certificate Transparency (CT) logs, public lists that can only grow, and each log returns a signed timestamp (SCT). Anyone can watch the logs, so the owner of example.com can notice a certificate they never asked for.',
-      ja: 'CA はプレ証明書に署名する。中身は同じだが「毒」の拡張が入っていて、証明書としては使えない。これを Certificate Transparency（CT）のログに送る。追記しかできない公開の一覧で、それぞれのログが署名付きのタイムスタンプ（SCT）を返す。ログはだれでも見張れるので、example.com の所有者は、頼んだ覚えのない証明書に気づける。',
+      ja: 'CA はプレ証明書に署名します。中身は同じですが「毒」の拡張が入っていて、証明書としては使えません。これを Certificate Transparency（CT）のログに送ります。追記しかできない公開の一覧で、それぞれのログが署名付きのタイムスタンプ（SCT）を返します。ログはだれでも見張れるので、example.com の所有者は、頼んだ覚えのない証明書に気づけます。',
     },
     events: [
       send({
@@ -1107,7 +1107,7 @@ function precertStep(situation: 'http01' | 'wildcard'): StepBody {
             value: LOG_HOST,
             description: {
               en: 'One of several. Browsers want SCTs from more than one log.',
-              ja: 'いくつかあるうちの 1 つ。ブラウザーは、複数のログの SCT を求める。',
+              ja: 'いくつかあるうちの 1 つです。ブラウザーは、複数のログの SCT を求めます。',
             },
           },
           { name: 'subjectAltName', value: identifier },
@@ -1117,7 +1117,7 @@ function precertStep(situation: 'http01' | 'wildcard'): StepBody {
             highlight: true,
             description: {
               en: 'A critical extension that no TLS client understands, so all of them reject it.',
-              ja: 'どの TLS クライアントも知らない、critical の拡張。だから必ず拒まれる。',
+              ja: 'どの TLS クライアントも知らない、critical の拡張です。だから必ず拒まれます。',
             },
           },
         ],
@@ -1137,7 +1137,7 @@ function precertStep(situation: 'http01' | 'wildcard'): StepBody {
             value: String(Date.parse(`${NOT_BEFORE}T00:00:00Z`)),
             description: {
               en: 'Milliseconds since 1970.',
-              ja: '1970 年からのミリ秒。',
+              ja: '1970 年からのミリ秒です。',
             },
           },
           {
@@ -1145,7 +1145,7 @@ function precertStep(situation: 'http01' | 'wildcard'): StepBody {
             value: '(signature)',
             description: {
               en: 'The log’s promise to include this entry.',
-              ja: 'この記録を必ず載せるという、ログの約束。',
+              ja: 'この記録を必ず載せるという、ログの約束です。',
             },
           },
         ],
@@ -1184,7 +1184,7 @@ function issueStep(acme: Acme, situation: 'http01' | 'wildcard'): StepBody {
         value: `${NOT_BEFORE} – ${NOT_AFTER}`,
         description: {
           en: '197 days. The limit is 200 days for certificates issued from 2026-03-15, then 100 days (from 2027-03-15) and 47 days (from 2029-03-15). Many ACME CAs issue for 90 days or less.',
-          ja: '197 日。上限は、2026-03-15 からの発行で 200 日。その後は 100 日（2027-03-15 から）、47 日（2029-03-15 から）になる。ACME の CA の多くは、90 日以下で発行する。',
+          ja: '197 日です。上限は、2026-03-15 からの発行で 200 日です。その後は 100 日（2027-03-15 から）、47 日（2029-03-15 から）になります。ACME の CA の多くは、90 日以下で発行します。',
         },
       },
       {
@@ -1192,7 +1192,7 @@ function issueStep(acme: Acme, situation: 'http01' | 'wildcard'): StepBody {
         value: '(SCTs from several logs)',
         description: {
           en: 'The signed timestamps, embedded in the certificate. Browsers check them.',
-          ja: '署名付きのタイムスタンプ。証明書に埋め込まれていて、ブラウザーが確かめる。',
+          ja: '署名付きのタイムスタンプです。証明書に埋め込まれていて、ブラウザーが確かめます。',
         },
       },
       {
@@ -1200,7 +1200,7 @@ function issueStep(acme: Acme, situation: 'http01' | 'wildcard'): StepBody {
         value: 'Example Intermediate CA',
         description: {
           en: 'The intermediate certificate comes along, so the server can send the whole chain.',
-          ja: '中間証明書も付いてくる。サーバーがチェーンを送れるようにするため。',
+          ja: '中間証明書も付いてきます。サーバーがチェーンを送れるようにするためです。',
         },
       },
     ],
@@ -1210,7 +1210,7 @@ function issueStep(acme: Acme, situation: 'http01' | 'wildcard'): StepBody {
     title: { en: 'The certificate is issued', ja: '証明書が発行される' },
     description: {
       en: 'The CA puts the SCTs into the final certificate and signs it with the key of its intermediate CA. The order is now valid and points to the certificate. The client downloads the whole chain. It is not secret: the server will send it to every visitor.',
-      ja: 'CA は SCT を入れた本物の証明書を作り、中間 CA の鍵で署名する。注文は valid になり、証明書の場所を示す。クライアントは、チェーンの全体をダウンロードする。これは秘密ではない。サーバーが、訪れたすべての人に送るものだから。',
+      ja: 'CA は SCT を入れた本物の証明書を作り、中間 CA の鍵で署名します。注文は valid になり、証明書の場所を示します。クライアントは、チェーンの全体をダウンロードします。これは秘密ではありません。サーバーが、訪れたすべての人に送るものだからです。',
     },
     events: [
       set(CA, OBJECTS, objects({ ...VALIDATED, order: 'valid' })),
@@ -1230,7 +1230,7 @@ function installStep(situation: 'http01' | 'wildcard'): StepBody {
     title: { en: 'Installed, until the next renewal', ja: '設置して、次の更新まで使う' },
     description: {
       en: `The client removes the ${wildcard ? 'TXT record' : 'challenge file'} and gives the chain and the private key to the web server. From now on the TLS handshake works for ${wildcard ? `names such as ${HOST}` : HOST}. Nobody had to do anything by hand, so the client can repeat the whole run well before ${NOT_AFTER}. Short lifetimes are practical only because of this.`,
-      ja: `クライアントは${wildcard ? ' TXT レコード' : 'チャレンジのファイル'}を片付け、チェーンと秘密鍵を Web サーバーに渡す。これで${wildcard ? `、${HOST} などの名前` : ` ${HOST} `}の TLS のハンドシェイクができる。人の手は一度も要らなかった。だからクライアントは、${NOT_AFTER} よりかなり前に、同じことを繰り返せる。有効期間を短くできるのは、このおかげ。`,
+      ja: `クライアントは${wildcard ? ' TXT レコード' : 'チャレンジのファイル'}を片付け、チェーンと秘密鍵を Web サーバーに渡します。これで${wildcard ? `、${HOST} などの名前` : ` ${HOST} `}の TLS のハンドシェイクができます。人の手は一度も要りませんでした。だからクライアントは、${NOT_AFTER} よりかなり前に、同じことを繰り返せます。有効期間を短くできるのは、このおかげです。`,
     },
     events: [
       ...(wildcard

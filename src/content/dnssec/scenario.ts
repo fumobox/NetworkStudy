@@ -153,23 +153,23 @@ const EXAMPLE_ROW = {
 const TEXT = {
   do: {
     en: 'DO (DNSSEC OK) in the EDNS0 OPT record: “include the DNSSEC records (RRSIG, DS, DNSKEY) in the answer”',
-    ja: 'EDNS0 の OPT レコードの DO（DNSSEC OK）:「DNSSEC のレコード（RRSIG、DS、DNSKEY）も答えに入れてほしい」',
+    ja: 'EDNS0 の OPT レコードの DO（DNSSEC OK）です。「DNSSEC のレコード（RRSIG、DS、DNSKEY）も答えに入れてほしい」という意味です。',
   },
   upstreamFlags: {
     en: 'No RD: an iterative query. CD (checking disabled): a validating resolver sets it on every upstream query, because it checks the signatures itself',
-    ja: 'RD なし: 反復問い合わせ。CD（検証しない）: 検証するリゾルバーは、署名を自分で確かめるので、上流への問い合わせにはいつも立てる',
+    ja: 'RD なしは反復問い合わせです。CD（検証しない）は、検証するリゾルバーが署名を自分で確かめるため、上流への問い合わせにはいつも立てます。',
   },
   referral: {
     en: 'A referral: the servers for the next zone, and the DS record that links the two zones',
-    ja: '委任: 次のゾーンのサーバーと、2 つのゾーンをつなぐ DS レコード',
+    ja: '委任です。次のゾーンのサーバーと、2 つのゾーンをつなぐ DS レコードが入っています。',
   },
   rrsig: {
     en: 'RRSIG: type covered, algorithm (13 = ECDSAP256SHA256), labels, original TTL, expiration, inception, key tag of the signing key, and the signer’s zone. It signs the whole RRset',
-    ja: 'RRSIG: 署名する型、アルゴリズム（13 = ECDSAP256SHA256）、ラベルの数、元の TTL、期限、開始、署名した鍵の key tag、署名したゾーン。RRset 全体に署名する',
+    ja: 'RRSIG です。署名する型、アルゴリズム（13 = ECDSAP256SHA256）、ラベルの数、元の TTL、期限、開始、署名した鍵の key tag、署名したゾーンが入っています。RRset 全体に署名します。',
   },
   dnskey: {
     en: 'DNSKEY flags 257 = zone key + SEP (the key-signing key, KSK); 256 = zone key (the zone-signing key, ZSK). Protocol 3, algorithm 13',
-    ja: 'DNSKEY の flags 257 はゾーンの鍵 + SEP（鍵署名鍵、KSK）、256 はゾーンの鍵（ゾーン署名鍵、ZSK）。プロトコル 3、アルゴリズム 13',
+    ja: 'DNSKEY の flags 257 はゾーンの鍵 + SEP（鍵署名鍵、KSK）、256 はゾーンの鍵（ゾーン署名鍵、ZSK）です。プロトコル 3、アルゴリズム 13 です。',
   },
 } satisfies Record<string, LocalizedText>
 
@@ -274,11 +274,11 @@ function stubQuery(cd: boolean): Message {
       description: cd
         ? {
             en: 'RD: resolve it for me. AD in a query: “I understand the AD bit; tell me whether you validated”. CD (checking disabled): “give me the data even if it fails validation; I will check it myself”',
-            ja: 'RD: 解決してほしい。問い合わせの AD:「AD ビットを理解しているので、検証したかを教えてほしい」。CD（検証しない）:「検証に失敗してもデータをほしい。自分で確かめる」',
+            ja: 'RD: 解決してほしいという意味です。問い合わせの AD:「AD ビットを理解しているので、検証したかを教えてほしい」という意味です。CD（検証しない）:「検証に失敗してもデータをほしい。自分で確かめる」という意味です。',
           }
         : {
             en: 'RD: resolve it for me. AD in a query: “I understand the AD bit; tell me whether you validated”',
-            ja: 'RD: 解決してほしい。問い合わせの AD:「AD ビットを理解しているので、検証したかを教えてほしい」',
+            ja: 'RD: 解決してほしいという意味です。問い合わせの AD:「AD ビットを理解しているので、検証したかを教えてほしい」という意味です。',
           },
     },
   ]
@@ -288,7 +288,7 @@ function stubQuery(cd: boolean): Message {
       value: 'OPT, DO=1',
       description: {
         en: 'The PC also sets DO, so that it receives the RRSIGs and can check them itself',
-        ja: 'PC は DO も立てる。RRSIG を受け取って、自分で確かめられるようにするため',
+        ja: 'PC は DO も立てます。RRSIG を受け取って、自分で確かめられるようにするためです。',
       },
     })
   }
@@ -313,7 +313,7 @@ function startSteps(cd: boolean): Step[] {
       },
       description: {
         en: 'A validating resolver trusts exactly one thing without proof: the root zone’s key-signing key (KSK), configured as a trust anchor. IANA publishes it, and resolvers can follow its changes automatically (RFC 5011). Every other key and record must be proven, step by step, from this anchor. The keys and numbers on this page are made up.',
-        ja: '検証するリゾルバーが証明なしに信じるのは 1 つだけ。トラストアンカーとして設定した、ルートゾーンの鍵署名鍵（KSK）。IANA が公開していて、リゾルバーはその変更に自動でついていける（RFC 5011）。ほかの鍵とレコードは、すべてこのアンカーから一歩ずつ証明する。このページの鍵と番号は架空のもの。',
+        ja: '検証するリゾルバーが証明なしに信じるのは 1 つだけです。トラストアンカーとして設定した、ルートゾーンの鍵署名鍵（KSK）です。IANA が公開していて、リゾルバーはその変更に自動でついていけます（RFC 5011）。ほかの鍵とレコードは、すべてこのアンカーから一歩ずつ証明します。このページの鍵と番号は架空のものです。',
       },
       events: [set(RESOLVER, CHAIN, chain(ROOT_ROW.anchor))],
     },
@@ -326,11 +326,11 @@ function startSteps(cd: boolean): Step[] {
       description: cd
         ? {
             en: 'The PC asks for www.example.com. It sets AD to say it understands the AD bit, and also CD (checking disabled): it wants the data even if validation fails, because it will validate itself.',
-            ja: 'PC が www.example.com を問い合わせる。AD を立てて AD ビットを理解していることを示し、CD（検証しない）も立てる。自分で検証するので、検証に失敗してもデータがほしい。',
+            ja: 'PC が www.example.com を問い合わせます。AD を立てて AD ビットを理解していることを示し、CD（検証しない）も立てます。自分で検証するので、検証に失敗してもデータがほしいからです。',
           }
         : {
             en: 'The PC asks for www.example.com as usual. By setting AD in the query, it says it understands the AD bit in the answer: “tell me whether you validated this”.',
-            ja: 'PC はいつものように www.example.com を問い合わせる。問い合わせに AD を立てて、答えの AD ビットを理解していることを示す。「検証したかどうかを教えてほしい」。',
+            ja: 'PC はいつものように www.example.com を問い合わせます。問い合わせに AD を立てて、答えの AD ビットを理解していることを示します。「検証したかどうかを教えてほしい」という合図です。',
           },
       events: [send(stubQuery(cd))],
     },
@@ -348,7 +348,7 @@ function rootSteps(): Step[] {
       },
       description: {
         en: 'As in ordinary DNS, the root answers with a referral to the .com servers. Because the resolver set DO, the referral also carries the DS record for com. and its RRSIG. The DS lives in the parent zone (here the root) and holds a hash of the child’s KSK: it is how the parent vouches for the child’s key.',
-        ja: 'ふつうの DNS と同じく、ルートは .com のサーバーへの委任で答える。リゾルバーが DO を立てたので、委任には com. の DS レコードとその RRSIG も入っている。DS は親のゾーン（ここではルート）にあり、子の KSK のハッシュを持つ。親が子の鍵を保証するしくみ。',
+        ja: 'ふつうの DNS と同じく、ルートは .com のサーバーへの委任で答えます。リゾルバーが DO を立てたので、委任には com. の DS レコードとその RRSIG も入っています。DS は親のゾーン（ここではルート）にあり、子の KSK のハッシュを持ちます。親が子の鍵を保証するしくみです。',
       },
       events: [
         send(upstream('root-query', ROOT, 'A', QNAME)),
@@ -374,7 +374,7 @@ function rootSteps(): Step[] {
             ],
             description: {
               en: 'DS 2001 13 2: key tag 2001, algorithm 13, digest type 2 (SHA-256), then the digest (shortened here).',
-              ja: 'DS 2001 13 2: key tag 2001、アルゴリズム 13、ダイジェストの種類 2（SHA-256）、続いてダイジェスト（ここでは省略）。',
+              ja: 'DS 2001 13 2 は、key tag 2001、アルゴリズム 13、ダイジェストの種類 2（SHA-256）、続いてダイジェスト（ここでは省略）です。',
             },
           }),
         ),
@@ -390,7 +390,7 @@ function rootSteps(): Step[] {
       },
       description: {
         en: 'To check the RRSIG on the DS, the resolver needs the root’s keys. The root’s KSK matches the trust anchor, and the KSK’s signature over the whole DNSKEY set is valid, so the zone-signing key (ZSK) 1002 is genuine too. ZSK 1002 signed the DS for com., so that DS is now proven. By convention the KSK signs only the DNSKEY set and the ZSK signs everything else.',
-        ja: 'DS の RRSIG を確かめるには、ルートの鍵が要る。ルートの KSK はトラストアンカーと一致し、DNSKEY 全体への KSK の署名も正しいので、ゾーン署名鍵（ZSK）の 1002 も本物だとわかる。com. の DS に署名したのは ZSK 1002 なので、その DS も証明された。慣習として、KSK は DNSKEY だけに署名し、ZSK がそれ以外に署名する。',
+        ja: 'DS の RRSIG を確かめるには、ルートの鍵が要ります。ルートの KSK はトラストアンカーと一致し、DNSKEY 全体への KSK の署名も正しいので、ゾーン署名鍵（ZSK）の 1002 も本物だとわかります。com. の DS に署名したのは ZSK 1002 なので、その DS も証明されました。慣習として、KSK は DNSKEY だけに署名し、ZSK がそれ以外に署名します。',
       },
       events: [
         send(upstream('root-keys-query', ROOT, 'DNSKEY', '.')),
@@ -420,11 +420,11 @@ function comSteps(zone: Zone): Step[] {
       description: unsigned
         ? {
             en: 'example.com is not signed, so .com has no DS for it. Instead, the referral carries signed NSEC3 records: one matching com. itself, and one whose hash range covers example.com and whose Opt-Out flag allows unsigned delegations in that range. Together they prove that the delegation is deliberately unsigned. That makes it an insecure delegation, not a broken one.',
-            ja: 'example.com は署名されていないので、.com にはその DS がない。代わりに委任には、署名つきの NSEC3 レコードが入っている。1 つは com. そのものに一致し、もう 1 つはハッシュの範囲が example.com を覆い、Opt-Out のフラグでその範囲に署名のない委任を認める。2 つを合わせて、委任に署名がないのは意図したものだと証明する。これは壊れた委任ではなく、署名のない委任（insecure）。',
+            ja: 'example.com は署名されていないので、.com にはその DS がありません。代わりに委任には、署名つきの NSEC3 レコードが入っています。1 つは com. そのものに一致し、もう 1 つはハッシュの範囲が example.com を覆い、Opt-Out のフラグでその範囲に署名のない委任を認めます。2 つを合わせて、委任に署名がないのは意図したものだと証明します。これは壊れた委任ではなく、署名のない委任（insecure）です。',
           }
         : {
             en: 'The .com server refers the resolver to the example.com servers. The referral carries the DS record for example.com, signed by com.’s ZSK 2002.',
-            ja: '.com のサーバーは、example.com のサーバーへの委任で答える。委任には example.com の DS レコードが入っていて、com. の ZSK 2002 で署名されている。',
+            ja: '.com のサーバーは、example.com のサーバーへの委任で答えます。委任には example.com の DS レコードが入っていて、com. の ZSK 2002 で署名されています。',
           },
       events: [
         send(upstream('tld-query', TLD, 'A', QNAME)),
@@ -458,7 +458,7 @@ function comSteps(zone: Zone): Step[] {
                 description: unsigned
                   ? {
                       en: 'No DS. The first NSEC3 matches com. itself (the closest encloser). The second one’s hash range covers example.com, and its flags 1 = Opt-Out: unsigned delegations in that range may exist without their own NSEC3. Together they prove that there is no signed delegation for this name',
-                      ja: 'DS はない。1 つ目の NSEC3 は com. そのもの（最も近い上位の名前）に一致する。2 つ目はハッシュの範囲が example.com を覆い、flags 1 = Opt-Out なので、その範囲には自分の NSEC3 を持たない署名のない委任がありうる。2 つを合わせて、この名前に署名つきの委任がないことを証明する',
+                      ja: 'DS はありません。1 つ目の NSEC3 は com. そのもの（最も近い上位の名前）に一致します。2 つ目はハッシュの範囲が example.com を覆い、flags 1 = Opt-Out なので、その範囲には自分の NSEC3 を持たない署名のない委任がありえます。2 つを合わせて、この名前に署名つきの委任がないことを証明します。',
                     }
                   : TEXT.referral,
               },
@@ -486,7 +486,7 @@ function comSteps(zone: Zone): Step[] {
       },
       description: {
         en: `The resolver fetches com.’s keys. The hash of KSK 2001 equals the DS that the root signed, so the KSK is genuine; the KSK signed the DNSKEY set, so ZSK 2002 is genuine; and ZSK 2002 signed ${unsigned ? 'the NSEC3 record. The absence of a DS for example.com is now proven: the zone is Insecure, and its answers can only be treated as ordinary, unvalidated DNS.' : 'the DS for example.com. One more link is proven.'}`,
-        ja: `リゾルバーは com. の鍵を取る。KSK 2001 のハッシュは、ルートが署名した DS と一致するので、KSK は本物。その KSK が DNSKEY 全体に署名しているので ZSK 2002 も本物。ZSK 2002 は${unsigned ? ' NSEC3 レコードに署名している。これで example.com に DS がないことが証明された。ゾーンは Insecure（署名がない）で、その答えは検証されていないふつうの DNS として扱うしかない。' : ' example.com の DS に署名している。連鎖がもう 1 つつながった。'}`,
+        ja: `リゾルバーは com. の鍵を取ります。KSK 2001 のハッシュは、ルートが署名した DS と一致するので、KSK は本物です。その KSK が DNSKEY 全体に署名しているので ZSK 2002 も本物です。ZSK 2002 は${unsigned ? ' NSEC3 レコードに署名しています。これで example.com に DS がないことが証明されました。ゾーンは Insecure（署名がない）で、その答えは検証されていないふつうの DNS として扱うしかありません。' : ' example.com の DS に署名しています。連鎖がもう 1 つつながりました。'}`,
       },
       events: [
         send(upstream('tld-keys-query', TLD, 'DNSKEY', 'com.')),
@@ -549,7 +549,7 @@ function authAnswer(zone: Zone, cd: boolean): Message {
       ? {
           description: {
             en: 'Drawn from the example.com lane, but forged on the way: the address was changed, while the RRSIG is the genuine one over 192.0.2.10.',
-            ja: 'example.com のレーンから描いているが、途中で偽造されたもの。アドレスは書き換えられ、RRSIG は 192.0.2.10 に対する本物のまま。',
+            ja: 'example.com のレーンから描いていますが、途中で偽造されたものです。アドレスは書き換えられ、RRSIG は 192.0.2.10 に対する本物のままです。',
           },
         }
       : {}),
@@ -582,21 +582,21 @@ function exampleSteps(zone: Zone, cd: boolean): Step[] {
         zone === 'unsigned'
           ? {
               en: 'The authoritative server answers with the address and no RRSIG. Since the resolver already proved that example.com is unsigned, it does not expect one.',
-              ja: '権威サーバーはアドレスだけを返し、RRSIG はない。リゾルバーはすでに example.com に署名がないことを証明したので、RRSIG を期待しない。',
+              ja: '権威サーバーはアドレスだけを返し、RRSIG はありません。リゾルバーはすでに example.com に署名がないことを証明したので、RRSIG を期待しません。',
             }
           : zone === 'tampered'
             ? {
                 en: 'An attacker’s forged response wins the race against the real one: the address says 203.0.113.66. The attacker cannot produce a valid signature without example.com’s private key, so the RRSIG is still the one made over 192.0.2.10. The resolver cannot tell yet: it needs example.com’s keys first.',
-                ja: '攻撃者の偽の応答が本物より先に届く。アドレスは 203.0.113.66。攻撃者は example.com の秘密鍵を持たないので正しい署名は作れず、RRSIG は 192.0.2.10 に対して作られたもののまま。リゾルバーにはまだわからない。先に example.com の鍵が要る。',
+                ja: '攻撃者の偽の応答が本物より先に届きます。アドレスは 203.0.113.66 です。攻撃者は example.com の秘密鍵を持たないので正しい署名は作れず、RRSIG は 192.0.2.10 に対して作られたもののままです。リゾルバーにはまだわかりません。先に example.com の鍵が要ります。',
               }
             : zone === 'expired'
               ? {
                   en: 'The zone’s signatures were not renewed in time: every RRSIG expired on 2026-09-20, and today is 2026-10-01. Signatures are only valid between their inception and expiration times, so zones must be re-signed regularly.',
-                  ja: 'ゾーンの署名が期限までに更新されなかった。どの RRSIG も 2026-09-20 に期限が切れていて、今日は 2026-10-01。署名は開始と期限の間だけ有効なので、ゾーンは定期的に再署名しなければならない。',
+                  ja: 'ゾーンの署名が期限までに更新されませんでした。どの RRSIG も 2026-09-20 に期限が切れていて、今日は 2026-10-01 です。署名は開始と期限の間だけ有効なので、ゾーンは定期的に再署名しなければなりません。',
                 }
               : {
                   en: 'The authoritative server returns the A record together with its RRSIG, made with example.com’s ZSK 3002. An RRSIG signs a whole RRset (all the A records of the name together), not a single record.',
-                  ja: '権威サーバーは A レコードと、example.com の ZSK 3002 で作った RRSIG を返す。RRSIG は 1 つのレコードではなく、RRset 全体（その名前の A レコードすべて）に署名する。',
+                  ja: '権威サーバーは A レコードと、example.com の ZSK 3002 で作った RRSIG を返します。RRSIG は 1 つのレコードではなく、RRset 全体（その名前の A レコードすべて）に署名します。',
                 },
       events: [
         send(upstream('auth-query', AUTH, 'A', QNAME)),
@@ -621,16 +621,16 @@ function exampleSteps(zone: Zone, cd: boolean): Step[] {
       zone === 'tampered'
         ? {
             en: 'The keys check out: KSK 3001 matches the DS from com., and it signed the DNSKEY set. But ZSK 3002’s signature does not match the data received, because the address was changed after signing. The answer is Bogus.',
-            ja: '鍵は正しい。KSK 3001 は com. の DS と一致し、DNSKEY 全体に署名している。しかし受け取ったデータに ZSK 3002 の署名が合わない。署名の後でアドレスが書き換えられたから。答えは Bogus（偽物）。',
+            ja: '鍵は正しいです。KSK 3001 は com. の DS と一致し、DNSKEY 全体に署名しています。しかし受け取ったデータに ZSK 3002 の署名が合いません。署名の後でアドレスが書き換えられたからです。答えは Bogus（偽物）です。',
           }
         : zone === 'expired'
           ? {
               en: 'KSK 3001 still matches the DS from com., but the signatures over the DNSKEY set and over the A record both expired on 2026-09-20. A signature outside its validity period does not count, so nothing below the DS can be proven: the answer is Bogus.',
-              ja: 'KSK 3001 は com. の DS と一致するが、DNSKEY 全体への署名も A レコードへの署名も、2026-09-20 に期限が切れている。有効期間の外の署名は数えないので、DS より下は何も証明できない。答えは Bogus（偽物）。',
+              ja: 'KSK 3001 は com. の DS と一致しますが、DNSKEY 全体への署名も A レコードへの署名も、2026-09-20 に期限が切れています。有効期間の外の署名は数えないので、DS より下は何も証明できません。答えは Bogus（偽物）です。',
             }
           : {
               en: 'KSK 3001 matches the DS from com.; it signed the DNSKEY set, so ZSK 3002 is genuine; and ZSK 3002’s signature matches the A record. Every link from the root trust anchor down to the answer is proven: the answer is Secure.',
-              ja: 'KSK 3001 は com. の DS と一致し、DNSKEY 全体に署名しているので ZSK 3002 も本物。ZSK 3002 の署名は A レコードと合う。ルートのトラストアンカーから答えまで、すべてのつながりが証明された。答えは Secure（検証できた）。',
+              ja: 'KSK 3001 は com. の DS と一致し、DNSKEY 全体に署名しているので ZSK 3002 も本物です。ZSK 3002 の署名は A レコードと合います。ルートのトラストアンカーから答えまで、すべてのつながりが証明されました。答えは Secure（検証できた）です。',
             },
     events: [
       send(upstream('auth-keys-query', AUTH, 'DNSKEY', 'example.com.')),
@@ -688,7 +688,7 @@ function stubAnswer(options: DnssecOptions): Step {
       },
       description: {
         en: 'The resolver must not hand out data that failed validation, so it answers SERVFAIL (RCODE 2) instead of the address. The PC cannot tell from SERVFAIL alone whether the data was forged or a server was down; Extended DNS Errors (RFC 8914) can add the reason.',
-        ja: 'リゾルバーは検証に失敗したデータを渡してはいけないので、アドレスの代わりに SERVFAIL（RCODE 2）を返す。PC は SERVFAIL だけでは、データが偽造されたのか、サーバーが止まっていたのかを区別できない。Extended DNS Errors（RFC 8914）で理由を添えられる。',
+        ja: 'リゾルバーは検証に失敗したデータを渡してはいけないので、アドレスの代わりに SERVFAIL（RCODE 2）を返します。PC は SERVFAIL だけでは、データが偽造されたのか、サーバーが止まっていたのかを区別できません。Extended DNS Errors（RFC 8914）で理由を添えられます。',
       },
       events: [
         send(
@@ -705,7 +705,7 @@ function stubAnswer(options: DnssecOptions): Step {
                 highlight: true,
                 description: {
                   en: 'Server failure: the resolver could not produce a trustworthy answer',
-                  ja: 'サーバーの失敗: リゾルバーは信頼できる答えを作れなかった',
+                  ja: 'サーバーの失敗: リゾルバーは信頼できる答えを作れませんでした。',
                 },
               },
               { name: 'Answer', value: '(empty)' },
@@ -726,16 +726,16 @@ function stubAnswer(options: DnssecOptions): Step {
   const flagsDescription: LocalizedText = ad
     ? {
         en: `AD (authentic data): every RRset in the answer was validated. It is set because the query had AD${cd ? '. CD is copied from the query; this resolver validated anyway, so it still sets AD (some resolvers skip validation when CD is set)' : ''}`,
-        ja: `AD（認証されたデータ）: 答えのすべての RRset を検証できた。問い合わせに AD があったので立てる${cd ? '。CD は問い合わせからコピーする。このリゾルバーは検証したので AD も立てる（CD のときは検証しないリゾルバーもある）' : ''}`,
+        ja: `AD（認証されたデータ）: 答えのすべての RRset を検証できました。問い合わせに AD があったので立てます${cd ? '。CD は問い合わせからコピーします。このリゾルバーは検証したので AD も立てます（CD のときは検証しないリゾルバーもあります）' : ''}。`,
       }
     : bogus
       ? {
           en: 'CD is copied from the query. No AD: the data failed validation, but the PC asked for it anyway',
-          ja: 'CD は問い合わせからコピーする。AD はない。データは検証に失敗したが、PC がそれでもほしいと頼んだ',
+          ja: 'CD は問い合わせからコピーします。AD はありません。データは検証に失敗しましたが、PC がそれでもほしいと頼みました。',
         }
       : {
           en: `No AD: the zone is not signed, so there is nothing to validate${cd ? '. CD is copied from the query' : ''}`,
-          ja: `AD はない。ゾーンに署名がないので、検証するものがない${cd ? '。CD は問い合わせからコピーする' : ''}`,
+          ja: `AD はありません。ゾーンに署名がないので、検証するものがありません${cd ? '。CD は問い合わせからコピーします' : ''}。`,
         }
   const result = ad ? `${address} (AD)` : bogus ? `${address} (CD, no AD)` : `${address} (no AD)`
 
@@ -753,16 +753,16 @@ function stubAnswer(options: DnssecOptions): Step {
   const description: LocalizedText = ad
     ? {
         en: 'The resolver returns the address with the AD bit. DNSSEC secured the data, not the path: the last hop between the PC and the resolver is simply trusted here (or protected with DNS over TLS or HTTPS), and DNSSEC encrypts nothing, so anyone on the path can still read the question and the answer.',
-        ja: 'リゾルバーは AD ビットを立ててアドレスを返す。DNSSEC が守ったのはデータで、経路ではない。PC とリゾルバーの間の最後の区間は、ここでは信頼するものとしている（または DNS over TLS や HTTPS で守る）。DNSSEC は何も暗号化しないので、経路の途中の誰でも問い合わせと答えを読める。',
+        ja: 'リゾルバーは AD ビットを立ててアドレスを返します。DNSSEC が守ったのはデータで、経路ではありません。PC とリゾルバーの間の最後の区間は、ここでは信頼するものとしています（または DNS over TLS や HTTPS で守ります）。DNSSEC は何も暗号化しないので、経路の途中の誰でも問い合わせと答えを読めます。',
       }
     : bogus
       ? {
           en: `Because the PC set CD, the resolver returns the data even though it failed validation, without AD, together with the RRSIGs (the PC set DO). The PC took responsibility for validating it itself, and would find ${zone === 'tampered' ? 'the forged address' : 'the expired signatures'} too.`,
-          ja: `PC が CD を立てたので、リゾルバーは検証に失敗したデータでも、AD なしで、RRSIG とともに返す（PC は DO も立てた）。PC は自分で検証する責任を引き受けたので、${zone === 'tampered' ? '偽のアドレス' : '期限切れの署名'}に自分で気づくはず。`,
+          ja: `PC が CD を立てたので、リゾルバーは検証に失敗したデータでも、AD なしで、RRSIG とともに返します（PC は DO も立てました）。PC は自分で検証する責任を引き受けたので、${zone === 'tampered' ? '偽のアドレス' : '期限切れの署名'}に自分で気づくはずです。`,
         }
       : {
           en: 'The resolver returns the address without AD. A zone that is provably unsigned is Insecure: its answers are ordinary DNS, with no error and no protection. Most names on the Internet are still in unsigned zones.',
-          ja: 'リゾルバーは AD なしでアドレスを返す。署名がないことが証明されたゾーンは Insecure（署名がない）で、その答えはエラーでも保護されたものでもない、ふつうの DNS。インターネットの多くの名前は、今も署名のないゾーンにある。',
+          ja: 'リゾルバーは AD なしでアドレスを返します。署名がないことが証明されたゾーンは Insecure（署名がない）で、その答えはエラーでも保護されたものでもない、ふつうの DNS です。インターネットの多くの名前は、今も署名のないゾーンにあります。',
         }
   return {
     id: 'stub-answer',
@@ -837,7 +837,7 @@ export const dnssecScenario: Scenario<DnssecOptions> = {
       },
       description: {
         en: 'Changes the outcome only when validation fails.',
-        ja: '検証に失敗するときだけ結果が変わる。',
+        ja: '検証に失敗するときだけ結果が変わります。',
       },
       defaultValue: false,
     },

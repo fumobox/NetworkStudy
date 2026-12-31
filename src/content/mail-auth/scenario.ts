@@ -246,7 +246,7 @@ function recordsStep(path: Path, policy: Policy): Step {
     },
     description: {
       en: `Alice (alice@example.com) writes to Bob (bob@example.net). The owner of example.com has published three TXT records: an SPF record listing the servers that may send its mail, the DKIM public key under the selector s1, and a DMARC policy saying what to do with mail that fails (here p=${policy}). A receiving server can look all of them up.${path === 'forward' || path === 'list' ? ' example.org publishes an SPF record for its own server, too.' : ''}`,
-      ja: `Alice（alice@example.com）が Bob（bob@example.net）にメールを書く。example.com の所有者は、TXT レコードを 3 つ公開している。自分のメールを送ってよいサーバーを並べた SPF のレコード、セレクター s1 の下の DKIM の公開鍵、失敗したメールをどう扱ってほしいかを書いた DMARC のポリシー（ここでは p=${policy}）。受信サーバーはどれも引ける。${path === 'forward' || path === 'list' ? 'example.org も、自分のサーバーの SPF のレコードを公開している。' : ''}`,
+      ja: `Alice（alice@example.com）が Bob（bob@example.net）にメールを書きます。example.com の所有者は、TXT レコードを 3 つ公開しています。自分のメールを送ってよいサーバーを並べた SPF のレコード、セレクター s1 の下の DKIM の公開鍵、失敗したメールをどう扱ってほしいかを書いた DMARC のポリシー（ここでは p=${policy}）です。受信サーバーはどれも引けます。${path === 'forward' || path === 'list' ? 'example.org も、自分のサーバーの SPF のレコードを公開しています。' : ''}`,
     },
     events: [set(DNS, RECORDS, records(path, policy))],
   }
@@ -265,11 +265,11 @@ function handoffStep(path: 'forward' | 'list'): Step {
       path === 'forward'
         ? {
             en: 'Alice writes to Bob’s old address, bob@example.org. That address is an alias that forwards everything to bob@example.net. mail.example.com delivers the message to example.org’s server as usual, and SPF and DKIM pass there.',
-            ja: 'Alice は Bob の古いアドレス bob@example.org に書く。このアドレスはエイリアスで、すべてを bob@example.net に転送する。mail.example.com はいつもどおり example.org のサーバーに配送し、そこでは SPF も DKIM も pass になる。',
+            ja: 'Alice は Bob の古いアドレス bob@example.org に書きます。このアドレスはエイリアスで、すべてを bob@example.net に転送します。mail.example.com はいつもどおり example.org のサーバーに配送し、そこでは SPF も DKIM も pass になります。',
           }
         : {
             en: 'Alice writes to the mailing list team@example.org, and Bob is one of its members. mail.example.com delivers the message to the list server at example.org as usual.',
-            ja: 'Alice はメーリングリスト team@example.org に書き、Bob はそのメンバー。mail.example.com はいつもどおり example.org のリストのサーバーに配送する。',
+            ja: 'Alice はメーリングリスト team@example.org に書き、Bob はそのメンバーです。mail.example.com はいつもどおり example.org のリストのサーバーに配送します。',
           },
     events: [
       send({
@@ -307,21 +307,21 @@ function envelopeStep(path: Path): Step {
     path === 'direct'
       ? {
           en: 'mail.example.com connects to mx.example.net and opens an SMTP transaction: EHLO, MAIL FROM, RCPT TO. MAIL FROM is the envelope sender, where bounces go. It is not the From: line the reader sees; that comes later, inside the message.',
-          ja: 'mail.example.com が mx.example.net につなぎ、SMTP のトランザクションを始める。EHLO、MAIL FROM、RCPT TO。MAIL FROM はエンベロープの送信者で、エラーの通知（バウンス）の宛先。読む人が見る From: ではない。それは後でメッセージの中に出てくる。',
+          ja: 'mail.example.com が mx.example.net につなぎ、SMTP のトランザクションを始めます（EHLO、MAIL FROM、RCPT TO）。MAIL FROM はエンベロープの送信者で、エラーの通知（バウンス）の宛先です。読む人が見る From: ではなく、それは後でメッセージの中に出てきます。',
         }
       : path === 'spoof'
         ? {
             en: 'A server that has nothing to do with example.com connects and claims to be sending Alice’s mail. SMTP itself checks nothing: any server can write any name in EHLO and any address in MAIL FROM.',
-            ja: 'example.com と関係のないサーバーがつなぎ、Alice のメールを送ると名乗る。SMTP 自体は何も確かめない。どのサーバーでも、EHLO に好きな名前を、MAIL FROM に好きなアドレスを書ける。',
+            ja: 'example.com と関係のないサーバーがつなぎ、Alice のメールを送ると名乗ります。SMTP 自体は何も確かめません。どのサーバーでも、EHLO に好きな名前を、MAIL FROM に好きなアドレスを書けます。',
           }
         : path === 'forward'
           ? {
               en: 'example.org’s server now opens its own SMTP session to mx.example.net. An alias changes only the recipient: the envelope sender stays <alice@example.com>, but the connection comes from 203.0.113.66.',
-              ja: 'example.org のサーバーが、自分で mx.example.net に SMTP でつなぐ。エイリアスが変えるのは受信者だけ。エンベロープの送信者は <alice@example.com> のままだが、接続は 203.0.113.66 から来る。',
+              ja: 'example.org のサーバーが、自分で mx.example.net に SMTP でつなぎます。エイリアスが変えるのは受信者だけです。エンベロープの送信者は <alice@example.com> のままですが、接続は 203.0.113.66 から来ます。',
             }
           : {
               en: 'The list server sends a copy to each member. A mailing list changes the envelope sender to its own bounce address, <list-bounces@example.org>, so that delivery errors go to the list, not to Alice.',
-              ja: 'リストのサーバーが、メンバーそれぞれにコピーを送る。メーリングリストはエンベロープの送信者を自分のバウンスのアドレス <list-bounces@example.org> に変える。配送のエラーが Alice ではなくリストに届くように。',
+              ja: 'リストのサーバーが、メンバーそれぞれにコピーを送ります。メーリングリストは、配送のエラーが Alice ではなくリストに届くよう、エンベロープの送信者を自分のバウンスのアドレス <list-bounces@example.org> に変えます。',
             }
   return {
     id: 'envelope',
@@ -337,7 +337,7 @@ function envelopeStep(path: Path): Step {
         status: 'delivered',
         description: {
           en: 'EHLO, MAIL FROM and RCPT TO drawn as one message; in reality each command gets its own reply.',
-          ja: 'EHLO、MAIL FROM、RCPT TO を 1 つのメッセージで描いている。実際はコマンドごとに応答がある。',
+          ja: 'EHLO、MAIL FROM、RCPT TO を 1 つのメッセージで描いています。実際はコマンドごとに応答があります。',
         },
         fields: [
           {
@@ -346,7 +346,7 @@ function envelopeStep(path: Path): Step {
             highlight: true,
             description: {
               en: 'The address the connection actually comes from. This is what SPF checks',
-              ja: '接続が実際に来ているアドレス。SPF はこれを確かめる',
+              ja: '接続が実際に来ているアドレスです。SPF はこれを確かめます。',
             },
           },
           {
@@ -354,7 +354,7 @@ function envelopeStep(path: Path): Step {
             value: ehlo,
             description: {
               en: 'The name the client gives for itself. Only a claim',
-              ja: 'クライアントが名乗る名前。名乗っているだけ',
+              ja: 'クライアントが名乗る名前です。名乗っているだけです。',
             },
           },
           {
@@ -363,7 +363,7 @@ function envelopeStep(path: Path): Step {
             highlight: true,
             description: {
               en: 'The envelope sender (RFC5321.MailFrom): where bounces go. SPF checks its domain',
-              ja: 'エンベロープの送信者（RFC5321.MailFrom）。バウンスの宛先。SPF はこのドメインを確かめる',
+              ja: 'エンベロープの送信者（RFC5321.MailFrom）で、バウンスの宛先です。SPF はこのドメインを確かめます。',
             },
           },
           { name: 'RCPT TO', value: '<bob@example.net>' },
@@ -380,21 +380,21 @@ function spfStep(path: Path): Step {
     path === 'direct'
       ? {
           en: 'SPF takes the domain of MAIL FROM (example.com) and fetches its SPF record. The mechanisms are tried from left to right: ip4:192.0.2.25 matches the connecting address, so the result is pass. Anything else would hit -all: fail. (~all would give softfail, ?all neutral; no record at all gives none.)',
-          ja: 'SPF は MAIL FROM のドメイン（example.com）を取り、その SPF のレコードを引く。メカニズムは左から順に試す。ip4:192.0.2.25 が接続元のアドレスに一致するので、結果は pass。ほかのアドレスなら -all に当たって fail（~all なら softfail、?all なら neutral、レコードがなければ none）。',
+          ja: 'SPF は MAIL FROM のドメイン（example.com）を取り、その SPF のレコードを引きます。メカニズムは左から順に試します。ip4:192.0.2.25 が接続元のアドレスに一致するので、結果は pass になります。ほかのアドレスなら -all に当たって fail になります（~all なら softfail、?all なら neutral、レコードがなければ none です）。',
         }
       : path === 'list'
         ? {
             en: 'MAIL FROM is now in example.org, so SPF checks example.org’s record, which lists the list server 203.0.113.66: pass. But it is a pass for example.org, not for example.com.',
-            ja: 'MAIL FROM は example.org になったので、SPF は example.org のレコードを確かめる。リストのサーバー 203.0.113.66 が載っているので pass。ただしこれは example.org の pass で、example.com の pass ではない。',
+            ja: 'MAIL FROM は example.org になったので、SPF は example.org のレコードを確かめます。リストのサーバー 203.0.113.66 が載っているので pass です。ただしこれは example.org の pass で、example.com の pass ではありません。',
           }
         : path === 'forward'
           ? {
               en: 'MAIL FROM still says example.com, but the connection comes from example.org’s server, which is not in example.com’s record: -all gives fail. Forwarding breaks SPF. This receiver does not reject on SPF alone; it leaves the decision to DMARC (some receivers do reject here on -all).',
-              ja: 'MAIL FROM は example.com のままだが、接続は example.org のサーバーから来ていて、example.com のレコードに載っていない。-all で fail。転送は SPF を壊す。この受信サーバーは SPF だけでは拒否せず、DMARC に判断を任せる（ここで -all を理由に拒否する受信サーバーもある）。',
+              ja: 'MAIL FROM は example.com のままですが、接続は example.org のサーバーから来ていて、example.com のレコードに載っていません。-all で fail になります。転送は SPF を壊します。この受信サーバーは SPF だけでは拒否せず、DMARC に判断を任せます（ここで -all を理由に拒否する受信サーバーもあります）。',
             }
           : {
               en: 'The domain of MAIL FROM is example.com, but 203.0.113.66 is not in its record: -all gives fail. This receiver does not reject on SPF alone; it leaves the decision to DMARC.',
-              ja: 'MAIL FROM のドメインは example.com だが、203.0.113.66 はそのレコードに載っていない。-all で fail。この受信サーバーは SPF だけでは拒否せず、DMARC に判断を任せる。',
+              ja: 'MAIL FROM のドメインは example.com ですが、203.0.113.66 はそのレコードに載っていません。-all で fail になります。この受信サーバーは SPF だけでは拒否せず、DMARC に判断を任せます。',
             }
   return {
     id: 'spf',
@@ -409,7 +409,7 @@ function spfStep(path: Path): Step {
       send(
         txtAnswer('spf-answer', spf.domain === 'example.org' ? SPF_EXAMPLE_ORG : SPF_EXAMPLE_COM, {
           en: 'v=spf1 starts an SPF record. ip4: an authorized address. -all: everything else fails',
-          ja: 'v=spf1 は SPF のレコードの始まり。ip4: 許可するアドレス。-all: それ以外はすべて fail',
+          ja: 'v=spf1 は SPF のレコードの始まり、ip4: は許可するアドレス、-all: はそれ以外はすべて fail という意味です。',
         }),
       ),
       set(RECEIVER, IDENTITIES, identities(spfRow(path, false))),
@@ -425,7 +425,7 @@ function dataStep(path: Path): Step {
       highlight: true,
       description: {
         en: 'The author (RFC5322.From): the address the reader sees. DMARC protects this domain',
-        ja: '作成者（RFC5322.From）。読む人が見るアドレス。DMARC はこのドメインを守る',
+        ja: '作成者（RFC5322.From）で、読む人が見るアドレスです。DMARC はこのドメインを守ります。',
       },
     },
     {
@@ -450,7 +450,7 @@ function dataStep(path: Path): Step {
           highlight: true,
           description: {
             en: 'The attacker does not have example.com’s private key, so it cannot sign as d=example.com',
-            ja: '攻撃者は example.com の秘密鍵を持たないので、d=example.com として署名できない',
+            ja: '攻撃者は example.com の秘密鍵を持たないので、d=example.com として署名できません。',
           },
         }
       : {
@@ -459,7 +459,7 @@ function dataStep(path: Path): Step {
           highlight: true,
           description: {
             en: 'd= the signing domain, s= the selector (which key), h= the signed header fields (From must be one), bh= the hash of the body, b= the signature, c= how headers and body are normalized before hashing',
-            ja: 'd= 署名したドメイン、s= セレクター（どの鍵か）、h= 署名したヘッダー（From は必ず含む）、bh= 本文のハッシュ、b= 署名、c= ハッシュの前にヘッダーと本文をどう正規化するか',
+            ja: 'd= は署名したドメイン、s= はセレクター（どの鍵か）、h= は署名したヘッダー（From は必ず含みます）、bh= は本文のハッシュ、b= は署名、c= はハッシュの前にヘッダーと本文をどう正規化するかを表します。',
           },
         },
   ]
@@ -482,21 +482,21 @@ function dataStep(path: Path): Step {
     path === 'direct'
       ? {
           en: 'After DATA come the header fields and the body. From: shows alice@example.com: this is the identity the reader trusts, and the one DMARC is about. mail.example.com signed the message with DKIM: the DKIM-Signature covers From, To, Subject and Date and a hash of the body.',
-          ja: 'DATA の後に、ヘッダーと本文が続く。From: には alice@example.com とある。読む人が信じる識別子で、DMARC が守る対象。mail.example.com は DKIM で署名している。DKIM-Signature は From、To、Subject、Date と、本文のハッシュを覆う。',
+          ja: 'DATA の後に、ヘッダーと本文が続きます。From: には alice@example.com とあります。読む人が信じる識別子で、DMARC が守る対象です。mail.example.com は DKIM で署名しています。DKIM-Signature は From、To、Subject、Date と、本文のハッシュを覆います。',
         }
       : path === 'spoof'
         ? {
             en: 'The forged message also says From: alice@example.com, and the reader would see exactly that. But it carries no DKIM signature for example.com: without the private key, the attacker cannot make one.',
-            ja: '偽のメッセージも From: alice@example.com と書いてあり、読む人にはそのまま見える。しかし example.com の DKIM の署名はない。秘密鍵がなければ、攻撃者は署名を作れない。',
+            ja: '偽のメッセージも From: alice@example.com と書いてあり、読む人にはそのまま見えます。しかし example.com の DKIM の署名はありません。秘密鍵がなければ、攻撃者は署名を作れません。',
           }
         : path === 'forward'
           ? {
               en: 'The forwarder passes the message on unchanged, only adding a Received header of its own, which is not covered by the signature. Alice’s DKIM-Signature is still intact.',
-              ja: '転送サーバーは、自分の Received ヘッダーを足すだけで、メッセージを変えずに渡す。Received は署名の対象ではない。Alice の DKIM-Signature はそのまま。',
+              ja: '転送サーバーは、自分の Received ヘッダーを足すだけで、メッセージを変えずに渡します。Received は署名の対象ではありません。Alice の DKIM-Signature はそのままです。',
             }
           : {
               en: 'The list edits the message: it adds [team] to the Subject and a footer to the body. Alice’s original DKIM-Signature is still there, but it no longer matches what it covers.',
-              ja: 'リストはメッセージを編集する。Subject に [team] を足し、本文にフッターを足す。Alice の元の DKIM-Signature は残っているが、もう覆っている内容と合わない。',
+              ja: 'リストはメッセージを編集します。Subject に [team] を足し、本文にフッターを足します。Alice の元の DKIM-Signature は残っていますが、もう覆っている内容と合いません。',
             }
   return {
     id: 'data',
@@ -528,7 +528,7 @@ function dkimStep(path: Path): Step {
       title: { en: 'DKIM: no signature to check', ja: 'DKIM: 確かめる署名がない' },
       description: {
         en: 'There is no DKIM-Signature, so there is no key to fetch and nothing to verify: the DKIM result is none.',
-        ja: 'DKIM-Signature がないので、取る鍵も確かめるものもない。DKIM の結果は none。',
+        ja: 'DKIM-Signature がないので、取る鍵も確かめるものもありません。DKIM の結果は none です。',
       },
       events: [set(RECEIVER, IDENTITIES, identities(spfRow(path, false), dkimRow(path, false)))],
     }
@@ -544,18 +544,18 @@ function dkimStep(path: Path): Step {
       dkim === 'pass'
         ? {
             en: `The receiver builds the key’s name from the signature: selector s1, the _domainkey label, and d=example.com, and fetches the public key. It hashes the body and compares it with bh=, then checks the signature b= over the listed header fields. Both match: pass.${path === 'forward' ? ' Forwarding did not change anything that was signed, so DKIM survives it.' : ''} Selectors let a domain have several keys and rotate them.`,
-            ja: `受信サーバーは、署名から鍵の名前を作る。セレクター s1、_domainkey のラベル、d=example.com。そして公開鍵を取る。本文をハッシュして bh= と比べ、並べられたヘッダーに対する署名 b= を確かめる。どちらも合うので pass。${path === 'forward' ? '転送は署名したものを何も変えなかったので、DKIM は転送を生き延びる。' : ''}セレクターがあるので、ドメインは複数の鍵を持ち、入れ替えられる。`,
+            ja: `受信サーバーは、署名から鍵の名前を作ります（セレクター s1、_domainkey のラベル、d=example.com）。そして公開鍵を取ります。本文をハッシュして bh= と比べ、並べられたヘッダーに対する署名 b= を確かめます。どちらも合うので pass です。${path === 'forward' ? '転送は署名したものを何も変えなかったので、DKIM は転送を生き延びます。' : ''}セレクターがあるので、ドメインは複数の鍵を持ち、入れ替えられます。`,
           }
         : {
             en: 'The receiver fetches the key and checks the signature, but the body hash no longer matches bh= (the footer was added), and the Subject changed. The signature is genuine, but it covers a message that no longer exists: fail.',
-            ja: '受信サーバーは鍵を取って署名を確かめるが、本文のハッシュがもう bh= と合わない（フッターが足された）。Subject も変わった。署名は本物だが、もう存在しないメッセージを覆っている。fail。',
+            ja: '受信サーバーは鍵を取って署名を確かめますが、本文のハッシュがもう bh= と合いません（フッターが足されました）。Subject も変わっています。署名は本物ですが、もう存在しないメッセージを覆っているため fail になります。',
           },
     events: [
       send(txtQuery('dkim-query', 's1._domainkey.example.com')),
       send(
         txtAnswer('dkim-answer', DKIM_KEY, {
           en: 'v=DKIM1: a DKIM key record. k=rsa: the key type. p=: the public key (shortened here)',
-          ja: 'v=DKIM1: DKIM の鍵のレコード。k=rsa: 鍵の種類。p=: 公開鍵（ここでは省略）',
+          ja: 'v=DKIM1 は DKIM の鍵レコード、k=rsa は鍵の種類、p= は公開鍵です（ここでは省略しています）。',
         }),
       ),
       set(RECEIVER, IDENTITIES, identities(spfRow(path, false), dkimRow(path, false))),
@@ -568,21 +568,21 @@ function dmarcStep(path: Path, policy: Policy): Step {
     path === 'direct'
       ? {
           en: 'DMARC starts from the domain of From: (example.com) and fetches the policy at _dmarc.example.com. Then it asks: did SPF or DKIM pass for a domain that is aligned with the From domain? By default the alignment is relaxed: the same organizational domain is enough, so mail.example.com would also align; strict (adkim=s, aspf=s) needs an exact match. Here both SPF and DKIM passed for example.com itself: DMARC pass.',
-          ja: 'DMARC は From: のドメイン（example.com）から始め、_dmarc.example.com のポリシーを取る。そして、From のドメインとアラインしたドメインで SPF か DKIM が pass したかを問う。既定のアライメントは relaxed（緩やかな一致）で、組織ドメインが同じならよいので、mail.example.com でもアラインする。strict（adkim=s、aspf=s）は完全な一致が要る。ここでは SPF も DKIM も example.com そのもので pass した。DMARC は pass。',
+          ja: 'DMARC は From: のドメイン（example.com）から始め、_dmarc.example.com のポリシーを取ります。そして、From のドメインとアラインしたドメインで SPF か DKIM が pass したかを問います。既定のアライメントは relaxed（緩やかな一致）で、組織ドメインが同じならよいので、mail.example.com でもアラインします。strict（adkim=s、aspf=s）は完全な一致が必要です。ここでは SPF も DKIM も example.com そのもので pass したので、DMARC は pass です。',
         }
       : path === 'spoof'
         ? {
             en: 'SPF failed and there is no DKIM signature, so nothing passed for example.com: DMARC fail. (An attacker could use its own domain in MAIL FROM and get an SPF pass, but that domain would not be aligned with From: and would count for nothing.)',
-            ja: 'SPF は fail で、DKIM の署名もないので、example.com で pass したものは何もない。DMARC は fail（攻撃者が MAIL FROM に自分のドメインを使えば SPF は pass するが、From: とアラインしないので何の役にも立たない）。',
+            ja: 'SPF は fail で、DKIM の署名もないので、example.com で pass したものは何もありません。DMARC は fail です（攻撃者が MAIL FROM に自分のドメインを使えば SPF は pass しますが、From: とアラインしないので何の役にも立ちません）。',
           }
         : path === 'forward'
           ? {
               en: 'SPF failed, but DKIM passed with d=example.com, which is aligned with From:. One aligned pass is enough: DMARC pass. This is why domains that use DMARC should sign with DKIM.',
-              ja: 'SPF は fail だが、DKIM は d=example.com で pass していて、From: とアラインしている。アラインした pass が 1 つあればよい。DMARC は pass。DMARC を使うドメインが DKIM で署名すべき理由がこれ。',
+              ja: 'SPF は fail ですが、DKIM は d=example.com で pass していて、From: とアラインしています。アラインした pass が 1 つあればよいので、DMARC は pass です。DMARC を使うドメインが DKIM で署名すべき理由がこれです。',
             }
           : {
               en: 'SPF passed, but for example.org, which is not aligned with example.com, so it counts for nothing. DKIM failed. No aligned pass: DMARC fail, although Alice really sent this message.',
-              ja: 'SPF は pass したが example.org の pass で、example.com とアラインしないので何の役にも立たない。DKIM は fail。アラインした pass がないので DMARC は fail。Alice が本当に送ったメッセージなのに。',
+              ja: 'SPF は pass しましたが example.org の pass で、example.com とアラインしないので何の役にも立ちません。DKIM は fail です。アラインした pass がないので、Alice が本当に送ったメッセージなのに DMARC は fail になります。',
             }
   return {
     id: 'dmarc',
@@ -600,7 +600,7 @@ function dmarcStep(path: Path, policy: Policy): Step {
           `v=DMARC1; p=${policy}`,
           {
             en: 'v=DMARC1: a DMARC policy record. p=: what the domain owner asks receivers to do with mail that fails (none, quarantine or reject). rua=: where to send aggregate reports (not shown in the label)',
-            ja: 'v=DMARC1: DMARC のポリシーのレコード。p=: 失敗したメールを受信側にどう扱ってほしいか（none、quarantine、reject）。rua=: 集約レポートの送り先（ラベルでは省略）',
+            ja: 'v=DMARC1 は DMARC のポリシーのレコード、p= は失敗したメールを受信側にどう扱ってほしいか（none、quarantine、reject）、rua= は集約レポートの送り先（ラベルでは省略）を表します。',
           },
           dmarcRecord(policy),
         ),
@@ -663,7 +663,7 @@ function verdictStep(path: Path, policy: Policy): Step {
             highlight: true,
             description: {
               en: '5.7.1: delivery not authorized, message refused. The From domain is only known after DATA, so the refusal is the reply to the end of the message',
-              ja: '5.7.1: 配送が許可されない。From のドメインは DATA の後でしかわからないので、拒否はメッセージの終わりへの応答になる',
+              ja: '5.7.1 は配送が許可されないことを表します。From のドメインは DATA の後でしかわからないので、拒否はメッセージの終わりへの応答になります。',
             },
           },
         ],
@@ -687,21 +687,21 @@ function verdictStep(path: Path, policy: Policy): Step {
   const description: LocalizedText = dmarcPass(path)
     ? {
         en: `DMARC passed, so the policy does not apply and the message goes to Bob’s inbox. The receiver records the results in an Authentication-Results header.${path === 'forward' ? ' The SPF fail did no harm, thanks to the aligned DKIM pass.' : ''} Note that DMARC pass only means the From domain is genuine; it does not mean the mail is harmless (a look-alike domain can pass everything).`,
-        ja: `DMARC が pass したので、ポリシーは当てはまらず、メッセージは Bob の受信箱に入る。受信サーバーは結果を Authentication-Results ヘッダーに記録する。${path === 'forward' ? 'SPF の fail は、アラインした DKIM の pass のおかげで害にならなかった。' : ''}DMARC の pass は From のドメインが本物だというだけで、メールが無害だという意味ではない（よく似たドメインなら、すべて pass しうる）。`,
+        ja: `DMARC が pass したので、ポリシーは当てはまらず、メッセージは Bob の受信箱に入ります。受信サーバーは結果を Authentication-Results ヘッダーに記録します。${path === 'forward' ? 'SPF の fail は、アラインした DKIM の pass のおかげで害になりませんでした。' : ''}DMARC の pass は From のドメインが本物だというだけで、メールが無害だという意味ではありません（よく似たドメインなら、すべて pass しえます）。`,
       }
     : policy === 'none'
       ? {
           en: `p=none asks for monitoring only: the message is delivered as usual, and example.com’s owner learns about failures like this one from the aggregate reports that receivers send to rua= (summaries of all mail, sent periodically, whatever the policy). The receiver’s own spam filtering still applies.${path === 'list' ? ' Domain owners usually start with p=none to find legitimate mail, like this mailing list, that would fail.' : ''}`,
-          ja: `p=none は監視だけを頼む。メッセージはいつもどおり配達され、example.com の所有者は、受信側が rua= に送る集約レポート（ポリシーにかかわらず、すべてのメールを定期的にまとめたもの）で、このような失敗を知る。受信サーバー自身の迷惑メールの判定は、そのまま働く。${path === 'list' ? 'ドメインの所有者は、このメーリングリストのように失敗する正当なメールを見つけるため、ふつう p=none から始める。' : ''}`,
+          ja: `p=none は監視だけを頼みます。メッセージはいつもどおり配達され、example.com の所有者は、受信側が rua= に送る集約レポート（ポリシーにかかわらず、すべてのメールを定期的にまとめたもの）で、このような失敗を知ります。受信サーバー自身の迷惑メールの判定は、そのまま働きます。${path === 'list' ? 'ドメインの所有者は、このメーリングリストのように失敗する正当なメールを見つけるため、ふつう p=none から始めます。' : ''}`,
         }
       : policy === 'quarantine'
         ? {
             en: 'p=quarantine asks receivers to treat failing mail as suspicious: this receiver accepts it but files it in Bob’s spam folder. How to apply a policy is always the receiver’s decision; this one follows it.',
-            ja: 'p=quarantine は、失敗したメールを疑わしいものとして扱うよう頼む。この受信サーバーは受け入れるが、Bob の迷惑メールフォルダーに入れる。ポリシーをどう当てるかは、いつも受信側が決める。この受信サーバーはそれに従う。',
+            ja: 'p=quarantine は、失敗したメールを疑わしいものとして扱うよう頼みます。この受信サーバーは受け入れますが、Bob の迷惑メールフォルダーに入れます。ポリシーをどう当てるかは、いつも受信側が決めます。この受信サーバーはそれに従います。',
           }
         : {
             en: `p=reject asks receivers to refuse failing mail. The From domain is only known after DATA, so the refusal is the reply to the end of the message: 550 5.7.1.${path === 'spoof' ? ' The forged mail never reaches Bob.' : ' Alice’s real mail is refused too: this is the mailing-list problem. Lists usually rewrite From: to their own address; ARC (RFC 8617), which records the results the list saw, is an experimental alternative that only helps if the receiver trusts the list.'} Note that RFC 9989 says receivers must not reject on p=reject alone: without other evidence they must treat such mail as quarantine. Many receivers still reject, as this one does.`,
-            ja: `p=reject は、失敗したメールを拒否するよう頼む。From のドメインは DATA の後でしかわからないので、拒否はメッセージの終わりへの応答になる。550 5.7.1。${path === 'spoof' ? '偽のメールは Bob に届かない。' : 'Alice の本物のメールも拒否される。これがメーリングリストの問題。リストはふつう From: を自分のアドレスに書き換える。リストが見た結果を記録する ARC（RFC 8617）は実験的な代わりの方法で、受信側がそのリストを信頼するときだけ役に立つ。'}なお RFC 9989 は、p=reject だけを理由に拒否してはいけないとし、ほかの根拠がなければ quarantine として扱わなければならないとしている。この受信サーバーのように、それでも拒否する受信側は多い。`,
+            ja: `p=reject は、失敗したメールを拒否するよう頼みます。From のドメインは DATA の後でしかわからないので、拒否はメッセージの終わりへの応答になります（550 5.7.1）。${path === 'spoof' ? '偽のメールは Bob に届きません。' : 'Alice の本物のメールも拒否されます。これがメーリングリストの問題です。リストはふつう From: を自分のアドレスに書き換えます。リストが見た結果を記録する ARC（RFC 8617）は実験的な代わりの方法で、受信側がそのリストを信頼するときだけ役に立ちます。'}なお RFC 9989 は、p=reject だけを理由に拒否してはいけないとし、ほかの根拠がなければ quarantine として扱わなければならないとしています。この受信サーバーのように、それでも拒否する受信側は多いです。`,
           }
   const events: StepEvent[] = [send(reply), set(RECEIVER, ACTION, action)]
   if (accepted) events.push(set(RECEIVER, RESULTS, resultsHeader(path)))
@@ -767,7 +767,7 @@ export const mailAuthScenario: Scenario<MailAuthOptions> = {
       },
       description: {
         en: 'Only changes the outcome when DMARC fails.',
-        ja: 'DMARC が失敗したときだけ結果が変わる。',
+        ja: 'DMARC が失敗したときだけ結果が変わります。',
       },
       choices: [
         { value: 'reject', label: { en: 'reject (refuse it)', ja: 'reject（拒否する）' } },

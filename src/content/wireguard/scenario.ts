@@ -254,69 +254,72 @@ const actors: readonly Actor[] = [
 const FIELD_TEXT = {
   outerSrc: {
     en: 'Outer source address and UDP port. The NAT rewrites it; the server learns the laptop’s endpoint from it',
-    ja: '外側の送信元のアドレスと UDP のポート。NAT が書き換える。サーバーはここからノート PC のエンドポイントを知る',
+    ja: '外側の送信元のアドレスと UDP のポートです。NAT が書き換え、サーバーはここからノート PC のエンドポイントを知ります',
   },
   outerDst: {
     en: 'Outer destination address and UDP port',
-    ja: '外側の宛先のアドレスと UDP のポート',
+    ja: '外側の宛先のアドレスと UDP のポートです',
   },
   ipLength: {
     en: 'Length of the outer IP packet: the WireGuard message, plus UDP (8) and IPv4 (20)',
-    ja: '外側の IP パケットの長さ。WireGuard のメッセージに、UDP（8）と IPv4（20）を足したもの',
+    ja: '外側の IP パケットの長さです。WireGuard のメッセージに、UDP（8）と IPv4（20）を足したものです',
   },
-  type: { en: 'Message type: 1 to 4', ja: 'メッセージの種類。1〜4' },
+  type: { en: 'Message type: 1 to 4', ja: 'メッセージの種類（1〜4）です' },
   sender: {
     en: 'The sender’s index for this handshake (an example value; random in reality). The peer puts it in the Receiver field of its replies',
-    ja: 'このハンドシェイクの、送る側のインデックス（例の値。実際は乱数）。相手は返事の Receiver に入れる',
+    ja: 'このハンドシェイクの、送る側のインデックスです（例の値であり、実際は乱数です）。相手は返事の Receiver に入れます',
   },
   receiver: {
     en: 'The index the receiver chose: it finds the keypair with it, without trying keys',
-    ja: '受け取る側が選んだインデックス。鍵を試さずに、これで鍵の組を見つける',
+    ja: '受け取る側が選んだインデックスです。鍵を試さずに、これで鍵の組を見つけます',
   },
   ephemeral: {
     en: 'A fresh ephemeral public key (X25519), sent in the clear. A new one for every handshake',
-    ja: '新しい一時的な公開鍵（X25519）。暗号化せずに送る。ハンドシェイクのたびに新しくする',
+    ja: '新しい一時的な公開鍵（X25519）です。暗号化せずに送り、ハンドシェイクのたびに新しくします',
   },
   static: {
     en: 'The laptop’s static public key, encrypted with a key only the laptop and the server can compute (from DH of the ephemeral key and the server’s static key). Observers cannot tell who is connecting',
-    ja: 'ノート PC の静的な公開鍵。ノート PC とサーバーだけが計算できる鍵（一時的な鍵とサーバーの静的な鍵の DH から）で暗号化する。見ている者には、誰がつないでいるかわからない',
+    ja: 'ノート PC の静的な公開鍵です。ノート PC とサーバーだけが計算できる鍵（一時的な鍵とサーバーの静的な鍵の DH から）で暗号化します。見ている者には、誰がつないでいるかわかりません',
   },
   timestamp: {
     en: 'An encrypted TAI64N timestamp. The server accepts an initiation only if it is newer than the last one, so a recorded initiation cannot be replayed',
-    ja: '暗号化した TAI64N の時刻。サーバーは前より新しいときだけ受け入れるので、記録したハンドシェイクを送り直しても通らない',
+    ja: '暗号化した TAI64N の時刻です。サーバーは前より新しいときだけ受け入れるため、記録したハンドシェイクを送り直しても通りません',
   },
   empty: {
     en: 'An empty payload with an authentication tag: it proves the server derived the same keys',
-    ja: '空の中身と認証のタグ。サーバーが同じ鍵を導いたことを示す',
+    ja: '空の中身と認証のタグです。サーバーが同じ鍵を導いたことを示します',
   },
   mac1: {
     en: 'A MAC keyed with the recipient’s public key. Anyone who does not know the public key cannot get a reply',
-    ja: '受け取る側の公開鍵を鍵にした MAC。公開鍵を知らない者は、返事をもらえない',
+    ja: '受け取る側の公開鍵を鍵にした MAC です。公開鍵を知らない者は、返事をもらえません',
   },
   mac2: {
     en: 'A MAC keyed with a cookie from the server. Only needed when the server is under load',
-    ja: 'サーバーからもらった cookie を鍵にした MAC。サーバーの負荷が高いときだけ要る',
+    ja: 'サーバーからもらった cookie を鍵にした MAC です。サーバーの負荷が高いときだけ要ります',
   },
   counter: {
     en: 'The message counter of this keypair: the AEAD nonce, and the number checked against the replay window',
-    ja: 'この鍵の組のメッセージのカウンター。認証付き暗号のノンスで、リプレイの窓で確かめる番号',
+    ja: 'この鍵の組のメッセージのカウンターです。認証付き暗号のノンスであり、リプレイの窓で確かめる番号でもあります',
   },
   inner: {
     en: 'The inner packet, encrypted and authenticated with ChaCha20-Poly1305 (shown for learning)',
-    ja: '内側のパケット。ChaCha20-Poly1305 で暗号化し、認証する（学習のために中身を示している）',
+    ja: '内側のパケットです。ChaCha20-Poly1305 で暗号化し、認証します（学習のために中身を示しています）',
   },
   padding: {
     en: 'Zero padding up to a multiple of 16 bytes, inside the encryption, so lengths leak less',
-    ja: '暗号化の中で、16 バイトの倍数まで 0 で詰める。長さから漏れることを減らす',
+    ja: '暗号化の中で、16 バイトの倍数まで 0 で詰めます。長さから漏れることを減らすためです',
   },
-  tag: { en: 'The 16-byte Poly1305 authentication tag', ja: '16 バイトの Poly1305 の認証のタグ' },
-  nonce: { en: 'A random 24-byte nonce (example)', ja: '24 バイトの乱数のノンス（例）' },
+  tag: {
+    en: 'The 16-byte Poly1305 authentication tag',
+    ja: '16 バイトの Poly1305 の認証のタグです',
+  },
+  nonce: { en: 'A random 24-byte nonce (example)', ja: '24 バイトの乱数のノンスです（例）' },
   cookie: {
     en: 'The cookie, a MAC of the initiator’s IP address and port under a secret that changes every 2 minutes, encrypted with XChaCha20-Poly1305',
-    ja: 'cookie。2 分ごとに変わる秘密で、始めた側の IP アドレスとポートから作った MAC。XChaCha20-Poly1305 で暗号化する',
+    ja: 'cookie です。2 分ごとに変わる秘密で、始めた側の IP アドレスとポートから作った MAC を XChaCha20-Poly1305 で暗号化します',
   },
-  src: { en: 'Source address', ja: '送信元のアドレス' },
-  dst: { en: 'Destination address', ja: '宛先のアドレス' },
+  src: { en: 'Source address', ja: '送信元のアドレスです' },
+  dst: { en: 'Destination address', ja: '宛先のアドレスです' },
 } as const satisfies Record<string, LocalizedText>
 
 interface WgMessage {
@@ -504,7 +507,7 @@ function plain(
     status,
     description: {
       en: 'An ordinary IP packet inside the office network: no WireGuard here.',
-      ja: 'オフィスのネットワークの中のふつうの IP パケット。ここには WireGuard はない。',
+      ja: 'オフィスのネットワークの中のふつうの IP パケットです。ここには WireGuard はありません。',
     },
     fields: [
       { name: 'Src', value: inner.src, description: FIELD_TEXT.src },
@@ -643,12 +646,12 @@ function baseSetup(model: WgModel): StepEvent[] {
 
 const SETUP_TEXT = {
   en: `A laptop at home reaches the office network, 10.10.0.0/24, through a WireGuard VPN server. Each side knows the other only by its public key. The laptop’s peer is pub:server at ${SERVER_ENDPOINT}, with AllowedIPs 10.8.0.0/24 and 10.10.0.0/24: packets to those addresses go into the tunnel, and only packets from them are accepted from it. The server’s peer pub:laptop has AllowedIPs 10.8.0.2/32. The laptop is behind the home router’s NAT.`,
-  ja: `家のノート PC が、WireGuard の VPN サーバーを通してオフィスのネットワーク 10.10.0.0/24 に届く。どちらの側も、相手を公開鍵だけで知っている。ノート PC のピアは ${SERVER_ENDPOINT} の pub:server で、AllowedIPs は 10.8.0.0/24 と 10.10.0.0/24。これらのアドレスへのパケットはトンネルに入り、トンネルからはこれらのアドレスからのパケットだけを受け入れる。サーバーのピア pub:laptop の AllowedIPs は 10.8.0.2/32。ノート PC は家のルーターの NAT の内側にいる。`,
+  ja: `家のノート PC が、WireGuard の VPN サーバーを通してオフィスのネットワーク 10.10.0.0/24 に届きます。どちらの側も、相手を公開鍵だけで知っています。ノート PC のピアは ${SERVER_ENDPOINT} の pub:server で、AllowedIPs は 10.8.0.0/24 と 10.10.0.0/24 です。これらのアドレスへのパケットはトンネルに入り、トンネルからはこれらのアドレスからのパケットだけを受け入れます。サーバーのピア pub:laptop の AllowedIPs は 10.8.0.2/32 です。ノート PC は家のルーターの NAT の内側にいます。`,
 } as const
 
 const insideText = {
   en: 'The inner packet is encrypted: the NAT and anyone on the Internet see only a UDP packet between two addresses.',
-  ja: '内側のパケットは暗号化されている。NAT やインターネットの誰にも、2 つのアドレスの間の UDP のパケットしか見えない。',
+  ja: '内側のパケットは暗号化されています。NAT やインターネットの誰にも、2 つのアドレスの間の UDP のパケットしか見えません。',
 }
 
 /** ハンドシェイクを済ませる（準備に使う。矢印は描かない） */
@@ -671,7 +674,7 @@ function handshakeSteps(): Step[] {
     'initiation',
     initiation(INDEX.laptop1, 'E_pub(laptop #1)', 't = 0 s', '0 (no cookie)', {
       en: 'The first handshake message: an ephemeral key in the clear, the laptop’s identity and a timestamp encrypted for the server.',
-      ja: '最初のハンドシェイクのメッセージ。暗号化しない一時的な鍵と、サーバー向けに暗号化した、ノート PC の身元と時刻。',
+      ja: '最初のハンドシェイクのメッセージです。暗号化しない一時的な鍵と、サーバー向けに暗号化した、ノート PC の身元と時刻が入っています。',
     }),
     0,
   )
@@ -683,7 +686,7 @@ function handshakeSteps(): Step[] {
       title: { en: 'Two peers, known by their public keys', ja: '公開鍵で知り合う 2 つのピア' },
       description: {
         en: `${SETUP_TEXT.en} There is no session yet, and the NAT has no mapping.`,
-        ja: `${SETUP_TEXT.ja}まだセッションはなく、NAT にも対応はない。`,
+        ja: `${SETUP_TEXT.ja}まだセッションはなく、NAT にも対応はありません。`,
       },
       events: baseSetup(model),
     },
@@ -696,7 +699,7 @@ function handshakeSteps(): Step[] {
       },
       description: {
         en: `An app pings ${ADDR.internal}. The route sends it to wg0, and cryptokey routing looks up the destination in AllowedIPs: 10.10.0.0/24 belongs to ${String(out)}. There is no session with that peer yet, so the packet waits and the laptop sends a Handshake Initiation (148 bytes). The NAT creates a mapping for the laptop’s UDP port.`,
-        ja: `アプリが ${ADDR.internal} に ping する。経路は wg0 へ送り、暗号鍵ルーティングは宛先を AllowedIPs で引く。10.10.0.0/24 は ${String(out)} のもの。そのピアとはまだセッションがないので、パケットは待ち、ノート PC は Handshake Initiation（148 バイト）を送る。NAT はノート PC の UDP のポートの対応を作る。`,
+        ja: `アプリが ${ADDR.internal} に ping します。経路は wg0 へ送り、暗号鍵ルーティングは宛先を AllowedIPs で引きます。10.10.0.0/24 は ${String(out)} のものです。そのピアとはまだセッションがないので、パケットは待ち、ノート PC は Handshake Initiation（148 バイト）を送ります。NAT はノート PC の UDP のポートの対応を作ります。`,
       },
       events: [
         set(LAPTOP, DECISION, `out: ${ADDR.internal} → ${String(out)} (10.10.0.0/24), no session`),
@@ -713,7 +716,7 @@ function handshakeSteps(): Step[] {
       },
       description: {
         en: `The server checks mac1, computes the key, and decrypts the static key: it is pub:laptop, one of its peers. The timestamp is newer than any before, so the initiation is fresh. The server learns the endpoint ${model.endpoint} (the NAT’s address, not the laptop’s), derives keypair #1, and keeps it as “next”: it cannot yet be sure the laptop has the same keys. It sends a Handshake Response (92 bytes). The handshake takes one round trip.`,
-        ja: `サーバーは mac1 を確かめ、鍵を計算して静的な鍵を復号する。自分のピアの pub:laptop だ。時刻はこれまでより新しいので、新しいハンドシェイクだとわかる。サーバーはエンドポイント ${model.endpoint}（ノート PC ではなく NAT のアドレス）を知り、鍵の組 #1 を導いて「next」に置く。ノート PC が同じ鍵を持っているかは、まだ確かでない。Handshake Response（92 バイト）を送る。ハンドシェイクは 1 往復で終わる。`,
+        ja: `サーバーは mac1 を確かめ、鍵を計算して静的な鍵を復号します。自分のピアの pub:laptop です。時刻はこれまでより新しいので、新しいハンドシェイクだとわかります。サーバーはエンドポイント ${model.endpoint}（ノート PC ではなく NAT のアドレス）を知り、鍵の組 #1 を導いて「next」に置きます。ノート PC が同じ鍵を持っているかは、まだ確かではありません。Handshake Response（92 バイト）を送ります。ハンドシェイクは 1 往復で終わります。`,
       },
       events: (() => {
         model.serverSlots = responderAdds(model.serverSlots, '#1')
@@ -724,7 +727,7 @@ function handshakeSteps(): Step[] {
             'response',
             response(INDEX.server1, INDEX.laptop1, '#1', {
               en: 'The server’s ephemeral key, and an empty payload that proves it derived the same keys.',
-              ja: 'サーバーの一時的な鍵と、同じ鍵を導いたことを示す空の中身。',
+              ja: 'サーバーの一時的な鍵と、同じ鍵を導いたことを示す空の中身です。',
             }),
             0,
           ),
@@ -737,7 +740,7 @@ function handshakeSteps(): Step[] {
       title: { en: 'The laptop sends the waiting ping', ja: 'ノート PC が待っていた ping を送る' },
       description: {
         en: 'The laptop derives the same keypair #1 and makes it current. The waiting Echo Request goes out as a Transport Data message: the server’s index, counter 0, and the packet encrypted with ChaCha20-Poly1305. 84 bytes padded to 96 become a 128-byte message in a 156-byte IP packet.',
-        ja: 'ノート PC は同じ鍵の組 #1 を導いて current にする。待っていた Echo Request は Transport Data のメッセージで出ていく。サーバーのインデックス、カウンター 0、ChaCha20-Poly1305 で暗号化したパケット。84 バイトを 96 まで詰め、128 バイトのメッセージ、156 バイトの IP パケットになる。',
+        ja: 'ノート PC は同じ鍵の組 #1 を導いて current にします。待っていた Echo Request は Transport Data のメッセージで出ていきます。サーバーのインデックス、カウンター 0、ChaCha20-Poly1305 で暗号化したパケットです。84 バイトを 96 まで詰め、128 バイトのメッセージ、156 バイトの IP パケットになります。',
       },
       events: (() => {
         model.laptopSlots = initiatorAdds(model.laptopSlots, '#1')
@@ -758,7 +761,7 @@ function handshakeSteps(): Step[] {
       },
       description: {
         en: `The server finds keypair #1 by its index, the tag is valid, and counter 0 passes the replay window. This first data message confirms the keys: #1 becomes current. Then cryptokey routing checks the inner source: ${ADDR.laptopTunnel} belongs to pub:laptop, the peer that sent it, so the packet is accepted and forwarded to the office network as a plain IP packet.`,
-        ja: `サーバーはインデックスで鍵の組 #1 を見つけ、タグは正しく、カウンター 0 はリプレイの窓を通る。この最初のデータで鍵が確認でき、#1 は current になる。次に暗号鍵ルーティングが内側の送信元を確かめる。${ADDR.laptopTunnel} は送ってきたピア pub:laptop のものなので受け入れ、ふつうの IP パケットとしてオフィスのネットワークに転送する。`,
+        ja: `サーバーはインデックスで鍵の組 #1 を見つけ、タグは正しく、カウンター 0 はリプレイの窓を通ります。この最初のデータで鍵が確認でき、#1 は current になります。次に暗号鍵ルーティングが内側の送信元を確かめます。${ADDR.laptopTunnel} は送ってきたピア pub:laptop のものなので受け入れ、ふつうの IP パケットとしてオフィスのネットワークに転送します。`,
       },
       events: [
         ...model.serverReceives('#1', 0),
@@ -778,7 +781,7 @@ function handshakeSteps(): Step[] {
       title: { en: 'The reply goes back through the tunnel', ja: '返事がトンネルを通って戻る' },
       description: {
         en: `The internal server replies to ${ADDR.laptopTunnel}. On the VPN server, cryptokey routing picks the peer for that destination, pub:laptop, and encrypts with its keypair #1, counter 0 in this direction. It sends to the endpoint it learned, and the NAT maps the packet back to the laptop.`,
-        ja: `内部のサーバーは ${ADDR.laptopTunnel} に返事をする。VPN サーバーでは、暗号鍵ルーティングがその宛先のピア pub:laptop を選び、鍵の組 #1 で暗号化する（この向きのカウンターは 0）。知ったエンドポイントに送り、NAT がノート PC へ戻す。`,
+        ja: `内部のサーバーは ${ADDR.laptopTunnel} に返事をします。VPN サーバーでは、暗号鍵ルーティングがその宛先のピア pub:laptop を選び、鍵の組 #1 で暗号化します（この向きのカウンターは 0）。知ったエンドポイントに送り、NAT がノート PC へ戻します。`,
       },
       events: [
         send(plain('reply', INTERNAL, SERVER, pong)),
@@ -796,7 +799,7 @@ function handshakeSteps(): Step[] {
       title: { en: 'The laptop accepts the reply', ja: 'ノート PC が返事を受け入れる' },
       description: {
         en: `The laptop checks the inner source ${ADDR.internal}: it is in 10.10.0.0/24, which belongs to pub:server, the peer that sent it. The ping has gone through. If the laptop sends nothing in the next 10 seconds, it will send a keepalive, so that the server knows the reply arrived.`,
-        ja: `ノート PC は内側の送信元 ${ADDR.internal} を確かめる。10.10.0.0/24 に入り、送ってきたピア pub:server のもの。ping が通った。この後 10 秒のあいだ何も送らなければ、返事が届いたことをサーバーに知らせるため、キープアライブを送る。`,
+        ja: `ノート PC は内側の送信元 ${ADDR.internal} を確かめます。10.10.0.0/24 に入り、送ってきたピア pub:server のものです。ping が通りました。この後 10 秒のあいだ何も送らなければ、返事が届いたことをサーバーに知らせるため、キープアライブを送ります。`,
       },
       events: [set(LAPTOP, DECISION, `in: src ${ADDR.internal} is pub:server (allowed)`)],
     },
@@ -828,7 +831,7 @@ function rejectedSteps(): Step[] {
       title: { en: 'An attacker has recorded packets', ja: '攻撃者がパケットを記録した' },
       description: {
         en: `${SETUP_TEXT.en} The laptop and the server already have keypair #1, and the server has received counters 0 to 7. An attacker on the path recorded the laptop’s Handshake Initiation and a data message with counter 5.`,
-        ja: `${SETUP_TEXT.ja}ノート PC とサーバーはすでに鍵の組 #1 を持ち、サーバーはカウンター 0〜7 を受け取った。経路上の攻撃者は、ノート PC の Handshake Initiation と、カウンター 5 のデータを記録した。`,
+        ja: `${SETUP_TEXT.ja}ノート PC とサーバーはすでに鍵の組 #1 を持ち、サーバーはカウンター 0〜7 を受け取っています。経路上の攻撃者は、ノート PC の Handshake Initiation と、カウンター 5 のデータを記録しました。`,
       },
       events: [
         ...baseSetup(model),
@@ -850,7 +853,7 @@ function rejectedSteps(): Step[] {
       title: { en: 'A replayed handshake is ignored', ja: '送り直したハンドシェイクは無視される' },
       description: {
         en: 'The attacker sends the recorded initiation again, with the laptop’s address as the source. mac1 is valid and the server decrypts the static key: pub:laptop. But the timestamp is not newer than the last one it saw, so the server drops it without answering. The attacker cannot make a new initiation without the laptop’s private key, and the endpoint does not change.',
-        ja: '攻撃者は記録したハンドシェイクを、ノート PC のアドレスを送信元にして送り直す。mac1 は正しく、サーバーは静的な鍵を復号する。pub:laptop だ。しかし時刻は前に見たものより新しくないので、サーバーは答えずに捨てる。攻撃者は、ノート PC の秘密鍵なしに新しいハンドシェイクを作れない。エンドポイントも変わらない。',
+        ja: '攻撃者は記録したハンドシェイクを、ノート PC のアドレスを送信元にして送り直します。mac1 は正しく、サーバーは静的な鍵を復号します。pub:laptop です。しかし時刻は前に見たものより新しくないので、サーバーは答えずに捨てます。攻撃者は、ノート PC の秘密鍵なしに新しいハンドシェイクを作れません。エンドポイントも変わりません。',
       },
       events: [
         attackerSend(
@@ -862,7 +865,7 @@ function rejectedSteps(): Step[] {
             '0 (no cookie)',
             {
               en: 'A byte-for-byte copy of an old initiation.',
-              ja: '古いハンドシェイクの、そのままのコピー。',
+              ja: '古いハンドシェイクの、そのままのコピーです。',
             },
             'Handshake Initiation (replayed)',
           ),
@@ -876,7 +879,7 @@ function rejectedSteps(): Step[] {
       title: { en: 'A replayed data message is rejected', ja: '送り直したデータは捨てられる' },
       description: {
         en: 'The attacker replays the data message with counter 5, this time from its own address, hoping the server will take it as the laptop’s new endpoint. The index finds keypair #1 and the tag is genuine, but counter 5 has already been received: the replay window rejects it. Because the check happens before the endpoint is updated, the server does not start sending to the attacker.',
-        ja: '攻撃者はカウンター 5 のデータを、今度は自分のアドレスから送り直す。サーバーがノート PC の新しいエンドポイントだと思うことをねらっている。インデックスで鍵の組 #1 が見つかり、タグも本物だが、カウンター 5 はもう受け取っている。リプレイの窓が捨てる。エンドポイントを変える前に確かめるので、サーバーが攻撃者へ送り始めることはない。',
+        ja: '攻撃者はカウンター 5 のデータを、今度は自分のアドレスから送り直します。サーバーがノート PC の新しいエンドポイントだと思うことをねらっています。インデックスで鍵の組 #1 が見つかり、タグも本物ですが、カウンター 5 はもう受け取っているため、リプレイの窓が捨てます。エンドポイントを変える前に確かめるので、サーバーが攻撃者へ送り始めることはありません。',
       },
       events: [
         attackerSend(
@@ -904,7 +907,7 @@ function rejectedSteps(): Step[] {
       title: { en: 'A forged message fails authentication', ja: '偽のメッセージは認証を通らない' },
       description: {
         en: 'The attacker changes some bytes of a data message. The Poly1305 tag no longer matches, so the server drops it. It sends nothing back: WireGuard stays silent to packets it cannot authenticate.',
-        ja: '攻撃者はデータのバイトをいくつか変える。Poly1305 のタグが合わなくなり、サーバーは捨てる。何も返さない。WireGuard は、認証できないパケットには黙っている。',
+        ja: '攻撃者はデータのバイトをいくつか変えます。Poly1305 のタグが合わなくなり、サーバーは捨てます。何も返しません。WireGuard は、認証できないパケットには黙っています。',
       },
       events: [
         attackerSend(
@@ -930,7 +933,7 @@ function rejectedSteps(): Step[] {
       },
       description: {
         en: `Now the laptop itself sends a packet with the inner source ${ADDR.phoneTunnel}. It is correctly encrypted and authenticated, but cryptokey routing looks up the source: ${ADDR.phoneTunnel} belongs to pub:phone, not to pub:laptop, which sent it. The server drops it. Each peer can only speak for its own AllowedIPs.`,
-        ja: `今度はノート PC 自身が、内側の送信元を ${ADDR.phoneTunnel} にしたパケットを送る。正しく暗号化され認証もできるが、暗号鍵ルーティングが送信元を引くと、${ADDR.phoneTunnel} は送ってきた pub:laptop ではなく pub:phone のもの。サーバーは捨てる。どのピアも、自分の AllowedIPs の分しか名乗れない。`,
+        ja: `今度はノート PC 自身が、内側の送信元を ${ADDR.phoneTunnel} にしたパケットを送ります。正しく暗号化され認証もできますが、暗号鍵ルーティングが送信元を引くと、${ADDR.phoneTunnel} は送ってきた pub:laptop ではなく pub:phone のものです。サーバーは捨てます。どのピアも、自分の AllowedIPs の分しか名乗れません。`,
       },
       events: [
         ...model.up(
@@ -951,7 +954,7 @@ function rejectedSteps(): Step[] {
       title: { en: 'No peer for the destination', ja: '宛先のピアがない' },
       description: {
         en: 'The internal server sends a packet to 10.8.0.9, which no peer’s AllowedIPs contain. The VPN server has no key to encrypt it with, so it drops it and, as the whitepaper specifies (§3), tells the sender with an ICMP Destination Unreachable (host).',
-        ja: '内部のサーバーが、どのピアの AllowedIPs にも入っていない 10.8.0.9 にパケットを送る。VPN サーバーには暗号化する鍵がないので捨て、ホワイトペーパーの決まり（§3）どおり、ICMP の Destination Unreachable（host）で送った側に知らせる。',
+        ja: '内部のサーバーが、どのピアの AllowedIPs にも入っていない 10.8.0.9 にパケットを送ります。VPN サーバーには暗号化する鍵がないので捨て、ホワイトペーパーの決まり（§3）どおり、ICMP の Destination Unreachable（host）で送った側に知らせます。',
       },
       events: [
         send(
@@ -970,7 +973,7 @@ function rejectedSteps(): Step[] {
           status: 'delivered',
           description: {
             en: 'An ICMP error back to the sender (RFC 792).',
-            ja: '送った側への ICMP のエラー（RFC 792）。',
+            ja: '送った側への ICMP のエラーです（RFC 792）。',
           },
           fields: [
             { name: 'Src', value: '10.10.0.1', description: FIELD_TEXT.src },
@@ -994,7 +997,7 @@ function roamingSteps(): Step[] {
       title: { en: 'A session is running at home', ja: '家でセッションが続いている' },
       description: {
         en: `${SETUP_TEXT.en} The laptop and the server already have keypair #1. The server sends to the laptop at ${model.endpoint}, the home router’s address.`,
-        ja: `${SETUP_TEXT.ja}ノート PC とサーバーはすでに鍵の組 #1 を持つ。サーバーは家のルーターのアドレス ${model.endpoint} へ送っている。`,
+        ja: `${SETUP_TEXT.ja}ノート PC とサーバーはすでに鍵の組 #1 を持っています。サーバーは家のルーターのアドレス ${model.endpoint} へ送っています。`,
       },
       events: [...baseSetup(model), model.natEvent(0)],
     },
@@ -1003,7 +1006,7 @@ function roamingSteps(): Step[] {
       title: { en: 'A ping from home', ja: '家からの ping' },
       description: {
         en: 'A round trip through the home router, as a baseline.',
-        ja: '家のルーターを通る 1 往復。比べるための基準。',
+        ja: '家のルーターを通る 1 往復です。比べるための基準になります。',
       },
       events: [
         ...model.up('home-ping', data('#1', INDEX.server1, 0, ping, insideText), 0),
@@ -1016,7 +1019,7 @@ function roamingSteps(): Step[] {
       title: { en: 'The laptop moves to a café', ja: 'ノート PC がカフェに移る' },
       description: {
         en: `The laptop joins the café’s Wi-Fi and gets ${ADDR.laptopCafe}. wg0, its address 10.8.0.2, the keys and the UDP port stay the same, so no new handshake is needed. The server does not know about the move yet: anything it sent now would go to the old home address and be lost. It is up to the laptop, the side that moved, to send first. The router lane now stands for the café’s router.`,
-        ja: `ノート PC はカフェの Wi-Fi に参加し、${ADDR.laptopCafe} を得る。wg0 とそのアドレス 10.8.0.2、鍵、UDP のポートは変わらないので、新しいハンドシェイクは要らない。サーバーはまだ移ったことを知らない。今送ると、古い家のアドレスに届いて失われる。先に送るのは、移った側のノート PC。ルーターのレーンは、ここからカフェのルーターを表す。`,
+        ja: `ノート PC はカフェの Wi-Fi に参加し、${ADDR.laptopCafe} を得ます。wg0 とそのアドレス 10.8.0.2、鍵、UDP のポートは変わらないので、新しいハンドシェイクは要りません。サーバーはまだ移ったことを知りません。今送ると、古い家のアドレスに届いて失われます。先に送るのは、移った側のノート PC です。ルーターのレーンは、ここからカフェのルーターを表します。`,
       },
       events: (() => {
         model.nat = cafe
@@ -1039,7 +1042,7 @@ function roamingSteps(): Step[] {
       },
       description: {
         en: `The laptop sends its next data message. The café’s NAT maps it to ${ADDR.cafePublic}:50001. The server authenticates it with keypair #1 and, because it is a genuine packet from pub:laptop, takes its source as the new endpoint. An attacker cannot do this with a forged or replayed packet: only authenticated, new packets move the endpoint.`,
-        ja: `ノート PC は次のデータを送る。カフェの NAT はそれを ${ADDR.cafePublic}:50001 に対応づける。サーバーは鍵の組 #1 で認証し、pub:laptop からの本物のパケットなので、その送信元を新しいエンドポイントにする。攻撃者は偽のパケットや送り直したパケットでこれをできない。エンドポイントを動かすのは、認証できた新しいパケットだけ。`,
+        ja: `ノート PC は次のデータを送ります。カフェの NAT はそれを ${ADDR.cafePublic}:50001 に対応づけます。サーバーは鍵の組 #1 で認証し、pub:laptop からの本物のパケットなので、その送信元を新しいエンドポイントにします。攻撃者は偽のパケットや送り直したパケットでこれをできません。エンドポイントを動かすのは、認証できた新しいパケットだけです。`,
       },
       events: [
         ...model.up('cafe-ping', data('#1', INDEX.server1, 1, ping, insideText), 10),
@@ -1052,7 +1055,7 @@ function roamingSteps(): Step[] {
       title: { en: 'Replies follow the laptop', ja: '返事がノート PC を追う' },
       description: {
         en: 'The server now sends to the café’s address, and the reply arrives. The keys and the latest handshake are unchanged: the connection simply moved with the laptop.',
-        ja: 'サーバーはカフェのアドレスへ送り、返事が届く。鍵も最新のハンドシェイクも変わらない。接続はノート PC といっしょに移っただけ。',
+        ja: 'サーバーはカフェのアドレスへ送り、返事が届きます。鍵も最新のハンドシェイクも変わりません。接続はノート PC といっしょに移っただけです。',
       },
       events: model.down('cafe-pong', data('#1', INDEX.laptop1, 1, pong, insideText), 10),
     },
@@ -1079,7 +1082,7 @@ function keepaliveSteps(): Step[] {
       },
       description: {
         en: `${SETUP_TEXT.en} The laptop and the server have keypair #1 at t = 0 s. This home router forgets an idle UDP mapping after ${String(NAT_TIMEOUT)} seconds. RFC 4787 asks for at least 2 minutes, but shorter timers exist in practice. The office’s monitoring server pings the laptop from time to time.`,
-        ja: `${SETUP_TEXT.ja}ノート PC とサーバーは t = 0 s に鍵の組 #1 を持った。この家のルーターは、使われない UDP の対応を ${String(NAT_TIMEOUT)} 秒で忘れる。RFC 4787 は 2 分以上を求めるが、実際にはもっと短いものもある。オフィスの監視のサーバーが、ときどきノート PC に ping する。`,
+        ja: `${SETUP_TEXT.ja}ノート PC とサーバーは t = 0 s に鍵の組 #1 を持ちました。この家のルーターは、使われない UDP の対応を ${String(NAT_TIMEOUT)} 秒で忘れます。RFC 4787 は 2 分以上を求めますが、実際にはもっと短いものもあります。オフィスの監視のサーバーが、ときどきノート PC に ping します。`,
       },
       events: [...baseSetup(model), model.natEvent(0)],
     },
@@ -1091,7 +1094,7 @@ function keepaliveSteps(): Step[] {
       },
       description: {
         en: 'The laptop pings the office and gets a reply. It then has nothing to send, so 10 seconds later it sends a keepalive: an empty data message of 32 bytes, telling the server the reply arrived. It also refreshes the NAT mapping.',
-        ja: 'ノート PC がオフィスに ping し、返事を受け取る。その後送るものがないので、10 秒後にキープアライブ（中身のない 32 バイトのデータ）を送り、返事が届いたことをサーバーに知らせる。NAT の対応の時間も延びる。',
+        ja: 'ノート PC がオフィスに ping し、返事を受け取ります。その後送るものがないので、10 秒後にキープアライブ（中身のない 32 バイトのデータ）を送り、返事が届いたことをサーバーに知らせます。NAT の対応の時間も延びます。',
       },
       events: [
         ...model.up('ping', fromLaptop(ping), 0),
@@ -1107,7 +1110,7 @@ function keepaliveSteps(): Step[] {
       title: { en: 'The NAT forgets the mapping', ja: 'NAT が対応を忘れる' },
       description: {
         en: `Nothing crosses the NAT for ${String(NAT_TIMEOUT)} seconds, so at t = 40 s the router removes the mapping. Neither peer notices.`,
-        ja: `${String(NAT_TIMEOUT)} 秒のあいだ何も NAT を通らないので、t = 40 s にルーターは対応を消す。どちらのピアも気づかない。`,
+        ja: `${String(NAT_TIMEOUT)} 秒のあいだ何も NAT を通らないので、t = 40 s にルーターは対応を消します。どちらのピアも気づきません。`,
       },
       events: [timer(NAT, 'UDP mapping timeout', NAT_TIMEOUT * 1000), model.natEvent(40)],
     },
@@ -1119,7 +1122,7 @@ function keepaliveSteps(): Step[] {
       },
       description: {
         en: 'The monitoring server pings the laptop. The VPN server encrypts it and sends it to the endpoint it knows, but the NAT has no mapping for that port and drops it. Traffic from the laptop would work, but traffic to it cannot start while the laptop is silent.',
-        ja: '監視のサーバーがノート PC に ping する。VPN サーバーは暗号化して知っているエンドポイントに送るが、NAT にはそのポートの対応がなく、捨てる。ノート PC からの通信なら通るが、ノート PC が黙っているあいだは、ノート PC への通信は始められない。',
+        ja: '監視のサーバーがノート PC に ping します。VPN サーバーは暗号化して知っているエンドポイントに送りますが、NAT にはそのポートの対応がなく、捨てます。ノート PC からの通信なら通りますが、ノート PC が黙っているあいだは、ノート PC への通信は始められません。',
       },
       events: [
         send(plain('monitor-1', INTERNAL, SERVER, monitor)),
@@ -1132,7 +1135,7 @@ function keepaliveSteps(): Step[] {
       title: { en: 't = 50 s: PersistentKeepalive = 25', ja: 't = 50 s: PersistentKeepalive = 25' },
       description: {
         en: 'The user sets PersistentKeepalive = 25 on the laptop’s peer (25 seconds is the interval WireGuard’s documentation suggests). Linux sends a keepalive at once. The NAT creates a new mapping with a new port, 40002, and the server, which authenticates the keepalive, updates the endpoint.',
-        ja: 'ユーザーはノート PC のピアに PersistentKeepalive = 25 を設定する（25 秒は WireGuard の文書が勧める間隔）。Linux はすぐにキープアライブを送る。NAT は新しいポート 40002 で新しい対応を作り、キープアライブを認証したサーバーはエンドポイントを変える。',
+        ja: 'ユーザーはノート PC のピアに PersistentKeepalive = 25 を設定します（25 秒は WireGuard の文書が勧める間隔です）。Linux はすぐにキープアライブを送ります。NAT は新しいポート 40002 で新しい対応を作り、キープアライブを認証したサーバーはエンドポイントを変えます。',
       },
       events: (() => {
         model.keepalive = '25 s'
@@ -1151,7 +1154,7 @@ function keepaliveSteps(): Step[] {
       },
       description: {
         en: 'Every 25 seconds of silence, the laptop sends a keepalive. Each one refreshes the NAT mapping before it can expire.',
-        ja: '25 秒黙るたびに、ノート PC はキープアライブを送る。そのたびに、NAT の対応は切れる前に延びる。',
+        ja: '25 秒黙るたびに、ノート PC はキープアライブを送ります。そのたびに、NAT の対応は切れる前に延びます。',
       },
       events: [
         timer(LAPTOP, 'PersistentKeepalive', 25_000),
@@ -1170,7 +1173,7 @@ function keepaliveSteps(): Step[] {
       },
       description: {
         en: 'The monitoring server pings again. The mapping was last used 10 seconds ago, so the NAT lets the packet in, and the laptop replies. PersistentKeepalive costs a small packet every 25 seconds; it is only needed when the peer behind the NAT must be reachable while it is idle.',
-        ja: '監視のサーバーがもう一度 ping する。対応は 10 秒前に使われたばかりなので、NAT はパケットを通し、ノート PC は答える。PersistentKeepalive は 25 秒ごとに小さなパケットを使う。NAT の内側のピアに、黙っているあいだも届く必要があるときだけ要る。',
+        ja: '監視のサーバーがもう一度 ping します。対応は 10 秒前に使われたばかりなので、NAT はパケットを通し、ノート PC は答えます。PersistentKeepalive は 25 秒ごとに小さなパケットを使います。NAT の内側のピアに、黙っているあいだも届く必要があるときだけ要ります。',
       },
       events: [
         send(plain('monitor-2', INTERNAL, SERVER, monitor)),
@@ -1204,7 +1207,7 @@ function rekeySteps(): Step[] {
       title: { en: 'Keypair #1 is two minutes old', ja: '鍵の組 #1 ができて 2 分' },
       description: {
         en: `${SETUP_TEXT.en} The laptop started keypair #1 at t = 0 s, and traffic has flowed since (not drawn). WireGuard never uses a keypair for long: after 120 seconds, the side that started it makes a new one.`,
-        ja: `${SETUP_TEXT.ja}ノート PC が t = 0 s に鍵の組 #1 を始め、その後も通信が続いた（描かない）。WireGuard は 1 つの鍵の組を長く使わない。120 秒たつと、始めた側が新しい鍵の組を作る。`,
+        ja: `${SETUP_TEXT.ja}ノート PC が t = 0 s に鍵の組 #1 を始め、その後も通信が続いています（描きません）。WireGuard は 1 つの鍵の組を長く使いません。120 秒たつと、始めた側が新しい鍵の組を作ります。`,
       },
       events: [
         ...baseSetup(model),
@@ -1221,7 +1224,7 @@ function rekeySteps(): Step[] {
       },
       description: {
         en: 'The laptop sends a ping on keypair #1. As it sends, it sees that #1 is 120 seconds old and that it was the initiator, so it also sends a new Handshake Initiation, with a new ephemeral key and a new index. Nothing happens by itself at 120 seconds: the check is made when data is sent.',
-        ja: 'ノート PC は鍵の組 #1 で ping を送る。送るとき、#1 ができて 120 秒たっていて、自分が始めた側だとわかるので、新しい一時的な鍵と新しいインデックスで Handshake Initiation も送る。120 秒になった瞬間に何かが起きるのではなく、データを送るときに確かめる。',
+        ja: 'ノート PC は鍵の組 #1 で ping を送ります。送るとき、#1 ができて 120 秒たっていて、自分が始めた側だとわかるので、新しい一時的な鍵と新しいインデックスで Handshake Initiation も送ります。120 秒になった瞬間に何かが起きるのではなく、データを送るときに確かめます。',
       },
       events: [
         ...model.up('ping', data('#1', INDEX.server1, 42, ping, insideText), now),
@@ -1232,7 +1235,7 @@ function rekeySteps(): Step[] {
           'initiation',
           initiation(INDEX.laptop2, 'E_pub(laptop #2)', 't = 120 s', '0 (no cookie)', {
             en: 'A new handshake: a new ephemeral key gives new keys (forward secrecy).',
-            ja: '新しいハンドシェイク。新しい一時的な鍵から新しい鍵ができる（前方秘匿性）。',
+            ja: '新しいハンドシェイクです。新しい一時的な鍵から新しい鍵ができます（前方秘匿性）。',
           }),
           now,
         ),
@@ -1248,7 +1251,7 @@ function rekeySteps(): Step[] {
       },
       description: {
         en: 'The server derives keypair #2 and places it in “next”, keeping #1 current. It drops its “previous” keypair, as Linux does. It sends the Handshake Response.',
-        ja: 'サーバーは鍵の組 #2 を導いて「next」に置き、#1 は current のまま。Linux と同じく「previous」の鍵の組は捨てる。Handshake Response を送る。',
+        ja: 'サーバーは鍵の組 #2 を導いて「next」に置き、#1 は current のままにします。Linux と同じく「previous」の鍵の組は捨てます。Handshake Response を送ります。',
       },
       events: (() => {
         model.serverSlots = responderAdds(model.serverSlots, '#2')
@@ -1258,7 +1261,7 @@ function rekeySteps(): Step[] {
             'response',
             response(INDEX.server2, INDEX.laptop2, '#2', {
               en: 'The response for keypair #2.',
-              ja: '鍵の組 #2 の応答。',
+              ja: '鍵の組 #2 の応答です。',
             }),
             now,
           ),
@@ -1271,7 +1274,7 @@ function rekeySteps(): Step[] {
       title: { en: 'The reply still uses keypair #1', ja: '返事はまだ鍵の組 #1 を使う' },
       description: {
         en: 'The internal server’s reply arrives. The VPN server still encrypts it with #1: it may not use #2 until the laptop has used it, which proves the laptop has the same keys.',
-        ja: '内部のサーバーの返事が届く。VPN サーバーはまだ #1 で暗号化する。ノート PC が #2 を使って、同じ鍵を持っていると示すまで、#2 は使えない。',
+        ja: '内部のサーバーの返事が届きます。VPN サーバーはまだ #1 で暗号化します。ノート PC が #2 を使って、同じ鍵を持っていると示すまで、#2 は使えません。',
       },
       events: [
         send(plain('reply', INTERNAL, SERVER, pong)),
@@ -1287,7 +1290,7 @@ function rekeySteps(): Step[] {
       },
       description: {
         en: 'On the response, the laptop makes #2 current and keeps #1 as previous, so the reply on #1 is still accepted. It has nothing to send, so it sends a keepalive on #2, counter 0. When the server receives it, #2 is confirmed and becomes current on the server too.',
-        ja: '応答を受け取ったノート PC は、#2 を current にし、#1 を previous に残す。そのため #1 の返事もまだ受け取れる。送るものがないので、#2 のカウンター 0 でキープアライブを送る。サーバーがそれを受け取ると #2 が確認でき、サーバーでも current になる。',
+        ja: '応答を受け取ったノート PC は、#2 を current にし、#1 を previous に残します。そのため #1 の返事もまだ受け取れます。送るものがないので、#2 のカウンター 0 でキープアライブを送ります。サーバーがそれを受け取ると #2 が確認でき、サーバーでも current になります。',
       },
       events: (() => {
         model.laptopSlots = initiatorAdds(model.laptopSlots, '#2')
@@ -1307,7 +1310,7 @@ function rekeySteps(): Step[] {
       title: { en: 'Traffic continues on #2', ja: '#2 で通信が続く' },
       description: {
         en: 'The next ping uses keypair #2 with counter 1. Keypair #1 will stop being accepted at 180 seconds, and it is discarded when the next handshake pushes it out of the previous slot. If no new handshake happens for 540 seconds, all keys are erased. A keypair is also replaced after 2^60 messages, far more than a connection sends in practice.',
-        ja: '次の ping は鍵の組 #2 のカウンター 1 を使う。鍵の組 #1 は 180 秒で受け入れられなくなり、次のハンドシェイクで previous の枠から押し出されると捨てられる。新しいハンドシェイクが 540 秒のあいだなければ、すべての鍵が消される。鍵の組は 2^60 個のメッセージの後にも取り替えるが、実際の接続はそこまで送らない。',
+        ja: '次の ping は鍵の組 #2 のカウンター 1 を使います。鍵の組 #1 は 180 秒で受け入れられなくなり、次のハンドシェイクで previous の枠から押し出されると捨てられます。新しいハンドシェイクが 540 秒のあいだなければ、すべての鍵が消されます。鍵の組は 2^60 個のメッセージの後にも取り替えますが、実際の接続はそこまで送りません。',
       },
       events: [
         ...model.up('ping-2', data('#2', INDEX.server2, 1, ping, insideText), now + 5),
@@ -1326,7 +1329,7 @@ function underLoadSteps(): Step[] {
       title: { en: 'The server is under attack', ja: 'サーバーが攻撃を受けている' },
       description: {
         en: `${SETUP_TEXT.en} An attacker floods the server with handshake initiations from spoofed addresses. Each one would cost the server Curve25519 computations, so the server is “under load”.`,
-        ja: `${SETUP_TEXT.ja}攻撃者は、偽の送信元のアドレスからハンドシェイクを大量に送りつけている。1 つずつに Curve25519 の計算がかかるので、サーバーは「負荷が高い」。`,
+        ja: `${SETUP_TEXT.ja}攻撃者は、偽の送信元のアドレスからハンドシェイクを大量に送りつけています。1 つずつに Curve25519 の計算がかかるので、サーバーは「負荷が高い」状態になります。`,
       },
       events: [...baseSetup(model), set(SERVER, LOAD, 'under load (cookie required)')],
     },
@@ -1335,7 +1338,7 @@ function underLoadSteps(): Step[] {
       title: { en: 'A flood of spoofed handshakes', ja: '偽のハンドシェイクの洪水' },
       description: {
         en: 'Under load, the server does no Curve25519 work for an initiation without a valid mac2. It answers each with a Cookie Reply instead, which is smaller than the initiation, so it does not amplify the attack. The replies go to the spoofed addresses, where nobody uses them (not drawn).',
-        ja: '負荷が高いあいだ、サーバーは正しい mac2 のないハンドシェイクに Curve25519 の計算をしない。代わりにそれぞれに Cookie Reply を返す。ハンドシェイクより小さいので、攻撃を増幅しない。返事は偽のアドレスに届き、誰も使わない（描かない）。',
+        ja: '負荷が高いあいだ、サーバーは正しい mac2 のないハンドシェイクに Curve25519 の計算をしません。代わりにそれぞれに Cookie Reply を返します。ハンドシェイクより小さいので、攻撃を増幅しません。返事は偽のアドレスに届き、誰も使いません（描きません）。',
       },
       events: [
         send(
@@ -1352,7 +1355,7 @@ function underLoadSteps(): Step[] {
               '0 (no cookie)',
               {
                 en: 'Many initiations from spoofed sources.',
-                ja: '偽の送信元からの大量のハンドシェイク。',
+                ja: '偽の送信元からの大量のハンドシェイクです。',
               },
               'Handshake Initiation ×1000 (spoofed)',
             ),
@@ -1370,14 +1373,14 @@ function underLoadSteps(): Step[] {
       },
       description: {
         en: 'The laptop sends an initiation. Its mac1 is valid, but it has no mac2, and the server is under load, so it gets a Cookie Reply too. The cookie is a MAC of the source address and port the server saw, the NAT’s public address, under a secret that changes every 2 minutes. It is encrypted, and bound to the initiation’s mac1.',
-        ja: 'ノート PC がハンドシェイクを送る。mac1 は正しいが mac2 がなく、サーバーは負荷が高いので、これにも Cookie Reply を返す。cookie は、サーバーに見えた送信元のアドレスとポート（NAT のグローバルアドレス）から、2 分ごとに変わる秘密で作った MAC。暗号化され、ハンドシェイクの mac1 に結びつけてある。',
+        ja: 'ノート PC がハンドシェイクを送ります。mac1 は正しいですが mac2 がなく、サーバーは負荷が高いので、これにも Cookie Reply を返します。cookie は、サーバーに見えた送信元のアドレスとポート（NAT のグローバルアドレス）から、2 分ごとに変わる秘密で作った MAC です。暗号化され、ハンドシェイクの mac1 に結びつけてあります。',
       },
       events: [
         ...model.up(
           'initiation',
           initiation(INDEX.laptop1, 'E_pub(laptop #1)', 't = 0 s', '0 (no cookie)', {
             en: 'A normal initiation, without mac2.',
-            ja: 'mac2 のない、ふつうのハンドシェイク。',
+            ja: 'mac2 のない、ふつうのハンドシェイクです。',
           }),
           0,
           { authenticated: false },
@@ -1389,7 +1392,7 @@ function underLoadSteps(): Step[] {
             'cookie',
             cookieReply(INDEX.laptop1, {
               en: 'A 64-byte reply: smaller than the 148-byte initiation.',
-              ja: '64 バイトの返事。148 バイトのハンドシェイクより小さい。',
+              ja: '64 バイトの返事です。148 バイトのハンドシェイクより小さいです。',
             }),
             0,
           )
@@ -1406,7 +1409,7 @@ function underLoadSteps(): Step[] {
       },
       description: {
         en: 'The laptop decrypts and stores the cookie, but does not resend at once. It waits for its usual retry after 5 seconds.',
-        ja: 'ノート PC は cookie を復号してしまっておくが、すぐには送り直さない。いつもどおり 5 秒後の送り直しを待つ。',
+        ja: 'ノート PC は cookie を復号してしまっておきますが、すぐには送り直しません。いつもどおり 5 秒後の送り直しを待ちます。',
       },
       events: [
         set(LAPTOP, DECISION, 'cookie stored; retry after REKEY_TIMEOUT'),
@@ -1418,7 +1421,7 @@ function underLoadSteps(): Step[] {
       title: { en: 'The retry carries mac2', ja: '送り直しには mac2 が付く' },
       description: {
         en: 'The retry is a new initiation, with a new ephemeral key and a new index, and this time with mac2 computed from the cookie. It proves the laptop really receives packets at its source address, which a spoofing attacker cannot do.',
-        ja: '送り直しは、新しい一時的な鍵と新しいインデックスの新しいハンドシェイクで、今度は cookie から計算した mac2 が付く。ノート PC が送信元のアドレスで本当にパケットを受け取れることを示す。送信元を偽る攻撃者にはできない。',
+        ja: '送り直しは、新しい一時的な鍵と新しいインデックスの新しいハンドシェイクで、今度は cookie から計算した mac2 が付きます。ノート PC が送信元のアドレスで本当にパケットを受け取れることを示します。送信元を偽る攻撃者にはできません。',
       },
       events: [
         ...model.up(
@@ -1430,7 +1433,7 @@ function underLoadSteps(): Step[] {
             'MAC(cookie, …)',
             {
               en: 'A new initiation with mac2.',
-              ja: 'mac2 の付いた新しいハンドシェイク。',
+              ja: 'mac2 の付いた新しいハンドシェイクです。',
             },
             'Handshake Initiation (mac2)',
           ),
@@ -1445,7 +1448,7 @@ function underLoadSteps(): Step[] {
       title: { en: 'The handshake completes', ja: 'ハンドシェイクが終わる' },
       description: {
         en: 'Now the server does the work and responds. The laptop sends its ping on the new keypair. Under load, the server spends Curve25519 computations only on peers that can prove their address.',
-        ja: 'サーバーはここで計算をして応答する。ノート PC は新しい鍵の組で ping を送る。負荷が高いあいだ、サーバーは、アドレスを示せる相手にだけ Curve25519 の計算を使う。',
+        ja: 'サーバーはここで計算をして応答します。ノート PC は新しい鍵の組で ping を送ります。負荷が高いあいだ、サーバーは、アドレスを示せる相手にだけ Curve25519 の計算を使います。',
       },
       events: (() => {
         model.serverSlots = responderAdds(model.serverSlots, '#1')
@@ -1455,7 +1458,7 @@ function underLoadSteps(): Step[] {
             'response',
             response(INDEX.server1, INDEX.laptopRetry, '#1', {
               en: 'The response to the initiation with mac2.',
-              ja: 'mac2 の付いたハンドシェイクへの応答。',
+              ja: 'mac2 の付いたハンドシェイクへの応答です。',
             }),
             REKEY_TIMEOUT,
           ),

@@ -57,14 +57,24 @@ function findGlossaryProblems(texts: readonly JapaneseText[]): string[] {
   })
 }
 
-const POLITE_FORM = /(?:です|ます|でした|ました)(?:[。！？]|$)/
+const POLITE_ENDING =
+  /(?:です|ます|でした|ました|ません|でしょう|ください|ましょう|ございます)(?:か|ね|よ)?[。！？]?$/
 
-/** 学習コンテンツは常体（だ・である／体言止め）で統一する（引用「…」内や動詞「なりすます」は除く） */
-function findPoliteFormProblems(texts: readonly JapaneseText[]): string[] {
+const PROSE_PATH = /\.(?:summary|description|prompt|explanation)$/
+
+/** 説明文・本文は敬体（です・ます）で統一し、体言止めを避ける（末尾の「…」や（…）、「:」で続く見出し文は除く） */
+function findNonPoliteProseProblems(texts: readonly JapaneseText[]): string[] {
   return texts.flatMap(({ path, text }) => {
-    const stripped = text.replace(/「[^」]*」|なりすます/g, '')
-    const found = POLITE_FORM.exec(stripped)
-    return found === null ? [] : [`${path}: 学習コンテンツで敬体が使われている（${found[0]}）`]
+    const trimmed = text.trim()
+    if (trimmed === '' || /[:：]$/.test(trimmed)) return []
+    const firstBlock = trimmed.split('\n')[0]?.trim() ?? ''
+    const block = /\n[A-Za-z0-9]/.test(trimmed) ? firstBlock : trimmed
+    const target = block.replace(/。[ -~]+$/, '。')
+    const core = target.replace(/(?:（[^）]*）|「[^」]*」)[。.]?$/, '').trim()
+    if (core === '' || POLITE_ENDING.test(core) || POLITE_ENDING.test(target)) {
+      return []
+    }
+    return [`${path}: 敬体（です・ます）になっていない（${target.slice(-20)}）`]
   })
 }
 
@@ -168,7 +178,7 @@ describe('用語集（docs/glossary.md）の表記', () => {
     ]
     expect(texts.length).toBeGreaterThan(100)
     expect(findGlossaryProblems(texts)).toEqual([])
-    expect(findPoliteFormProblems(texts)).toEqual([])
+    expect(findNonPoliteProseProblems(texts.filter((t) => PROSE_PATH.test(t.path)))).toEqual([])
   })
 
   it('UI の辞書', () => {
@@ -198,7 +208,11 @@ describe('用語集（docs/glossary.md）の表記', () => {
       }))
       expect(texts.length).toBeGreaterThan(5)
       expect(findGlossaryProblems(texts)).toEqual([])
-      expect(findPoliteFormProblems(texts)).toEqual([])
+      const paragraphs = [...container.querySelectorAll('p')].map((element, i) => ({
+        path: `${id}.overview.p[${String(i)}]`,
+        text: element.textContent,
+      }))
+      expect(findNonPoliteProseProblems(paragraphs)).toEqual([])
     },
   )
 })

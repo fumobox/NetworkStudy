@@ -171,15 +171,15 @@ const neighborTable = (rows: readonly (readonly [string, string, string])[]): St
 const FIELD_TEXT = {
   hopLimit: {
     en: 'Neighbor Discovery messages always use 255, so a receiver can tell they were not forwarded by a router',
-    ja: '近隣探索のメッセージはいつも 255。受け取った側は、ルーターを越えてきたものではないとわかる',
+    ja: '近隣探索のメッセージはいつも 255 です。受け取った側は、ルーターを越えてきたものではないとわかります。',
   },
   multicastMac: {
     en: 'The multicast MAC address: 33:33 and the last 32 bits of the IPv6 destination. Only NICs that joined the group accept it',
-    ja: 'マルチキャストの MAC アドレス。33:33 と、IPv6 の宛先の下位 32 ビット。グループに参加している NIC だけが受け取る',
+    ja: 'マルチキャストの MAC アドレスです。33:33 と、IPv6 の宛先の下位 32 ビットからなり、グループに参加している NIC だけが受け取ります。',
   },
   unspecified: {
     en: 'The unspecified address: the PC may not use its address before DAD succeeds',
-    ja: '未指定アドレス。DAD が終わるまで、PC は自分のアドレスを使えない',
+    ja: '未指定アドレスです。DAD が終わるまで、PC は自分のアドレスを使えません。',
   },
 } satisfies Record<string, LocalizedText>
 
@@ -261,7 +261,7 @@ function dadSpec(target: string, label: string): IcmpSpec {
         highlight: true,
         description: {
           en: 'The address the PC wants to use: “is anyone already using this?”',
-          ja: 'PC が使いたいアドレス。「すでに誰か使っている？」と尋ねる',
+          ja: 'PC が使いたいアドレスです。「すでに誰か使っている？」と尋ねます。',
         },
       },
     ],
@@ -282,7 +282,7 @@ function buildSteps(options: Ipv6NdOptions): readonly Step[] {
       },
       description: {
         en: 'Without asking anyone, the PC combines fe80::/64 with an interface ID made from its MAC address (EUI-64): fe80::200:5eff:fe00:530a. The address is tentative until the PC has checked that nobody else uses it. It joins the all-nodes group and the solicited-node group of the address, whose multicast MAC address its NIC will now accept.',
-        ja: 'PC は誰にも尋ねずに、fe80::/64 と、MAC アドレスから作ったインターフェース ID（EUI-64）を組み合わせる。fe80::200:5eff:fe00:530a。ほかに使っている機器がないと確かめるまでは、このアドレスは tentative（仮）。PC は、すべてのノードのグループと、このアドレスの要請ノードマルチキャストのグループに参加し、NIC はそのマルチキャストの MAC アドレスを受け取るようになる。',
+        ja: 'PC は誰にも尋ねずに、fe80::/64 と、MAC アドレスから作ったインターフェース ID（EUI-64）を組み合わせます（fe80::200:5eff:fe00:530a）。ほかに使っている機器がないと確かめるまでは、このアドレスは tentative（仮）です。PC は、すべてのノードのグループと、このアドレスの要請ノードマルチキャストのグループに参加し、NIC はそのマルチキャストの MAC アドレスを受け取るようになります。',
       },
       events: [
         set(PC, ADDRESSES, addressTable([[HOSTS.pc.linkLocal, 'tentative']])),
@@ -298,11 +298,11 @@ function buildSteps(options: Ipv6NdOptions): readonly Step[] {
       description: duplicate
         ? {
             en: 'The PC sends a Neighbor Solicitation for its own tentative address, from the unspecified address :: to the solicited-node group. PC 2 has been configured with the same address, so it is in that group and receives the question. The router is not in the group, and its NIC drops the frame.',
-            ja: 'PC は仮のアドレスについて、未指定アドレス :: から要請ノードマルチキャストのグループへ Neighbor Solicitation を送る。PC 2 は同じアドレスが設定されているので、そのグループにいて質問を受け取る。ルーターはグループにいないので、NIC がフレームを捨てる。',
+            ja: 'PC は仮のアドレスについて、未指定アドレス :: から要請ノードマルチキャストのグループへ Neighbor Solicitation を送ります。PC 2 は同じアドレスが設定されているので、そのグループにいて質問を受け取ります。ルーターはグループにいないので、NIC がフレームを捨てます。',
           }
         : {
             en: 'The PC sends a Neighbor Solicitation for its own tentative address, from the unspecified address :: to the solicited-node group ff02::1:ff00:530a. Unlike an ARP broadcast, only devices whose address ends in the same 24 bits join that group; here nobody does, so every NIC drops the frame. After one second (RetransTimer) without an answer, the address becomes preferred and usable.',
-            ja: 'PC は仮のアドレスについて、未指定アドレス :: から要請ノードマルチキャストのグループ ff02::1:ff00:530a へ Neighbor Solicitation を送る。ARP のブロードキャストと違い、このグループに入るのは、アドレスの下位 24 ビットが同じ機器だけ。ここには誰もいないので、どの NIC もフレームを捨てる。1 秒（RetransTimer）待っても答えがないので、アドレスは preferred になり、使えるようになる。',
+            ja: 'PC は仮のアドレスについて、未指定アドレス :: から要請ノードマルチキャストのグループ ff02::1:ff00:530a へ Neighbor Solicitation を送ります。ARP のブロードキャストと違い、このグループに入るのは、アドレスの下位 24 ビットが同じ機器だけです。ここには誰もいないので、どの NIC もフレームを捨てます。1 秒（RetransTimer）待っても答えがないので、アドレスは preferred になり、使えるようになります。',
           },
       events: [
         ...multicast('dad-ll', PC, dadSpec(HOSTS.pc.linkLocal, `NS (DAD) ${HOSTS.pc.linkLocal}`), {
@@ -325,7 +325,7 @@ function buildSteps(options: Ipv6NdOptions): readonly Step[] {
         },
         description: {
           en: 'PC 2 answers with a Neighbor Advertisement. Because the question came from ::, the PC has no address to reply to, so the answer goes to all nodes (ff02::1). The router receives it too but has nothing to do with it.',
-          ja: 'PC 2 は Neighbor Advertisement で答える。質問の送信元が :: で、返す宛先のアドレスがないので、答えはすべてのノード（ff02::1）に送る。ルーターも受け取るが、関係がないので何もしない。',
+          ja: 'PC 2 は Neighbor Advertisement で答えます。質問の送信元が :: で、返す宛先のアドレスがないので、答えはすべてのノード（ff02::1）に送ります。ルーターも受け取りますが、関係がないので何もしません。',
         },
         events: multicast(
           'duplicate-na',
@@ -350,7 +350,7 @@ function buildSteps(options: Ipv6NdOptions): readonly Step[] {
         title: { en: 'The PC gives up the address', ja: 'PC はアドレスをあきらめる' },
         description: {
           en: 'The address is duplicated, so the PC must not use it. With an EUI-64 interface ID the OS should stop using the address, log an error, and disable IPv6 on the interface (RFC 4862 says SHOULD); with random interface IDs (RFC 7217) it can try another one. A duplicated MAC-based address usually means a duplicated MAC address (such as a cloned virtual machine) or a manually configured address.',
-          ja: 'アドレスが重複しているので、PC はそれを使ってはいけない。EUI-64 のインターフェース ID なら、OS はそのアドレスを使うのをやめてエラーを記録し、インターフェースの IPv6 を止める（RFC 4862 では SHOULD）。ランダムなインターフェース ID（RFC 7217）なら、別の ID を試せる。MAC アドレスから作ったアドレスが重なるのは、ふつう MAC アドレスの重複（複製した仮想マシンなど）か、手で設定したアドレスが原因。',
+          ja: 'アドレスが重複しているので、PC はそれを使ってはいけません。EUI-64 のインターフェース ID なら、OS はそのアドレスを使うのをやめてエラーを記録し、インターフェースの IPv6 を止めます（RFC 4862 では SHOULD）。ランダムなインターフェース ID（RFC 7217）なら、別の ID を試せます。MAC アドレスから作ったアドレスが重なるのは、ふつう MAC アドレスの重複（複製した仮想マシンなど）か、手で設定したアドレスが原因です。',
         },
         events: [set(PC, ADDRESSES, addressTable([[HOSTS.pc.linkLocal, 'duplicate']]))],
       },
@@ -379,11 +379,11 @@ function buildSteps(options: Ipv6NdOptions): readonly Step[] {
           attempt === 1
             ? {
                 en: 'The PC sends a Router Solicitation to all routers (ff02::2). There is no router on this LAN, so nobody answers. PC 2 is not a router and its NIC drops the frame.',
-                ja: 'PC はすべてのルーター（ff02::2）へ Router Solicitation を送る。この LAN にはルーターがないので、誰も答えない。PC 2 はルーターではないので、NIC がフレームを捨てる。',
+                ja: 'PC はすべてのルーター（ff02::2）へ Router Solicitation を送ります。この LAN にはルーターがないので、誰も答えません。PC 2 はルーターではないので、NIC がフレームを捨てます。',
               }
             : {
                 en: 'After 4 seconds without a Router Advertisement, the PC asks again. It sends at most three Router Solicitations.',
-                ja: '4 秒待っても Router Advertisement が来ないので、もう一度尋ねる。Router Solicitation は最大 3 回まで送る。',
+                ja: '4 秒待っても Router Advertisement が来ないので、もう一度尋ねます。Router Solicitation は最大 3 回まで送ります。',
               },
         events: [
           ...(attempt === 1
@@ -405,7 +405,7 @@ function buildSteps(options: Ipv6NdOptions): readonly Step[] {
       title: { en: 'No router: link-local only', ja: 'ルーターがない: リンクローカルだけ' },
       description: {
         en: 'One second after the third Router Solicitation there is still no Router Advertisement, so the PC concludes there is no router. It has no global address and no default router. It can still talk to other devices on the same LAN with link-local addresses, but it cannot reach the Internet over IPv6.',
-        ja: '3 回目の Router Solicitation から 1 秒たっても Router Advertisement が来ないので、PC はルーターがないと判断する。PC にはグローバルアドレスもデフォルトルーターもない。リンクローカルアドレスで同じ LAN の機器とは話せるが、IPv6 でインターネットには出られない。',
+        ja: '3 回目の Router Solicitation から 1 秒たっても Router Advertisement が来ないので、PC はルーターがないと判断します。PC にはグローバルアドレスもデフォルトルーターもありません。リンクローカルアドレスで同じ LAN の機器とは話せますが、IPv6 でインターネットには出られません。',
       },
       events: [
         {
@@ -433,7 +433,7 @@ function buildSteps(options: Ipv6NdOptions): readonly Step[] {
       title: { en: 'The PC asks for routers (RS)', ja: 'PC がルーターを探す（RS）' },
       description: {
         en: 'The PC sends a Router Solicitation to all routers (ff02::2), including its own MAC address. The router is in that group; PC 2 is not, and its NIC drops the frame. The router notes the PC’s MAC address in its neighbor cache (STALE: known but not yet confirmed).',
-        ja: 'PC はすべてのルーター（ff02::2）へ、自分の MAC アドレスを入れた Router Solicitation を送る。ルーターはこのグループにいる。PC 2 はいないので、NIC がフレームを捨てる。ルーターは PC の MAC アドレスを近隣キャッシュに記録する（STALE: 知っているが、まだ確かめていない）。',
+        ja: 'PC はすべてのルーター（ff02::2）へ、自分の MAC アドレスを入れた Router Solicitation を送ります。ルーターはこのグループにいます。PC 2 はいないので、NIC がフレームを捨てます。ルーターは PC の MAC アドレスを近隣キャッシュに記録します（STALE: 知っているが、まだ確かめていない状態です）。',
       },
       events: [
         ...multicast('rs', PC, rsSpec, { router: true }),
@@ -448,7 +448,7 @@ function buildSteps(options: Ipv6NdOptions): readonly Step[] {
       },
       description: {
         en: 'The router answers with a Router Advertisement to all nodes, so PC 2 receives it too. It carries the prefix 2001:db8:1::/64 with the A flag (“build your own address from this”), the router’s lifetime, a DNS server (RDNSS), and the router’s MAC address. M and O are 0: no DHCPv6 is needed. The PC’s default router is the router’s link-local address.',
-        ja: 'ルーターはすべてのノードへ Router Advertisement で答えるので、PC 2 も受け取る。プレフィックス 2001:db8:1::/64 と A フラグ（「ここから自分でアドレスを作って」）、ルーターの有効期間、DNS サーバー（RDNSS）、ルーターの MAC アドレスが入っている。M と O は 0 で、DHCPv6 は要らない。PC のデフォルトルーターは、ルーターのリンクローカルアドレスになる。',
+        ja: 'ルーターはすべてのノードへ Router Advertisement で答えるので、PC 2 も受け取ります。プレフィックス 2001:db8:1::/64 と A フラグ（「ここから自分でアドレスを作って」）、ルーターの有効期間、DNS サーバー（RDNSS）、ルーターの MAC アドレスが入っています。M と O は 0 で、DHCPv6 は不要です。PC のデフォルトルーターは、ルーターのリンクローカルアドレスになります。',
       },
       events: [
         ...multicast(
@@ -467,7 +467,7 @@ function buildSteps(options: Ipv6NdOptions): readonly Step[] {
                 value: 'M 0, O 0',
                 description: {
                   en: 'M (managed) and O (other): whether to use DHCPv6 for addresses or other settings',
-                  ja: 'M（managed）と O（other）。アドレスやほかの設定に DHCPv6 を使うか',
+                  ja: 'M（managed）と O（other）です。アドレスやほかの設定に DHCPv6 を使うかを表します。',
                 },
               },
               { name: 'Router Lifetime', value: '1800 s' },
@@ -477,7 +477,7 @@ function buildSteps(options: Ipv6NdOptions): readonly Step[] {
                 highlight: true,
                 description: {
                   en: 'L: the prefix is on this link. A: hosts may build their own address from it (SLAAC)',
-                  ja: 'L はこのリンクのプレフィックスであること、A はホストがここから自分でアドレスを作ってよいこと（SLAAC）',
+                  ja: 'L はこのリンクのプレフィックスであること、A はホストがここから自分でアドレスを作ってよいこと（SLAAC）を表します。',
                 },
               },
               { name: 'RDNSS', value: HOSTS.router.dns },
@@ -500,7 +500,7 @@ function buildSteps(options: Ipv6NdOptions): readonly Step[] {
       },
       description: {
         en: 'The PC combines the prefix 2001:db8:1::/64 with its interface ID: 2001:db8:1:0:200:5eff:fe00:530a. This is stateless address autoconfiguration (SLAAC): no server hands out the address. It runs DAD again for the new address; the solicited-node group is the same, because it depends only on the last 24 bits.',
-        ja: 'PC はプレフィックス 2001:db8:1::/64 と自分のインターフェース ID を組み合わせる。2001:db8:1:0:200:5eff:fe00:530a。これがステートレスアドレス自動設定（SLAAC）で、アドレスを配るサーバーはいない。新しいアドレスについても DAD を行う。要請ノードマルチキャストのグループは下位 24 ビットだけで決まるので、同じグループになる。',
+        ja: 'PC はプレフィックス 2001:db8:1::/64 と自分のインターフェース ID を組み合わせます（2001:db8:1:0:200:5eff:fe00:530a）。これがステートレスアドレス自動設定（SLAAC）で、アドレスを配るサーバーはいません。新しいアドレスについても DAD を行います。要請ノードマルチキャストのグループは下位 24 ビットだけで決まるので、同じグループになります。',
       },
       events: [
         set(
@@ -531,7 +531,7 @@ function buildSteps(options: Ipv6NdOptions): readonly Step[] {
       },
       description: {
         en: 'The PC wants to send to PC 2’s address, which is in the on-link prefix. It does not know PC 2’s MAC address, so it sends a Neighbor Solicitation to PC 2’s solicited-node group ff02::1:ff00:5314. This replaces ARP: only PC 2 is in that group, and the router’s NIC drops the frame.',
-        ja: 'PC は PC 2 のアドレスに送りたい。このリンクのプレフィックスの中のアドレスだが、PC 2 の MAC アドレスを知らないので、PC 2 の要請ノードマルチキャストのグループ ff02::1:ff00:5314 へ Neighbor Solicitation を送る。これが ARP の代わり。このグループにいるのは PC 2 だけで、ルーターの NIC はフレームを捨てる。',
+        ja: 'PC は PC 2 のアドレスに送ろうとしています。このリンクのプレフィックスの中のアドレスですが、PC 2 の MAC アドレスを知らないので、PC 2 の要請ノードマルチキャストのグループ ff02::1:ff00:5314 へ Neighbor Solicitation を送ります。これが ARP の代わりです。このグループにいるのは PC 2 だけで、ルーターの NIC はフレームを捨てます。',
       },
       events: [
         ...multicast(
@@ -562,7 +562,7 @@ function buildSteps(options: Ipv6NdOptions): readonly Step[] {
       },
       description: {
         en: 'PC 2 replies directly to the PC with a Neighbor Advertisement carrying its MAC address. The S flag says it answers a solicitation, so the PC marks the entry REACHABLE.',
-        ja: 'PC 2 は Neighbor Advertisement で、自分の MAC アドレスを PC に直接答える。S フラグは質問への答えであることを示すので、PC は行を REACHABLE にする。',
+        ja: 'PC 2 は Neighbor Advertisement で、自分の MAC アドレスを PC に直接答えます。S フラグは質問への答えであることを示すので、PC は行を REACHABLE にします。',
       },
       events: [
         send(
@@ -579,7 +579,7 @@ function buildSteps(options: Ipv6NdOptions): readonly Step[] {
                 value: 'R 0, S 1, O 1',
                 description: {
                   en: 'R: sent by a router. S: an answer to a solicitation. O: override the cached MAC address',
-                  ja: 'R はルーターから、S は質問への答え、O は記録している MAC アドレスを上書きすること',
+                  ja: 'R はルーターから、S は質問への答え、O は記録している MAC アドレスを上書きすることを表します。',
                 },
               },
               { name: 'Target link-layer address', value: HOSTS.pc2.mac, highlight: true },
@@ -598,7 +598,7 @@ function buildSteps(options: Ipv6NdOptions): readonly Step[] {
       title: { en: 'The PC sends the packet', ja: 'PC がパケットを送る' },
       description: {
         en: 'Now the PC knows PC 2’s MAC address and sends the IPv6 packet to it. The whole setup worked without DHCP and without any broadcast. Packets for the Internet would go to the default router, whose MAC address the PC already learned from the Router Advertisement.',
-        ja: 'PC は PC 2 の MAC アドレスを知ったので、そこへ IPv6 のパケットを送る。ここまでの設定は、DHCP もブロードキャストも使わずに済んだ。インターネット宛てのパケットは、Router Advertisement ですでに MAC アドレスを知ったデフォルトルーターに送る。',
+        ja: 'PC は PC 2 の MAC アドレスを知ったので、そこへ IPv6 のパケットを送ります。ここまでの設定は、DHCP もブロードキャストも使わずに済みました。インターネット宛てのパケットは、Router Advertisement ですでに MAC アドレスを知ったデフォルトルーターに送ります。',
       },
       events: [
         send({

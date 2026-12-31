@@ -52,7 +52,7 @@ export const OSI_STEPS: readonly OsiStep[] = [
     },
     description: {
       en: 'The browser asks the web server for the page with an HTTP request (GET / HTTP/1.1). This is the data that the lower layers carry. The application only cares about HTTP; it does not know how the data will travel.',
-      ja: 'ブラウザーは HTTP の要求（GET / HTTP/1.1）で Web サーバーにページを求める。これが下の層に運んでもらうデータになる。アプリケーションは HTTP のことだけを考え、データがどう運ばれるかは知らない。',
+      ja: 'ブラウザーは HTTP の要求（GET / HTTP/1.1）で Web サーバーにページを求めます。これが下の層に運んでもらうデータになります。アプリケーションは HTTP のことだけを考え、データがどう運ばれるかは知りません。',
     },
   },
   {
@@ -68,7 +68,7 @@ export const OSI_STEPS: readonly OsiStep[] = [
     },
     description: {
       en: 'In the OSI model, the presentation layer decides how data is represented (here, the text is UTF-8) and the session layer manages the conversation. TCP/IP has no separate layers for these, so HTTP and the browser handle them, and no header is added.',
-      ja: 'OSI 参照モデルでは、プレゼンテーション層がデータの表現（ここでは文字を UTF-8 にする）を、セッション層が対話の管理を受け持つ。TCP/IP にはこれらの層が独立していないので、HTTP とブラウザーが受け持ち、ヘッダーは付かない。',
+      ja: 'OSI 参照モデルでは、プレゼンテーション層がデータの表現（ここでは文字を UTF-8 にする）を、セッション層が対話の管理を受け持ちます。TCP/IP にはこれらの層が独立していないので、HTTP とブラウザーが受け持ち、ヘッダーは付きません。',
     },
   },
   {
@@ -81,7 +81,7 @@ export const OSI_STEPS: readonly OsiStep[] = [
     title: { en: 'Layer 4: TCP adds its header', ja: '第 4 層: TCP がヘッダーを付ける' },
     description: {
       en: 'TCP puts a header in front of the data: the source and destination ports (49152 → 80) that identify the applications, and the sequence and acknowledgment numbers for reliable delivery. Data plus TCP header is a segment.',
-      ja: 'TCP はデータの前にヘッダーを付ける。アプリケーションを見分ける送信元と宛先のポート番号（49152 → 80）と、確実に届けるためのシーケンス番号と確認応答番号が入る。データに TCP のヘッダーが付いたものがセグメント。',
+      ja: 'TCP はデータの前にヘッダーを付けます。アプリケーションを見分ける送信元と宛先のポート番号（49152 → 80）と、確実に届けるためのシーケンス番号と確認応答番号が入ります。データに TCP のヘッダーが付いたものがセグメントです。',
     },
   },
   {
@@ -94,7 +94,7 @@ export const OSI_STEPS: readonly OsiStep[] = [
     title: { en: 'Layer 3: IP adds its header', ja: '第 3 層: IP がヘッダーを付ける' },
     description: {
       en: 'IP puts its header in front of the segment: the source and destination IP addresses (192.168.1.10 → 192.0.2.10) that identify the hosts, the TTL, and the protocol number of what it carries (6 = TCP). Segment plus IP header is a packet.',
-      ja: 'IP はセグメントの前にヘッダーを付ける。ホストを見分ける送信元と宛先の IP アドレス（192.168.1.10 → 192.0.2.10）、TTL、運んでいるもののプロトコル番号（6 = TCP）が入る。セグメントに IP のヘッダーが付いたものがパケット。',
+      ja: 'IP はセグメントの前にヘッダーを付けます。ホストを見分ける送信元と宛先の IP アドレス（192.168.1.10 → 192.0.2.10）、TTL、運んでいるもののプロトコル番号（6 = TCP）が入ります。セグメントに IP のヘッダーが付いたものがパケットです。',
     },
   },
   {
@@ -110,7 +110,7 @@ export const OSI_STEPS: readonly OsiStep[] = [
     },
     description: {
       en: 'Ethernet puts a header in front (the destination and source MAC addresses, and the type 0x0800 = IPv4) and an FCS (a CRC-32 checksum) after the packet. The destination MAC is the next device on the link: here, the router that leads out of the home network. Packet plus header and trailer is a frame.',
-      ja: 'Ethernet はパケットの前にヘッダー（宛先と送信元の MAC アドレス、種類 0x0800 = IPv4）を、後ろに FCS（CRC-32 の検査値）を付ける。宛先の MAC アドレスは同じリンクの次の機器で、ここでは家庭のネットワークの出口のルーター。パケットにヘッダーとトレーラーが付いたものがフレーム。',
+      ja: 'Ethernet はパケットの前にヘッダー（宛先と送信元の MAC アドレス、種類 0x0800 = IPv4）を、後ろに FCS（CRC-32 の検査値）を付けます。宛先の MAC アドレスは同じリンクの次の機器で、ここでは家庭のネットワークの出口のルーターです。パケットにヘッダーとトレーラーが付いたものがフレームです。',
     },
   },
   {
@@ -126,7 +126,7 @@ export const OSI_STEPS: readonly OsiStep[] = [
     },
     description: {
       en: 'The network card turns the bits of the frame into electrical signals on the cable (or radio waves for Wi-Fi). On the way, each router takes off the frame, looks at the IP header, and puts the packet in a new frame for the next link; this page skips those hops.',
-      ja: 'ネットワークカードが、フレームのビットをケーブルの電気信号（Wi-Fi なら電波）にする。途中のルーターはそれぞれフレームを外して IP のヘッダーを見て、次のリンク用の新しいフレームに入れ直す。このページでは途中の経路は省略する。',
+      ja: 'ネットワークカードが、フレームのビットをケーブルの電気信号（Wi-Fi なら電波）にします。途中のルーターはそれぞれフレームを外して IP のヘッダーを見て、次のリンク用の新しいフレームに入れ直します。このページでは途中の経路は省略します。',
     },
   },
   {
@@ -142,7 +142,7 @@ export const OSI_STEPS: readonly OsiStep[] = [
     },
     description: {
       en: 'The web server’s network card turns the signals back into bits and hands the frame to the data link layer. From here, each layer removes its own header, in the reverse order.',
-      ja: 'Web サーバーのネットワークカードが信号をビットに戻し、フレームをデータリンク層に渡す。ここからは、各層が自分のヘッダーを逆の順に外していく。',
+      ja: 'Web サーバーのネットワークカードが信号をビットに戻し、フレームをデータリンク層に渡します。ここからは、各層が自分のヘッダーを逆の順に外していきます。',
     },
   },
   {
@@ -158,7 +158,7 @@ export const OSI_STEPS: readonly OsiStep[] = [
     },
     description: {
       en: 'The data link layer checks that the destination MAC address is its own and recalculates the FCS to detect damage. A frame with a wrong FCS is discarded. Otherwise it removes the header and trailer and passes the packet up (the type 0x0800 says it is IPv4).',
-      ja: 'データリンク層は、宛先の MAC アドレスが自分のものか確かめ、FCS を計算し直して壊れていないかを調べる。FCS が合わないフレームは捨てる。問題がなければヘッダーとトレーラーを外し、パケットを上に渡す（種類 0x0800 で IPv4 とわかる）。',
+      ja: 'データリンク層は、宛先の MAC アドレスが自分のものか確かめ、FCS を計算し直して壊れていないかを調べます。FCS が合わないフレームは捨てます。問題がなければヘッダーとトレーラーを外し、パケットを上に渡します（種類 0x0800 で IPv4 とわかります）。',
     },
   },
   {
@@ -174,7 +174,7 @@ export const OSI_STEPS: readonly OsiStep[] = [
     },
     description: {
       en: 'The network layer checks that the destination IP address (192.0.2.10) is its own, removes the IP header, and passes the segment to TCP (protocol number 6).',
-      ja: 'ネットワーク層は、宛先の IP アドレス（192.0.2.10）が自分のものか確かめ、IP のヘッダーを外して、セグメントを TCP に渡す（プロトコル番号 6）。',
+      ja: 'ネットワーク層は、宛先の IP アドレス（192.0.2.10）が自分のものか確かめ、IP のヘッダーを外して、セグメントを TCP に渡します（プロトコル番号 6）。',
     },
   },
   {
@@ -190,7 +190,7 @@ export const OSI_STEPS: readonly OsiStep[] = [
     },
     description: {
       en: 'TCP uses the sequence number to put the data in order and acknowledges it. The destination port (80) tells it which application gets the data: the web server. It removes the TCP header and passes the data up.',
-      ja: 'TCP はシーケンス番号でデータを順番どおりに並べ、確認応答する。宛先のポート番号（80）で、データを渡すアプリケーション（Web サーバー）がわかる。TCP のヘッダーを外して、データを上に渡す。',
+      ja: 'TCP はシーケンス番号でデータを順番どおりに並べ、確認応答します。宛先のポート番号（80）で、データを渡すアプリケーション（Web サーバー）がわかります。TCP のヘッダーを外して、データを上に渡します。',
     },
   },
   {
@@ -206,7 +206,7 @@ export const OSI_STEPS: readonly OsiStep[] = [
     },
     description: {
       en: 'As on the sending side, there is no separate header here. The web server software reads the text as UTF-8 and keeps track of the connection itself.',
-      ja: '送信側と同じく、ここで外すヘッダーはない。Web サーバーのソフトウェアが自分で、文字を UTF-8 として読み、接続を管理する。',
+      ja: '送信側と同じく、ここで外すヘッダーはありません。Web サーバーのソフトウェアが自分で、文字を UTF-8 として読み、接続を管理します。',
     },
   },
   {
@@ -222,7 +222,7 @@ export const OSI_STEPS: readonly OsiStep[] = [
     },
     description: {
       en: 'The web server gets exactly the HTTP request the browser wrote: GET / HTTP/1.1. Each layer only talked to the same layer on the other side, using its own header. The response travels back the same way.',
-      ja: 'Web サーバーは、ブラウザーが書いたとおりの HTTP の要求（GET / HTTP/1.1）を受け取る。各層は自分のヘッダーを使って、相手の同じ層とだけやり取りしていた。応答も同じ道のりで戻る。',
+      ja: 'Web サーバーは、ブラウザーが書いたとおりの HTTP の要求（GET / HTTP/1.1）を受け取ります。各層は自分のヘッダーを使って、相手の同じ層とだけやり取りしていました。応答も同じ道のりで戻ります。',
     },
   },
 ]

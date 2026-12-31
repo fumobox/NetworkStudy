@@ -247,39 +247,45 @@ const actors: readonly Actor[] = [
 const FIELD_TEXT = {
   link: {
     en: 'Where the frame travels. A veth pair is a virtual cable: what one end sends, the other end receives at once',
-    ja: 'フレームが通るところ。veth ペアは仮想のケーブルで、片方の端から送ったものは、すぐもう片方の端で受け取られる',
+    ja: 'フレームが通るところです。veth ペアは仮想のケーブルで、片方の端から送ったものは、すぐもう片方の端で受け取られます',
   },
   bridgeLink: {
     en: 'The bridge’s own interface, through which frames go up to (or come down from) the host’s IP stack',
-    ja: 'ブリッジ自身のインターフェース。ここを通って、フレームはホストの IP の処理に上がる（または、そこから下りてくる）',
+    ja: 'ブリッジ自身のインターフェースです。ここを通って、フレームはホストの IP の処理に上がります（または、そこから下りてきます）',
   },
   wan: {
     en: 'The host’s own interface to the outside network. The Ethernet header of this leg is not drawn',
-    ja: 'ホスト自身の、外のネットワークへのインターフェース。この区間の Ethernet のヘッダーは描かない',
+    ja: 'ホスト自身の、外のネットワークへのインターフェースです。この区間の Ethernet のヘッダーは描きません',
   },
-  ethDst: { en: 'Destination MAC address', ja: '宛先の MAC アドレス' },
-  ethSrc: { en: 'Source MAC address', ja: '送信元の MAC アドレス' },
-  oper: { en: 'ARP operation: 1 = request, 2 = reply', ja: 'ARP の操作。1 = 要求、2 = 応答' },
-  spa: { en: 'Sender IP address', ja: '送信元の IP アドレス' },
-  sha: { en: 'Sender MAC address', ja: '送信元の MAC アドレス' },
+  ethDst: { en: 'Destination MAC address', ja: '宛先の MAC アドレスです' },
+  ethSrc: { en: 'Source MAC address', ja: '送信元の MAC アドレスです' },
+  oper: {
+    en: 'ARP operation: 1 = request, 2 = reply',
+    ja: 'ARP の操作です。1 = 要求、2 = 応答を表します',
+  },
+  spa: { en: 'Sender IP address', ja: '送信元の IP アドレスです' },
+  sha: { en: 'Sender MAC address', ja: '送信元の MAC アドレスです' },
   tpa: {
     en: 'Target IP address: whose MAC address is asked for',
-    ja: '対象の IP アドレス。誰の MAC アドレスを尋ねているか',
+    ja: '対象の IP アドレスです。誰の MAC アドレスを尋ねているかを示します',
   },
-  src: { en: 'Source IP address and port', ja: '送信元の IP アドレスとポート' },
-  dst: { en: 'Destination IP address and port', ja: '宛先の IP アドレスとポート' },
+  src: { en: 'Source IP address and port', ja: '送信元の IP アドレスとポートです' },
+  dst: { en: 'Destination IP address and port', ja: '宛先の IP アドレスとポートです' },
   ttl: {
     en: 'Time to live. Each router (here, the host) lowers it by 1. A bridge does not touch it',
-    ja: '生存時間。ルーター（ここではホスト）を通るたびに 1 減る。ブリッジは変えない',
+    ja: '生存時間です。ルーター（ここではホスト）を通るたびに 1 減ります。ブリッジは変えません',
   },
-  flags: { en: 'TCP flags (see the TCP theme)', ja: 'TCP のフラグ（TCP のテーマを参照）' },
+  flags: {
+    en: 'TCP flags (see the TCP theme)',
+    ja: 'TCP のフラグです（TCP のテーマを参照してください）',
+  },
   translation: {
     en: 'What the host rewrote in this packet',
-    ja: 'ホストがこのパケットで書き換えたところ',
+    ja: 'ホストがこのパケットで書き換えたところです',
   },
   checksums: {
     en: 'The IP and TCP checksums include the addresses and ports, so the host recomputes them',
-    ja: 'IP と TCP のチェックサムにはアドレスとポートが含まれるので、ホストが計算し直す',
+    ja: 'IP と TCP のチェックサムにはアドレスとポートが含まれるので、ホストが計算し直します',
   },
 } as const satisfies Record<string, LocalizedText>
 
@@ -583,7 +589,7 @@ function setupEvents(model: HostModel, rules: readonly (readonly string[])[]): S
 
 const SETUP_TEXT = {
   en: 'When Docker starts a container, it gives the container its own network namespace: its own interfaces, routes and ARP cache. It creates a veth pair, puts one end in the container as eth0 and attaches the other end to the bridge. The container gets an address from the bridge’s network and a default route to the bridge’s own address.',
-  ja: 'Docker はコンテナーを起動するとき、コンテナーに専用のネットワーク名前空間（インターフェース、経路、ARP キャッシュ）を与える。veth ペアを作り、片方の端を eth0 としてコンテナーに入れ、もう片方の端をブリッジにつなぐ。コンテナーはブリッジのネットワークのアドレスと、ブリッジ自身のアドレスへのデフォルトの経路を持つ。',
+  ja: 'Docker はコンテナーを起動するとき、コンテナーに専用のネットワーク名前空間（インターフェース、経路、ARP キャッシュ）を与えます。veth ペアを作り、片方の端を eth0 としてコンテナーに入れ、もう片方の端をブリッジにつなぎます。コンテナーはブリッジのネットワークのアドレスと、ブリッジ自身のアドレスへのデフォルトの経路を持ちます。',
 } as const
 
 // ---------- 状況ごとのステップ ----------
@@ -600,11 +606,11 @@ function outboundSteps(): Step[] {
   const outside = entry.reply.dst
   const synText = {
     en: 'Inside the container: the source is the container’s own private address.',
-    ja: 'コンテナーの中。送信元はコンテナー自身のプライベートアドレス。',
+    ja: 'コンテナーの中です。送信元はコンテナー自身のプライベートアドレスです。',
   }
   const wanText = {
     en: 'Outside the host: the source is the host’s address.',
-    ja: 'ホストの外。送信元はホストのアドレス。',
+    ja: 'ホストの外です。送信元はホストのアドレスです。',
   }
 
   const synAck = model.advance(entry, 'SYN, ACK', 'reply')
@@ -615,7 +621,7 @@ function outboundSteps(): Step[] {
       title: { en: 'Docker has set up the network', ja: 'Docker がネットワークを用意した' },
       description: {
         en: `${SETUP_TEXT.en} On the host, the bridge ${net.bridge} has ${net.gateway}, IP forwarding is on, and a NAT rule masquerades traffic from ${net.prefix} that leaves through another interface.`,
-        ja: `${SETUP_TEXT.ja}ホストでは、ブリッジ ${net.bridge} が ${net.gateway} を持ち、IP 転送が有効で、${net.prefix} から来てほかのインターフェースへ出ていくパケットをマスカレードする NAT の規則がある。`,
+        ja: `${SETUP_TEXT.ja}ホストでは、ブリッジ ${net.bridge} が ${net.gateway} を持ち、IP 転送が有効で、${net.prefix} から来てほかのインターフェースへ出ていくパケットをマスカレードする NAT の規則があります。`,
       },
       events: setupEvents(model, [MASQUERADE_RULE]),
     },
@@ -627,7 +633,7 @@ function outboundSteps(): Step[] {
       },
       description: {
         en: `A wants to connect to ${formatEndpoint(SERVER)}. That address is not on A’s network, so the packet goes to the default gateway ${net.gateway} (RFC 1122 §3.3.1), and A needs its MAC address. The broadcast crosses the veth pair; the bridge learns A’s MAC address on vethA and floods the frame to every other port, including its own interface ${net.bridge}, which leads to the host.`,
-        ja: `A は ${formatEndpoint(SERVER)} に接続したい。このアドレスは A のネットワークにないので、パケットはデフォルトゲートウェイ ${net.gateway} に送る（RFC 1122 §3.3.1）。そのため A はその MAC アドレスが要る。ブロードキャストは veth ペアを通り、ブリッジは A の MAC アドレスを vethA で学習し、ほかのすべてのポートに流す。そこにはホストにつながるブリッジ自身のインターフェース ${net.bridge} も含まれる。`,
+        ja: `A は ${formatEndpoint(SERVER)} に接続しようとしています。このアドレスは A のネットワークにないので、パケットはデフォルトゲートウェイ ${net.gateway} に送ります（RFC 1122 §3.3.1）。そのため A にはその MAC アドレスが要ります。ブロードキャストは veth ペアを通り、ブリッジは A の MAC アドレスを vethA で学習し、ほかのすべてのポートに流します。そこにはホストにつながるブリッジ自身のインターフェース ${net.bridge} も含まれます。`,
       },
       events: [
         set(A, SOCKET, `TCP ${formatEndpoint(a)} → ${formatEndpoint(SERVER)}`),
@@ -636,7 +642,7 @@ function outboundSteps(): Step[] {
           'vethA',
           arpRequest(net.a, MAC.a, net.gateway, {
             en: `Who has ${net.gateway}? B ignores it: it is not the target.`,
-            ja: `${net.gateway} は誰？ B は対象でないので無視する。`,
+            ja: `${net.gateway} は誰か尋ねています。B は対象でないので無視します。`,
           }),
         ),
         model.hostLearns(net.a, MAC.a),
@@ -651,7 +657,7 @@ function outboundSteps(): Step[] {
       },
       description: {
         en: `${net.gateway} belongs to the host (on ${net.bridge}), so the host answers. It has also written A into its own ARP cache, because the target of a request records the sender (RFC 826), so the reply will not need another ARP. The bridge already knows A, so the reply goes only to vethA.`,
-        ja: `${net.gateway} はホストの（${net.bridge} の）アドレスなので、ホストが答える。要求の対象は送信元を記録する（RFC 826）ので、ホストは A を自分の ARP キャッシュにも書いていて、返事のために ARP をもう一度する必要はない。ブリッジはもう A を知っているので、応答は vethA にだけ送る。`,
+        ja: `${net.gateway} はホストの（${net.bridge} の）アドレスなので、ホストが答えます。要求の対象は送信元を記録する（RFC 826）ので、ホストは A を自分の ARP キャッシュにも書いていて、返事のために ARP をもう一度する必要はありません。ブリッジはもう A を知っているので、応答は vethA にだけ送ります。`,
       },
       events: [
         ...model.bridge(
@@ -659,7 +665,7 @@ function outboundSteps(): Step[] {
           'bridge',
           arpReply(net.gateway, MAC.bridge, MAC.a, {
             en: `${net.gateway} is at ${MAC.bridge}.`,
-            ja: `${net.gateway} は ${MAC.bridge}。`,
+            ja: `${net.gateway} は ${MAC.bridge} だと答えます。`,
           }),
         ),
         model.containerLearns('a', net.gateway, MAC.bridge),
@@ -670,7 +676,7 @@ function outboundSteps(): Step[] {
       title: { en: 'A sends a SYN to the gateway', ja: 'A がゲートウェイに SYN を送る' },
       description: {
         en: `The IP destination is ${SERVER.ip}, but the frame is addressed to the bridge’s own MAC address. So the bridge does not forward it to another port: it passes it up to the host’s IP stack through ${net.bridge}.`,
-        ja: `IP の宛先は ${SERVER.ip} だが、フレームの宛先はブリッジ自身の MAC アドレス。そのためブリッジはほかのポートに転送せず、${net.bridge} を通してホストの IP の処理に上げる。`,
+        ja: `IP の宛先は ${SERVER.ip} ですが、フレームの宛先はブリッジ自身の MAC アドレスです。そのためブリッジはほかのポートに転送せず、${net.bridge} を通してホストの IP の処理に上げます。`,
       },
       events: model.bridge(
         'syn',
@@ -690,7 +696,7 @@ function outboundSteps(): Step[] {
       },
       description: {
         en: `The host routes the packet to eth0 (TTL 64 → 63). It is the first packet of a new connection, so the MASQUERADE rule applies: the source becomes the address of the interface it leaves by, ${HOST_IP}. The port 40000 is kept because no other connection to the same server uses it (the reply tuple is unique). Connection tracking records the original direction and the reply it now expects.`,
-        ja: `ホストはパケットを eth0 へ送る経路を選ぶ（TTL は 64 → 63）。新しい接続の最初のパケットなので MASQUERADE の規則が当てはまり、送信元は出ていくインターフェースのアドレス ${HOST_IP} になる。同じサーバーへのほかの接続が使っていない（返事の向きの組が重ならない）ので、ポート 40000 はそのまま。接続の追跡は、元の向きと、これから来るはずの返事の向きを記録する。`,
+        ja: `ホストはパケットを eth0 へ送る経路を選びます（TTL は 64 → 63）。新しい接続の最初のパケットなので MASQUERADE の規則が当てはまり、送信元は出ていくインターフェースのアドレス ${HOST_IP} になります。同じサーバーへのほかの接続が使っていない（返事の向きの組が重ならない）ので、ポート 40000 はそのままです。接続の追跡は、元の向きと、これから来るはずの返事の向きを記録します。`,
       },
       events: [
         model.track(entry),
@@ -713,7 +719,7 @@ function outboundSteps(): Step[] {
       title: { en: 'The reply is translated back', ja: '返事が元に戻される' },
       description: {
         en: `The external host sees only ${HOST_IP} and replies there. The packet matches the reply direction of the tracked connection, so the host rewrites the destination back to ${formatEndpoint(a)} without looking at any rule, and sends it to A through the bridge using the MAC address it learned from A’s ARP request.`,
-        ja: `外部のホストに見えるのは ${HOST_IP} だけで、そこに返事をする。パケットは追跡している接続の返事の向きに当たるので、ホストは規則を見ずに宛先を ${formatEndpoint(a)} に戻し、A の ARP の要求で知った MAC アドレスを使って、ブリッジを通して A に送る。`,
+        ja: `外部のホストに見えるのは ${HOST_IP} だけで、そこに返事をします。パケットは追跡している接続の返事の向きに当たるので、ホストは規則を見ずに宛先を ${formatEndpoint(a)} に戻し、A の ARP の要求で知った MAC アドレスを使って、ブリッジを通して A に送ります。`,
       },
       events: [
         send(
@@ -748,7 +754,7 @@ function outboundSteps(): Step[] {
       title: { en: 'Every packet takes the same path', ja: 'どのパケットも同じ道を通る' },
       description: {
         en: 'A finishes the handshake. This packet and every later one is translated from the same record, in both directions. A never sees the host’s address, and the external host never sees A’s.',
-        ja: 'A はハンドシェイクを終える。このパケットもその後のパケットも、両方の向きで同じ記録から変換される。A にホストのアドレスは見えず、外部のホストに A のアドレスは見えない。',
+        ja: 'A はハンドシェイクを終えます。このパケットもその後のパケットも、両方の向きで同じ記録から変換されます。A にホストのアドレスは見えず、外部のホストに A のアドレスは見えません。',
       },
       events: [
         ...model.bridge(
@@ -789,15 +795,15 @@ function publishedSteps(): Step[] {
   const established = model.advance(synAck, 'ACK', 'original')
   const wanText = {
     en: 'Outside the host: the destination is the host’s published port.',
-    ja: 'ホストの外。宛先はホストの公開したポート。',
+    ja: 'ホストの外です。宛先はホストの公開したポートです。',
   }
   const insideText = {
     en: 'Inside: the destination is the container, and the source is still the real client.',
-    ja: 'ホストの中。宛先はコンテナーで、送信元は本当のクライアントのまま。',
+    ja: 'ホストの中です。宛先はコンテナーで、送信元は本当のクライアントのままです。',
   }
   const replyText = {
     en: 'The container answers the real client.',
-    ja: 'コンテナーは本当のクライアントに答える。',
+    ja: 'コンテナーは本当のクライアントに答えます。',
   }
   return [
     {
@@ -805,7 +811,7 @@ function publishedSteps(): Step[] {
       title: { en: 'A publishes port 80 as 8080', ja: 'A がポート 80 を 8080 として公開する' },
       description: {
         en: `${SETUP_TEXT.en} A was started with -p 8080:80, and a web server in it listens on port 80. Docker has added a NAT rule: TCP to port 8080 of a host address has its destination changed to ${formatEndpoint(container)}.`,
-        ja: `${SETUP_TEXT.ja}A は -p 8080:80 を付けて起動し、中の Web サーバーがポート 80 で待ち受けている。Docker は、ホストのアドレスのポート 8080 への TCP の宛先を ${formatEndpoint(container)} に変える NAT の規則を足した。`,
+        ja: `${SETUP_TEXT.ja}A は -p 8080:80 を付けて起動し、中の Web サーバーがポート 80 で待ち受けています。Docker は、ホストのアドレスのポート 8080 への TCP の宛先を ${formatEndpoint(container)} に変える NAT の規則を足しました。`,
       },
       events: [
         ...setupEvents(model, [DNAT_RULE, MASQUERADE_RULE]),
@@ -820,7 +826,7 @@ function publishedSteps(): Step[] {
       },
       description: {
         en: `The first packet matches the DNAT rule: the host changes the destination to ${formatEndpoint(container)} and records the connection. The route to ${net.a} is on ${net.bridge}, but the host has no ARP entry for it yet, so the packet waits.`,
-        ja: `最初のパケットは DNAT の規則に当たる。ホストは宛先を ${formatEndpoint(container)} に変え、接続を記録する。${net.a} への経路は ${net.bridge} にあるが、まだ ARP キャッシュにないので、パケットは待つ。`,
+        ja: `最初のパケットは DNAT の規則に当たります。ホストは宛先を ${formatEndpoint(container)} に変え、接続を記録します。${net.a} への経路は ${net.bridge} にありますが、まだ ARP キャッシュにないので、パケットは待ちます。`,
       },
       events: [
         set(EXTERNAL, PEER, `to ${formatEndpoint(published)}`),
@@ -841,7 +847,7 @@ function publishedSteps(): Step[] {
       title: { en: 'The host asks for A’s MAC address', ja: 'ホストが A の MAC アドレスを尋ねる' },
       description: {
         en: `The request goes down through ${net.bridge}. The bridge floods it to both veth ports. A is the target, so it answers and records the host; B ignores it.`,
-        ja: `要求は ${net.bridge} を通って下りる。ブリッジは両方の veth のポートに流す。A は対象なので答え、ホストを記録する。B は無視する。`,
+        ja: `要求は ${net.bridge} を通って下り、ブリッジは両方の veth のポートに流します。A は対象なので答え、ホストを記録します。B は無視します。`,
       },
       events: [
         ...model.bridge(
@@ -849,7 +855,7 @@ function publishedSteps(): Step[] {
           'bridge',
           arpRequest(net.gateway, MAC.bridge, net.a, {
             en: `Who has ${net.a}?`,
-            ja: `${net.a} は誰？`,
+            ja: `${net.a} は誰か尋ねています。`,
           }),
         ),
         model.containerLearns('a', net.gateway, MAC.bridge),
@@ -860,7 +866,7 @@ function publishedSteps(): Step[] {
       title: { en: 'A answers', ja: 'A が答える' },
       description: {
         en: 'The bridge learns A on vethA and passes the reply up to the host, which can now send the waiting packet.',
-        ja: 'ブリッジは A を vethA で学習し、応答をホストに上げる。ホストは待っていたパケットを送れる。',
+        ja: 'ブリッジは A を vethA で学習し、応答をホストに上げます。ホストは待っていたパケットを送れるようになります。',
       },
       events: [
         ...model.bridge(
@@ -868,7 +874,7 @@ function publishedSteps(): Step[] {
           'vethA',
           arpReply(net.a, MAC.a, MAC.bridge, {
             en: `${net.a} is at ${MAC.a}.`,
-            ja: `${net.a} は ${MAC.a}。`,
+            ja: `${net.a} は ${MAC.a} だと答えます。`,
           }),
         ),
         model.hostLearns(net.a, MAC.a),
@@ -879,7 +885,7 @@ function publishedSteps(): Step[] {
       title: { en: 'The SYN reaches the container', ja: 'SYN がコンテナーに届く' },
       description: {
         en: `Only the destination was changed. The web server in A sees the real client, ${formatEndpoint(client)}, as the source.`,
-        ja: `変えたのは宛先だけ。A の中の Web サーバーには、本当のクライアント ${formatEndpoint(client)} が送信元として見える。`,
+        ja: `変えたのは宛先だけです。A の中の Web サーバーには、本当のクライアント ${formatEndpoint(client)} が送信元として見えます。`,
       },
       events: [
         ...model.bridge(
@@ -908,7 +914,7 @@ function publishedSteps(): Step[] {
       },
       description: {
         en: `A replies to ${formatEndpoint(client)} through its default gateway. The packet matches the reply direction of the record, so the host changes the source back to ${formatEndpoint(published)}. The client sees an answer from the address it connected to. The MASQUERADE rule does not apply: rules are only looked at for the first packet of a connection.`,
-        ja: `A はデフォルトゲートウェイを通して ${formatEndpoint(client)} に返事をする。パケットは記録の返事の向きに当たるので、ホストは送信元を ${formatEndpoint(published)} に戻す。クライアントには、接続した相手からの返事に見える。MASQUERADE の規則は当てはまらない。規則を見るのは、接続の最初のパケットだけ。`,
+        ja: `A はデフォルトゲートウェイを通して ${formatEndpoint(client)} に返事をします。パケットは記録の返事の向きに当たるので、ホストは送信元を ${formatEndpoint(published)} に戻します。クライアントには、接続した相手からの返事に見えます。MASQUERADE の規則は当てはまりません。規則を見るのは、接続の最初のパケットだけです。`,
       },
       events: [
         ...model.bridge(
@@ -939,7 +945,7 @@ function publishedSteps(): Step[] {
       title: { en: 'The connection is open', ja: '接続が開く' },
       description: {
         en: 'The client’s ACK is translated by the same record. From now on, every packet of this connection is rewritten in both directions.',
-        ja: 'クライアントの ACK も同じ記録で変換される。これからは、この接続のすべてのパケットが両方の向きで書き換えられる。',
+        ja: 'クライアントの ACK も同じ記録で変換されます。これからは、この接続のすべてのパケットが両方の向きで書き換えられます。',
       },
       events: [
         send(
@@ -980,7 +986,7 @@ function sameBridgeSteps(net: Network, port: number, userNetwork: boolean): Step
   const b: Endpoint = { ip: net.b, port }
   const text = {
     en: 'Inside the bridge’s network: nothing is translated, and the TTL stays 64.',
-    ja: 'ブリッジのネットワークの中。何も変換されず、TTL は 64 のまま。',
+    ja: 'ブリッジのネットワークの中です。何も変換されず、TTL は 64 のままです。',
   }
   const setup: Step = userNetwork
     ? {
@@ -991,7 +997,7 @@ function sameBridgeSteps(net: Network, port: number, userNetwork: boolean): Step
         },
         description: {
           en: `The containers were started on a network created with docker network create. It has its own bridge, ${net.bridge}, and the next address range, ${net.prefix}. A is a web application and B (named db) is a database listening on port ${String(port)}. On a user-defined network, Docker points each container’s resolver at its embedded DNS server, 127.0.0.11.`,
-          ja: `コンテナーは docker network create で作ったネットワークで起動した。このネットワークは専用のブリッジ ${net.bridge} と、次のアドレスの範囲 ${net.prefix} を持つ。A は Web アプリケーションで、B（名前は db）はポート ${String(port)} で待ち受けるデータベース。ユーザー定義のネットワークでは、Docker は各コンテナーのリゾルバーを組み込みの DNS サーバー 127.0.0.11 に向ける。`,
+          ja: `コンテナーは docker network create で作ったネットワークで起動しました。このネットワークは専用のブリッジ ${net.bridge} と、次のアドレスの範囲 ${net.prefix} を持ちます。A は Web アプリケーションで、B（名前は db）はポート ${String(port)} で待ち受けるデータベースです。ユーザー定義のネットワークでは、Docker は各コンテナーのリゾルバーを組み込みの DNS サーバー 127.0.0.11 に向けます。`,
         },
         events: [
           ...setupEvents(model, [MASQUERADE_RULE, masqueradeRule(net)]),
@@ -1007,7 +1013,7 @@ function sameBridgeSteps(net: Network, port: number, userNetwork: boolean): Step
         },
         description: {
           en: `${SETUP_TEXT.en} Both A and B are on the default bridge ${net.bridge}. B runs a web server on port ${String(port)}. It was not published with -p, which is not needed inside the bridge’s network.`,
-          ja: `${SETUP_TEXT.ja}A と B はどちらも既定のブリッジ ${net.bridge} にいる。B はポート ${String(port)} で Web サーバーを動かしている。-p で公開していないが、ブリッジのネットワークの中では要らない。`,
+          ja: `${SETUP_TEXT.ja}A と B はどちらも既定のブリッジ ${net.bridge} にいます。B はポート ${String(port)} で Web サーバーを動かしています。-p で公開していませんが、ブリッジのネットワークの中では要りません。`,
         },
         events: [
           ...setupEvents(model, [MASQUERADE_RULE]),
@@ -1022,7 +1028,7 @@ function sameBridgeSteps(net: Network, port: number, userNetwork: boolean): Step
       title: { en: 'A looks up the name db', ja: 'A が名前 db を引く' },
       description: {
         en: `A asks the embedded DNS server for db and gets ${net.b}. 127.0.0.11 is a loopback address inside A’s own namespace, so the query never crosses the veth pair. The embedded DNS server knows the containers on the same network by name and forwards other names to the DNS servers configured on the host. On the default bridge there is no such lookup: containers there reach each other by IP address only (apart from the legacy --link option).`,
-        ja: `A は組み込みの DNS サーバーに db を尋ね、${net.b} を得る。127.0.0.11 は A 自身の名前空間の中のループバックアドレスなので、問い合わせは veth ペアを通らない。組み込みの DNS サーバーは同じネットワークのコンテナーを名前で知っていて、ほかの名前はホストに設定された DNS サーバーに転送する。既定のブリッジにはこの名前解決がなく、コンテナーは（古い --link を除いて）IP アドレスでしか互いに届かない。`,
+        ja: `A は組み込みの DNS サーバーに db を尋ね、${net.b} を得ます。127.0.0.11 は A 自身の名前空間の中のループバックアドレスなので、問い合わせは veth ペアを通りません。組み込みの DNS サーバーは同じネットワークのコンテナーを名前で知っていて、ほかの名前はホストに設定された DNS サーバーに転送します。既定のブリッジにはこの名前解決がなく、コンテナーは（古い --link を除いて）IP アドレスでしか互いに届きません。`,
       },
       events: [set(A, DNS, `db → ${net.b} (via 127.0.0.11)`)],
     })
@@ -1033,14 +1039,17 @@ function sameBridgeSteps(net: Network, port: number, userNetwork: boolean): Step
       title: { en: 'A asks for B’s MAC address', ja: 'A が B の MAC アドレスを尋ねる' },
       description: {
         en: `${net.b} is on A’s own network (${net.prefix} on-link), so A does not use the gateway: it asks for B directly. The bridge learns A on vethA and floods the broadcast. The host also gets a copy through ${net.bridge}, but it is not the target and ignores it.`,
-        ja: `${net.b} は A 自身のネットワーク（${net.prefix} は on-link）にあるので、A はゲートウェイを使わず、B を直接尋ねる。ブリッジは A を vethA で学習し、ブロードキャストを流す。ホストにも ${net.bridge} を通して届くが、対象でないので無視する。`,
+        ja: `${net.b} は A 自身のネットワーク（${net.prefix} は on-link）にあるので、A はゲートウェイを使わず、B を直接尋ねます。ブリッジは A を vethA で学習し、ブロードキャストを流します。ホストにも ${net.bridge} を通して届きますが、対象でないので無視します。`,
       },
       events: [
         set(A, SOCKET, `TCP ${formatEndpoint(a)} → ${formatEndpoint(b)}`),
         ...model.bridge(
           'arp-request',
           'vethA',
-          arpRequest(net.a, MAC.a, net.b, { en: `Who has ${net.b}?`, ja: `${net.b} は誰？` }),
+          arpRequest(net.a, MAC.a, net.b, {
+            en: `Who has ${net.b}?`,
+            ja: `${net.b} は誰か尋ねています。`,
+          }),
         ),
         model.containerLearns('b', net.a, MAC.a),
       ],
@@ -1050,7 +1059,7 @@ function sameBridgeSteps(net: Network, port: number, userNetwork: boolean): Step
       title: { en: 'B answers', ja: 'B が答える' },
       description: {
         en: 'The bridge learns B on vethB. It already knows A, so the reply goes only to vethA.',
-        ja: 'ブリッジは B を vethB で学習する。A はもう知っているので、応答は vethA にだけ送る。',
+        ja: 'ブリッジは B を vethB で学習します。A はもう知っているので、応答は vethA にだけ送ります。',
       },
       events: [
         ...model.bridge(
@@ -1058,7 +1067,7 @@ function sameBridgeSteps(net: Network, port: number, userNetwork: boolean): Step
           'vethB',
           arpReply(net.b, MAC.b, MAC.a, {
             en: `${net.b} is at ${MAC.b}.`,
-            ja: `${net.b} は ${MAC.b}。`,
+            ja: `${net.b} は ${MAC.b} だと答えます。`,
           }),
         ),
         model.containerLearns('a', net.b, MAC.b),
@@ -1069,7 +1078,7 @@ function sameBridgeSteps(net: Network, port: number, userNetwork: boolean): Step
       title: { en: 'The bridge switches the SYN to B', ja: 'ブリッジが SYN を B に送る' },
       description: {
         en: 'The frame is addressed to B’s MAC address, so the bridge forwards it from vethA to vethB like a switch. It never goes up to the host: no routing, no NAT, and the TTL is still 64 when it arrives.',
-        ja: 'フレームの宛先は B の MAC アドレスなので、ブリッジはスイッチと同じように vethA から vethB へ転送する。ホストには上がらない。経路の選択も NAT もなく、届いたときも TTL は 64 のまま。',
+        ja: 'フレームの宛先は B の MAC アドレスなので、ブリッジはスイッチと同じように vethA から vethB へ転送します。ホストには上がりません。経路の選択も NAT もなく、届いたときも TTL は 64 のままです。',
       },
       events: [
         ...model.bridge(
@@ -1085,7 +1094,7 @@ function sameBridgeSteps(net: Network, port: number, userNetwork: boolean): Step
       title: { en: 'B answers A directly', ja: 'B が A に直接答える' },
       description: {
         en: 'B sees A’s real address as the source, and the reply goes straight back through the bridge.',
-        ja: 'B には A の本当のアドレスが送信元として見え、返事はブリッジを通ってそのまま戻る。',
+        ja: 'B には A の本当のアドレスが送信元として見え、返事はブリッジを通ってそのまま戻ります。',
       },
       events: model.bridge(
         'synack',
@@ -1105,8 +1114,8 @@ function sameBridgeSteps(net: Network, port: number, userNetwork: boolean): Step
           ? 'The web application is connected to the database by name. Containers on another network could not reach B this way: Docker isolates networks from each other.'
           : 'The containers talk over the bridge alone, as two PCs on one switch would. The host only saw the flooded ARP request.',
         ja: userNetwork
-          ? 'Web アプリケーションは名前でデータベースにつながった。別のネットワークのコンテナーは、こうして B に届くことはできない。Docker はネットワーク同士を切り離している。'
-          : 'コンテナーは、1 台のスイッチにつながった 2 台の PC のように、ブリッジだけを通して話す。ホストが受け取ったのは、流された ARP の要求だけ。',
+          ? 'Web アプリケーションは名前でデータベースにつながりました。別のネットワークのコンテナーは、こうして B に届くことはできません。Docker はネットワーク同士を切り離しています。'
+          : 'コンテナーは、1 台のスイッチにつながった 2 台の PC のように、ブリッジだけを通して話します。ホストが受け取ったのは、流された ARP の要求だけです。',
       },
       events: [
         ...model.bridge(
@@ -1136,9 +1145,9 @@ function twoContainersSteps(): Step[] {
   const outB = entryB.reply.dst
   const inside = {
     en: 'Inside the container.',
-    ja: 'コンテナーの中。',
+    ja: 'コンテナーの中です。',
   }
-  const wan = { en: 'Outside the host.', ja: 'ホストの外。' }
+  const wan = { en: 'Outside the host.', ja: 'ホストの外です。' }
 
   const outbound = (id: string, from: 'vethA' | 'vethB', src: Endpoint, mac: string) =>
     model.bridge(
@@ -1185,7 +1194,7 @@ function twoContainersSteps(): Step[] {
       },
       description: {
         en: `${SETUP_TEXT.en} A and B have talked to the gateway before, so their ARP caches, the bridge’s table and the host’s ARP cache are already filled, as in the default situation.`,
-        ja: `${SETUP_TEXT.ja}A と B は前にもゲートウェイと通信したので、ARP キャッシュ、ブリッジの表、ホストの ARP キャッシュは、既定の状況のように埋まっている。`,
+        ja: `${SETUP_TEXT.ja}A と B は前にもゲートウェイと通信したので、ARP キャッシュ、ブリッジの表、ホストの ARP キャッシュは、既定の状況のように埋まっています。`,
       },
       events: [
         ...setupEvents(model, [MASQUERADE_RULE]),
@@ -1200,7 +1209,7 @@ function twoContainersSteps(): Step[] {
       title: { en: 'A connects from port 40000', ja: 'A がポート 40000 から接続する' },
       description: {
         en: `As in the default situation, the host masquerades the source to ${formatEndpoint(outA)} and records the connection.`,
-        ja: `既定の状況と同じく、ホストは送信元を ${formatEndpoint(outA)} にマスカレードし、接続を記録する。`,
+        ja: `既定の状況と同じく、ホストは送信元を ${formatEndpoint(outA)} にマスカレードし、接続を記録します。`,
       },
       events: [
         set(A, SOCKET, `TCP ${formatEndpoint(a)} → ${formatEndpoint(SERVER)}`),
@@ -1228,7 +1237,7 @@ function twoContainersSteps(): Step[] {
       },
       description: {
         en: `B’s kernel also chose port 40000: it knows nothing about A. If the host kept the port, the reply to ${formatEndpoint(outA)} could belong to either container. The reply tuple is already in use, so the host picks another free port, here ${String(outB.port)} (which port Linux picks is not fixed). Had B connected to a different server, it could have kept 40000, because the whole tuple is compared.`,
-        ja: `B のカーネルも、A のことは知らずにポート 40000 を選んだ。ホストがポートをそのままにすると、${formatEndpoint(outA)} への返事がどちらのコンテナーのものかわからない。返事の向きの組はもう使われているので、ホストは空いている別のポートを選ぶ。ここでは ${String(outB.port)}（Linux がどのポートを選ぶかは決まっていない）。B が別のサーバーに接続したなら、組全体で比べるので 40000 のままでよかった。`,
+        ja: `B のカーネルも、A のことは知らずにポート 40000 を選びました。ホストがポートをそのままにすると、${formatEndpoint(outA)} への返事がどちらのコンテナーのものかわかりません。返事の向きの組はもう使われているので、ホストは空いている別のポートを選びます。ここでは ${String(outB.port)} です（Linux がどのポートを選ぶかは決まっていません）。B が別のサーバーに接続したなら、組全体で比べるので 40000 のままでよかったです。`,
       },
       events: [
         set(B, SOCKET, `TCP ${formatEndpoint(b)} → ${formatEndpoint(SERVER)}`),
@@ -1253,7 +1262,7 @@ function twoContainersSteps(): Step[] {
       title: { en: 'The reply to port 40000 goes to A', ja: 'ポート 40000 への返事は A に届く' },
       description: {
         en: 'The external host sees two connections from the same address with different ports. The reply to port 40000 matches A’s record.',
-        ja: '外部のホストには、同じアドレスのポートが違う 2 つの接続に見える。ポート 40000 への返事は A の記録に当たる。',
+        ja: '外部のホストには、同じアドレスのポートが違う 2 つの接続に見えます。ポート 40000 への返事は A の記録に当たります。',
       },
       events: [
         ...back('a-synack', a, outA, MAC.a),
@@ -1269,7 +1278,7 @@ function twoContainersSteps(): Step[] {
       },
       description: {
         en: `The host changes the destination back to ${formatEndpoint(b)}. B still thinks it is using port 40000, and never learns that the host changed it.`,
-        ja: `ホストは宛先を ${formatEndpoint(b)} に戻す。B は自分がポート 40000 を使っていると思っていて、ホストが変えたことは知らない。`,
+        ja: `ホストは宛先を ${formatEndpoint(b)} に戻します。B は自分がポート 40000 を使っていると思っていて、ホストが変えたことは知りません。`,
       },
       events: [
         ...back('b-synack', b, outB, MAC.b),
@@ -1287,7 +1296,7 @@ function unpublishedSteps(): Step[] {
   const client: Endpoint = { ip: EXTERNAL_IP, port: 50000 }
   const hostPort: Endpoint = { ip: HOST_IP, port: 80 }
   const entry = untranslated({ src: client, dst: hostPort })
-  const wan = { en: 'Outside the host.', ja: 'ホストの外。' }
+  const wan = { en: 'Outside the host.', ja: 'ホストの外です。' }
   return [
     {
       id: 'setup',
@@ -1297,7 +1306,7 @@ function unpublishedSteps(): Step[] {
       },
       description: {
         en: `${SETUP_TEXT.en} A runs a web server on port 80, but it was started without -p. There is no DNAT rule for it.`,
-        ja: `${SETUP_TEXT.ja}A はポート 80 で Web サーバーを動かしているが、-p を付けずに起動した。そのための DNAT の規則はない。`,
+        ja: `${SETUP_TEXT.ja}A はポート 80 で Web サーバーを動かしていますが、-p を付けずに起動しました。そのための DNAT の規則はありません。`,
       },
       events: [...setupEvents(model, [MASQUERADE_RULE]), set(A, SOCKET, 'LISTEN 0.0.0.0:80')],
     },
@@ -1309,7 +1318,7 @@ function unpublishedSteps(): Step[] {
       },
       description: {
         en: `No DNAT rule matches, so the packet is for the host itself, not for a container. Connection tracking still records it, with a reply that is just the reverse: nothing is translated. Nothing on the host listens on port 80 (the host’s own firewall is assumed to let the SYN in).`,
-        ja: `どの DNAT の規則にも当たらないので、パケットはコンテナーではなくホスト自身へのもの。接続の追跡は記録するが、返事の向きはただの逆で、何も変換しない。ホストでポート 80 を待ち受けているものはない（ホスト自身のファイアウォールは SYN を通すものとする）。`,
+        ja: `どの DNAT の規則にも当たらないので、パケットはコンテナーではなくホスト自身へのものです。接続の追跡は記録しますが、返事の向きはただの逆で、何も変換しません。ホストでポート 80 を待ち受けているものはありません（ホスト自身のファイアウォールは SYN を通すものとします）。`,
       },
       events: [
         set(EXTERNAL, PEER, `to ${formatEndpoint(hostPort)}`),
@@ -1331,7 +1340,7 @@ function unpublishedSteps(): Step[] {
       title: { en: 'The host refuses the connection', ja: 'ホストが接続を断る' },
       description: {
         en: `The host answers with RST, as for any closed port (RFC 9293 §3.10.7.1). The container’s address ${net.a} cannot be reached directly either: it is a private address with no route on the Internet (RFC 1918), and Docker (since Engine 28, in the default nat gateway mode) also blocks such direct access from the host’s LAN. To make the port reachable from outside, publish it with -p.`,
-        ja: `ホストは、閉じたポートと同じく RST で答える（RFC 9293 §3.10.7.1）。コンテナーのアドレス ${net.a} にも直接は届かない。インターネットに経路のないプライベートアドレス（RFC 1918）で、ホストの LAN からの直接のアクセスも、Docker（Engine 28 から。既定の nat のゲートウェイのモード）が止めている。ポートに外から届くようにするには、-p で公開する。`,
+        ja: `ホストは、閉じたポートと同じく RST で答えます（RFC 9293 §3.10.7.1）。コンテナーのアドレス ${net.a} にも直接は届きません。インターネットに経路のないプライベートアドレス（RFC 1918）で、ホストの LAN からの直接のアクセスも、Docker（Engine 28 から。既定の nat のゲートウェイのモード）が止めています。ポートに外から届くようにするには、-p で公開します。`,
       },
       events: [
         send(

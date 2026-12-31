@@ -216,64 +216,67 @@ const actors: readonly Actor[] = [
 const FIELD_TEXT = {
   link: {
     en: 'The veth pair between the container and its host’s bridge (see the container networking theme)',
-    ja: 'コンテナーとホストのブリッジの間の veth ペア（コンテナーのネットワークのテーマを参照）',
+    ja: 'コンテナーとホストのブリッジの間の veth ペアです（コンテナーのネットワークのテーマを参照）',
   },
-  ethDst: { en: 'Destination MAC address', ja: '宛先の MAC アドレス' },
-  ethSrc: { en: 'Source MAC address', ja: '送信元の MAC アドレス' },
-  oper: { en: 'ARP operation: 1 = request, 2 = reply', ja: 'ARP の操作。1 = 要求、2 = 応答' },
-  spa: { en: 'Sender IP address', ja: '送信元の IP アドレス' },
-  sha: { en: 'Sender MAC address', ja: '送信元の MAC アドレス' },
-  tpa: { en: 'Target IP address', ja: '対象の IP アドレス' },
-  src: { en: 'Source address', ja: '送信元のアドレス' },
-  dst: { en: 'Destination address', ja: '宛先のアドレス' },
+  ethDst: { en: 'Destination MAC address', ja: '宛先の MAC アドレスです' },
+  ethSrc: { en: 'Source MAC address', ja: '送信元の MAC アドレスです' },
+  oper: {
+    en: 'ARP operation: 1 = request, 2 = reply',
+    ja: 'ARP の操作です（1 = 要求、2 = 応答）。',
+  },
+  spa: { en: 'Sender IP address', ja: '送信元の IP アドレスです' },
+  sha: { en: 'Sender MAC address', ja: '送信元の MAC アドレスです' },
+  tpa: { en: 'Target IP address', ja: '対象の IP アドレスです' },
+  src: { en: 'Source address', ja: '送信元のアドレスです' },
+  dst: { en: 'Destination address', ja: '宛先のアドレスです' },
   length: {
     en: 'Length of the inner IP packet (or of the ARP message)',
-    ja: '内側の IP パケット（または ARP のメッセージ）の長さ',
+    ja: '内側の IP パケット（または ARP のメッセージ）の長さです',
   },
   outerEthDst: {
     en: 'Outer destination MAC: the next hop in the underlay (a router, or the multicast MAC of the group)',
-    ja: '外側の宛先の MAC アドレス。アンダーレイの次の機器（ルーター、またはグループのマルチキャストの MAC アドレス）',
+    ja: '外側の宛先の MAC アドレスです。アンダーレイの次の機器（ルーター、またはグループのマルチキャストの MAC アドレス）を指します',
   },
-  outerEthSrc: { en: 'Outer source MAC address', ja: '外側の送信元の MAC アドレス' },
+  outerEthSrc: { en: 'Outer source MAC address', ja: '外側の送信元の MAC アドレスです' },
   outerIpSrc: {
     en: 'Outer source IP: the sending VTEP. The receiving VTEP learns the inner source MAC behind it',
-    ja: '外側の送信元の IP アドレス。送った VTEP。受け取った VTEP は、内側の送信元の MAC アドレスがこの先にいると学習する',
+    ja: '外側の送信元の IP アドレスです。送った VTEP を表し、受け取った VTEP は、内側の送信元の MAC アドレスがこの先にいると学習します',
   },
   outerIpDst: {
     en: 'Outer destination IP: the remote VTEP, or the multicast group',
-    ja: '外側の宛先の IP アドレス。相手の VTEP か、マルチキャストグループ',
+    ja: '外側の宛先の IP アドレスです。相手の VTEP か、マルチキャストグループです',
   },
   ttl: {
     en: 'Outer TTL. The routers of the underlay lower it by 1; the inner packet is not touched',
-    ja: '外側の TTL。アンダーレイのルーターが 1 ずつ減らす。内側のパケットは変わらない',
+    ja: '外側の TTL です。アンダーレイのルーターが 1 ずつ減らします。内側のパケットは変わりません',
   },
   totalLength: {
     en: 'Length of the outer IP packet: the inner one plus 50 bytes (inner Ethernet 14, VXLAN 8, UDP 8, outer IP 20)',
-    ja: '外側の IP パケットの長さ。内側に 50 バイト（内側の Ethernet 14、VXLAN 8、UDP 8、外側の IP 20）を足したもの',
+    ja: '外側の IP パケットの長さです。内側に 50 バイト（内側の Ethernet 14、VXLAN 8、UDP 8、外側の IP 20）を足したものです',
   },
   udpSrc: {
     en: 'Outer source port, from a hash of the inner flow (49152–65535 recommended)',
-    ja: '外側の送信元ポート。内側の流れのハッシュから作る（49152〜65535 を推奨）',
+    ja: '外側の送信元ポートです。内側の流れのハッシュから作ります（49152〜65535 を推奨）',
   },
   udpDst: {
     en: 'The port IANA assigned to VXLAN. Linux uses 8472 unless dstport 4789 is set',
-    ja: 'IANA が VXLAN に割り当てたポート。Linux は dstport 4789 を指定しないと 8472 を使う',
+    ja: 'IANA が VXLAN に割り当てたポートです。Linux は dstport 4789 を指定しないと 8472 を使います',
   },
   udpChecksum: {
     en: 'The UDP checksum SHOULD be sent as zero (RFC 7348 §5)',
-    ja: 'UDP のチェックサムは 0 で送るべき（RFC 7348 §5）',
+    ja: 'UDP のチェックサムは 0 で送るべきです（RFC 7348 §5）',
   },
   vxlanHeader: {
     en: 'The 8-byte VXLAN header: flags (I = 0x08: the VNI is valid), reserved bits, the 24-bit VNI, a reserved byte',
-    ja: '8 バイトの VXLAN のヘッダー。フラグ（I = 0x08。VNI が有効）、予約のビット、24 ビットの VNI、予約のバイト',
+    ja: '8 バイトの VXLAN のヘッダーです。フラグ（I = 0x08、VNI が有効）、予約のビット、24 ビットの VNI、予約のバイトが入ります',
   },
   vni: {
     en: 'The VXLAN Network Identifier: which segment (tenant) the inner frame belongs to',
-    ja: 'VXLAN のネットワークの識別子。内側のフレームがどのセグメント（テナント）のものか',
+    ja: 'VXLAN のネットワークの識別子です。内側のフレームがどのセグメント（テナント）のものかを表します',
   },
   path: {
     en: 'Which of the equal-cost paths the underlay chose, from a hash of the outer headers',
-    ja: 'アンダーレイが外側のヘッダーのハッシュで選んだ、等コストの経路',
+    ja: 'アンダーレイが外側のヘッダーのハッシュで選んだ、等コストの経路です',
   },
 } as const satisfies Record<string, LocalizedText>
 
@@ -705,21 +708,21 @@ function baseSetup(mtu: number, flood: ModelConfig['flood'], extra = ''): StepEv
 
 const SETUP_BASE = {
   en: `Containers A and B are on two different hosts, but both are on one overlay segment, 10.0.0.0/24, VNI ${String(RED)}. Each host has a VTEP: a VXLAN device attached to the host’s bridge. The hosts can reach each other only over an ordinary routed IP network, the underlay (${HOST1_IP} and ${HOST2_IP}).`,
-  ja: `コンテナー A と B は別々のホストにいるが、どちらも 1 つのオーバーレイのセグメント 10.0.0.0/24（VNI ${String(RED)}）にいる。各ホストには VTEP がある。ホストのブリッジにつながった VXLAN のデバイス。ホスト同士は、ふつうの経路制御の IP ネットワーク（アンダーレイ。${HOST1_IP} と ${HOST2_IP}）でしかつながっていない。`,
+  ja: `コンテナー A と B は別々のホストにいますが、どちらも 1 つのオーバーレイのセグメント 10.0.0.0/24（VNI ${String(RED)}）にいます。各ホストには、ホストのブリッジにつながった VXLAN のデバイスである VTEP があります。ホスト同士は、ふつうの経路制御の IP ネットワーク（アンダーレイ、${HOST1_IP} と ${HOST2_IP}）でしかつながっていません。`,
 } as const
 
 const SETUP_TEXT = {
   en: `${SETUP_BASE.en} The containers’ MTU is 1450, so that 50 bytes are left for the VXLAN headers.`,
-  ja: `${SETUP_BASE.ja}コンテナーの MTU は 1450 で、VXLAN のヘッダーのために 50 バイトを残してある。`,
+  ja: `${SETUP_BASE.ja}コンテナーの MTU は 1450 で、VXLAN のヘッダーのために 50 バイトを残してあります。`,
 } as const
 
 const insideText = {
   en: 'Inside the overlay: an ordinary Ethernet frame.',
-  ja: 'オーバーレイの中。ふつうの Ethernet のフレーム。',
+  ja: 'オーバーレイの中の、ふつうの Ethernet のフレームです。',
 }
 const tunnelText = {
   en: 'In the underlay: the whole frame is carried inside UDP.',
-  ja: 'アンダーレイの中。フレーム全体が UDP の中に入って運ばれる。',
+  ja: 'アンダーレイの中で、フレーム全体が UDP の中に入って運ばれます。',
 }
 
 // ---------- 状況ごとのステップ ----------
@@ -729,11 +732,11 @@ function firstContactSteps(): Step[] {
   const model = new VxlanModel({ ports: RED_PORTS, flood: HEAD_END })
   const request = arpRequest(IP.a, MAC.a, IP.b, {
     en: `Who has ${IP.b}? A thinks it is on the same LAN as B.`,
-    ja: `${IP.b} は誰？ A は B と同じ LAN にいると思っている。`,
+    ja: `${IP.b} は誰ですか？ A は B と同じ LAN にいると思っています。`,
   })
   const reply = arpReply(IP.b, MAC.b, MAC.a, {
     en: `${IP.b} is at ${MAC.b}.`,
-    ja: `${IP.b} は ${MAC.b}。`,
+    ja: `${IP.b} は ${MAC.b} です。`,
   })
   const requestIn = model.enter('arp-request', 'host1', 'vethA', RED, request)
   const replyIn = (): StepEvent[] => {
@@ -753,7 +756,7 @@ function firstContactSteps(): Step[] {
       title: { en: 'Two hosts, one overlay LAN', ja: '2 台のホスト、1 つのオーバーレイの LAN' },
       description: {
         en: `${SETUP_TEXT.en} Each VTEP has a flood list for VNI ${String(RED)}: the other VTEP’s address, written by the operator. Both forwarding tables are empty.`,
-        ja: `${SETUP_TEXT.ja}各 VTEP は VNI ${String(RED)} の流す先の一覧（相手の VTEP のアドレス。運用者が書いた）を持つ。どちらの転送の表も空。`,
+        ja: `${SETUP_TEXT.ja}各 VTEP は VNI ${String(RED)} の流す先の一覧（運用者が書いた相手の VTEP のアドレス）を持っています。どちらの転送の表も空です。`,
       },
       events: baseSetup(1450, HEAD_END),
     },
@@ -762,7 +765,7 @@ function firstContactSteps(): Step[] {
       title: { en: 'A asks for B’s MAC address', ja: 'A が B の MAC アドレスを尋ねる' },
       description: {
         en: 'A sends an ordinary ARP broadcast. VTEP 1 learns that A is behind vethA. The destination is a broadcast, so it must go to every member of VNI 100, including those on the other host: VTEP 1 floods it to the addresses in its flood list.',
-        ja: 'A はふつうの ARP のブロードキャストを送る。VTEP 1 は A が vethA の先にいると学習する。宛先はブロードキャストなので、VNI 100 のすべての参加者（別のホストにいるものも）に届けなければならない。VTEP 1 は、流す先の一覧のアドレスに流す。',
+        ja: 'A はふつうの ARP のブロードキャストを送ります。VTEP 1 は A が vethA の先にいると学習します。宛先はブロードキャストなので、VNI 100 のすべての参加者（別のホストにいるものも）に届けなければなりません。VTEP 1 は、流す先の一覧のアドレスに流します。',
       },
       events: [
         ...requestIn.events,
@@ -778,7 +781,7 @@ function firstContactSteps(): Step[] {
       title: { en: 'VTEP 1 wraps the frame in UDP', ja: 'VTEP 1 がフレームを UDP で包む' },
       description: {
         en: `VTEP 1 puts the whole Ethernet frame behind an 8-byte VXLAN header with VNI ${String(RED)}, then a UDP header (destination port ${String(VXLAN_PORT)}) and an outer IP header from ${HOST1_IP} to ${HOST2_IP}. For the underlay this is just a UDP packet between two hosts, and it routes it like any other (TTL 64 → 63). The 28-byte ARP message becomes a 78-byte IP packet.`,
-        ja: `VTEP 1 は Ethernet のフレーム全体の前に、VNI ${String(RED)} の 8 バイトの VXLAN のヘッダー、UDP のヘッダー（宛先ポート ${String(VXLAN_PORT)}）、${HOST1_IP} から ${HOST2_IP} への外側の IP のヘッダーを付ける。アンダーレイにとっては 2 台のホストの間のただの UDP のパケットで、ほかと同じように経路を選んで送る（TTL は 64 → 63）。28 バイトの ARP のメッセージは、78 バイトの IP パケットになる。`,
+        ja: `VTEP 1 は Ethernet のフレーム全体の前に、VNI ${String(RED)} の 8 バイトの VXLAN のヘッダー、UDP のヘッダー（宛先ポート ${String(VXLAN_PORT)}）、${HOST1_IP} から ${HOST2_IP} への外側の IP のヘッダーを付けます。アンダーレイにとっては 2 台のホストの間のただの UDP のパケットなので、ほかと同じように経路を選んで送ります（TTL は 64 → 63）。28 バイトの ARP のメッセージは、78 バイトの IP パケットになります。`,
       },
       events: model.tunnel('arp-request', 'host1', RED, { ...request, description: tunnelText }),
     },
@@ -790,7 +793,7 @@ function firstContactSteps(): Step[] {
       },
       description: {
         en: `VTEP 2 checks the I flag and the VNI, removes the outer headers, and learns from the packet: in VNI ${String(RED)}, ${MAC.a} is behind ${HOST1_IP} (RFC 7348 §4.1). The inner frame is a broadcast, so it floods it to its own ports only, never back into the tunnel. B is the target of the ARP request and records A in its ARP cache.`,
-        ja: `VTEP 2 はフラグ I と VNI を確かめ、外側のヘッダーを外し、パケットから学習する。VNI ${String(RED)} では ${MAC.a} は ${HOST1_IP} の先にいる（RFC 7348 §4.1）。内側のフレームはブロードキャストなので、自分のポートにだけ流し、トンネルには流し返さない。B は ARP の要求の対象なので、A を ARP キャッシュに書く。`,
+        ja: `VTEP 2 はフラグ I と VNI を確かめ、外側のヘッダーを外し、パケットから学習します。VNI ${String(RED)} では ${MAC.a} は ${HOST1_IP} の先にいます（RFC 7348 §4.1）。内側のフレームはブロードキャストなので、自分のポートにだけ流し、トンネルには流し返しません。B は ARP の要求の対象なので、A を ARP キャッシュに書きます。`,
       },
       events: [
         ...model.exit('arp-request', 'host2', RED, request),
@@ -802,7 +805,7 @@ function firstContactSteps(): Step[] {
       title: { en: 'The reply goes straight to VTEP 1', ja: '応答は VTEP 1 へまっすぐ届く' },
       description: {
         en: `B answers with a unicast ARP reply. VTEP 2 learns B on vethB. It already knows that ${MAC.a} is behind ${HOST1_IP}, learned from the request, so it sends the reply only to VTEP 1, without flooding.`,
-        ja: `B はユニキャストの ARP の応答を返す。VTEP 2 は B を vethB で学習する。要求から ${MAC.a} が ${HOST1_IP} の先にいると知っているので、流さずに VTEP 1 にだけ送る。`,
+        ja: `B はユニキャストの ARP の応答を返します。VTEP 2 は B を vethB で学習します。要求から ${MAC.a} が ${HOST1_IP} の先にいると知っているので、流さずに VTEP 1 にだけ送ります。`,
       },
       events: replyIn(),
     },
@@ -811,7 +814,7 @@ function firstContactSteps(): Step[] {
       title: { en: 'VTEP 1 learns where B is', ja: 'VTEP 1 が B の居場所を学習する' },
       description: {
         en: `VTEP 1 learns that ${MAC.b} is behind ${HOST2_IP} and delivers the reply to A. Both VTEPs now know both containers, and nothing needs to be flooded any more.`,
-        ja: `VTEP 1 は ${MAC.b} が ${HOST2_IP} の先にいると学習し、応答を A に渡す。これで両方の VTEP が両方のコンテナーを知り、もう何も流す必要はない。`,
+        ja: `VTEP 1 は ${MAC.b} が ${HOST2_IP} の先にいると学習し、応答を A に渡します。これで両方の VTEP が両方のコンテナーを知り、もう何も流す必要はありません。`,
       },
       events: [
         ...model.exit('arp-reply', 'host1', RED, reply),
@@ -823,7 +826,7 @@ function firstContactSteps(): Step[] {
       title: { en: 'A pings B across the underlay', ja: 'A がアンダーレイを越えて B に ping する' },
       description: {
         en: 'The 84-byte Echo Request is carried in a 134-byte outer packet: the 50 bytes are the inner Ethernet header (14), VXLAN (8), UDP (8) and the outer IP header (20).',
-        ja: '84 バイトの Echo Request は、134 バイトの外側のパケットで運ばれる。50 バイトは、内側の Ethernet のヘッダー（14）、VXLAN（8）、UDP（8）、外側の IP のヘッダー（20）。',
+        ja: '84 バイトの Echo Request は、134 バイトの外側のパケットで運ばれます。50 バイトは、内側の Ethernet のヘッダー（14）、VXLAN（8）、UDP（8）、外側の IP のヘッダー（20）の合計です。',
       },
       events: model.carry('echo', 'host1', 'vethA', RED, echo('Request', 'a', insideText)),
     },
@@ -832,7 +835,7 @@ function firstContactSteps(): Step[] {
       title: { en: 'B answers', ja: 'B が答える' },
       description: {
         en: 'The reply takes the same path back. Neither container ever saw a VXLAN header: to them, the other host’s container is just another machine on their LAN.',
-        ja: '返事も同じ道を戻る。どちらのコンテナーも VXLAN のヘッダーを見ることはない。コンテナーにとって、別のホストのコンテナーは同じ LAN の上のほかの機械にすぎない。',
+        ja: '返事も同じ道を戻ります。どちらのコンテナーも VXLAN のヘッダーを見ることはありません。コンテナーにとって、別のホストのコンテナーは同じ LAN の上のほかの機械にすぎません。',
       },
       events: model.carry('echo-reply', 'host2', 'vethB', RED, echo('Reply', 'b', insideText)),
     },
@@ -848,11 +851,11 @@ function multicastSteps(): Step[] {
   const model = new VxlanModel({ ports: RED_PORTS, flood })
   const request = arpRequest(IP.a, MAC.a, IP.b, {
     en: `Who has ${IP.b}?`,
-    ja: `${IP.b} は誰？`,
+    ja: `${IP.b} は誰ですか？`,
   })
   const reply = arpReply(IP.b, MAC.b, MAC.a, {
     en: `${IP.b} is at ${MAC.b}.`,
-    ja: `${IP.b} は ${MAC.b}。`,
+    ja: `${IP.b} は ${MAC.b} です。`,
   })
   const entered = model.enter('arp-request', 'host1', 'vethA', RED, request)
   return [
@@ -864,7 +867,7 @@ function multicastSteps(): Step[] {
       },
       description: {
         en: `${SETUP_TEXT.en} Here the operator mapped VNI ${String(RED)} to the multicast group ${GROUP} instead of listing the other VTEPs. Both VTEPs have joined the group (with IGMP), and the underlay knows the members.`,
-        ja: `${SETUP_TEXT.ja}ここでは運用者は、相手の VTEP を並べる代わりに、VNI ${String(RED)} をマルチキャストグループ ${GROUP} に対応づけた。両方の VTEP は（IGMP で）グループに参加していて、アンダーレイは参加者を知っている。`,
+        ja: `${SETUP_TEXT.ja}ここでは運用者は、相手の VTEP を並べる代わりに、VNI ${String(RED)} をマルチキャストグループ ${GROUP} に対応づけました。両方の VTEP は（IGMP で）グループに参加していて、アンダーレイは参加者を知っています。`,
       },
       events: [
         ...baseSetup(1450, flood, `, group ${GROUP}, ttl 64`),
@@ -876,7 +879,7 @@ function multicastSteps(): Step[] {
       title: { en: 'A asks for B’s MAC address', ja: 'A が B の MAC アドレスを尋ねる' },
       description: {
         en: 'VTEP 1 learns A on vethA and floods the broadcast to the group of VNI 100.',
-        ja: 'VTEP 1 は A を vethA で学習し、ブロードキャストを VNI 100 のグループに流す。',
+        ja: 'VTEP 1 は A を vethA で学習し、ブロードキャストを VNI 100 のグループに流します。',
       },
       events: [...entered.events, set(V1, DECISION, `flood: group ${GROUP}`)],
     },
@@ -888,7 +891,7 @@ function multicastSteps(): Step[] {
       },
       description: {
         en: `VTEP 1 sends a single packet to ${GROUP}. Its outer destination MAC address is the group’s multicast MAC, ${multicastMac(GROUP)} (the low 23 bits of the group address, RFC 1112). The underlay copies it to every member except the sender. With many VTEPs, the sender still sends only one copy.`,
-        ja: `VTEP 1 は ${GROUP} に 1 つのパケットだけを送る。外側の宛先の MAC アドレスは、グループのマルチキャストの MAC アドレス ${multicastMac(GROUP)}（グループのアドレスの下位 23 ビット。RFC 1112）。アンダーレイは、送った VTEP 以外のすべての参加者に複製する。VTEP がたくさんあっても、送る側は 1 つ送るだけ。`,
+        ja: `VTEP 1 は ${GROUP} に 1 つのパケットだけを送ります。外側の宛先の MAC アドレスは、グループのマルチキャストの MAC アドレス ${multicastMac(GROUP)}（グループのアドレスの下位 23 ビット、RFC 1112）です。アンダーレイは、送った VTEP 以外のすべての参加者に複製します。VTEP がたくさんあっても、送る側は 1 つ送るだけです。`,
       },
       events: model.tunnel(
         'arp-request',
@@ -906,7 +909,7 @@ function multicastSteps(): Step[] {
       },
       description: {
         en: `VTEP 2 learns from the outer source address, ${HOST1_IP}, which is a unicast address; the group is only where the packet was sent. B records A.`,
-        ja: `VTEP 2 は外側の送信元のアドレス ${HOST1_IP}（ユニキャストのアドレス）から学習する。グループはパケットの送り先にすぎない。B は A を記録する。`,
+        ja: `VTEP 2 は外側の送信元のアドレス ${HOST1_IP}（ユニキャストのアドレス）から学習します。グループはパケットの送り先にすぎません。B は A を記録します。`,
       },
       events: [
         ...model.exit('arp-request', 'host2', RED, request),
@@ -918,7 +921,7 @@ function multicastSteps(): Step[] {
       title: { en: 'The reply is unicast', ja: '応答はユニキャスト' },
       description: {
         en: 'VTEP 2 knows where A is, so the reply goes to VTEP 1 as unicast, not to the group (RFC 7348 §4.2). The group is only for broadcasts and unknown destinations.',
-        ja: 'VTEP 2 は A の居場所を知っているので、応答はグループではなく、ユニキャストで VTEP 1 に送る（RFC 7348 §4.2）。グループを使うのは、ブロードキャストと知らない宛先だけ。',
+        ja: 'VTEP 2 は A の居場所を知っているので、応答はグループではなく、ユニキャストで VTEP 1 に送ります（RFC 7348 §4.2）。グループを使うのは、ブロードキャストと知らない宛先だけです。',
       },
       events: [
         ...model.carry('arp-reply', 'host2', 'vethB', RED, reply),
@@ -933,11 +936,14 @@ function controlPlaneSteps(): Step[] {
   const model = new VxlanModel({ ports: RED_PORTS, flood: HEAD_END, noLearning: true })
   model.fdb.host1 = [{ vni: RED, mac: MAC.b, where: HOST2_IP, remote: true, type: 'static' }]
   model.fdb.host2 = [{ vni: RED, mac: MAC.a, where: HOST1_IP, remote: true, type: 'static' }]
-  const request = arpRequest(IP.a, MAC.a, IP.b, { en: `Who has ${IP.b}?`, ja: `${IP.b} は誰？` })
+  const request = arpRequest(IP.a, MAC.a, IP.b, {
+    en: `Who has ${IP.b}?`,
+    ja: `${IP.b} は誰ですか？`,
+  })
   const entered = model.enter('arp-request', 'host1', 'vethA', RED, request)
   const proxied = arpReply(IP.b, MAC.b, MAC.a, {
     en: `VTEP 1 answers for B: ${IP.b} is at ${MAC.b}.`,
-    ja: `VTEP 1 が B の代わりに答える。${IP.b} は ${MAC.b}。`,
+    ja: `VTEP 1 が B の代わりに答えます。${IP.b} は ${MAC.b} です。`,
   })
   return [
     {
@@ -948,7 +954,7 @@ function controlPlaneSteps(): Step[] {
       },
       description: {
         en: `${SETUP_TEXT.en} Here the VTEPs do not learn from the tunnel (nolearning). A control plane, for example EVPN routes carried by BGP (RFC 8365), has told each VTEP which MAC and IP addresses are behind the other one. VTEP 1 also knows B’s IP address, so it can answer ARP itself.`,
-        ja: `${SETUP_TEXT.ja}ここでは VTEP はトンネルから学習しない（nolearning）。コントロールプレーン（例えば BGP で運ぶ EVPN の経路。RFC 8365）が、相手の VTEP の先にどの MAC アドレスと IP アドレスがあるかを各 VTEP に伝えた。VTEP 1 は B の IP アドレスも知っているので、ARP に自分で答えられる。`,
+        ja: `${SETUP_TEXT.ja}ここでは VTEP はトンネルから学習しません（nolearning）。コントロールプレーン（例えば BGP で運ぶ EVPN の経路、RFC 8365）が、相手の VTEP の先にどの MAC アドレスと IP アドレスがあるかを各 VTEP に伝えています。VTEP 1 は B の IP アドレスも知っているので、ARP に自分で答えられます。`,
       },
       events: [
         ...baseSetup(1450, HEAD_END, ', nolearning, proxy'),
@@ -961,7 +967,7 @@ function controlPlaneSteps(): Step[] {
       title: { en: 'VTEP 1 answers the ARP itself', ja: 'VTEP 1 が ARP に自分で答える' },
       description: {
         en: 'VTEP 1 finds 10.0.0.2 in its neighbor table and answers for B (proxy ARP, RFC 9161). The broadcast never crosses the underlay: with a control plane, most flooding disappears.',
-        ja: 'VTEP 1 は近隣の表で 10.0.0.2 を見つけ、B の代わりに答える（代理 ARP。RFC 9161）。ブロードキャストはアンダーレイを越えない。コントロールプレーンがあれば、流すことはほとんどなくなる。',
+        ja: 'VTEP 1 は近隣の表で 10.0.0.2 を見つけ、B の代わりに答えます（代理 ARP、RFC 9161）。ブロードキャストはアンダーレイを越えません。コントロールプレーンがあれば、流すことはほとんどなくなります。',
       },
       events: [
         ...entered.events,
@@ -988,7 +994,7 @@ function controlPlaneSteps(): Step[] {
       title: { en: 'A pings B', ja: 'A が B に ping する' },
       description: {
         en: 'VTEP 1 already has a row for B, so it sends the frame straight to VTEP 2. VTEP 2 does not learn from it: its row for A came from the control plane.',
-        ja: 'VTEP 1 には B の行がもうあるので、フレームをそのまま VTEP 2 に送る。VTEP 2 はここから学習しない。A の行はコントロールプレーンから来た。',
+        ja: 'VTEP 1 には B の行がもうあるので、フレームをそのまま VTEP 2 に送ります。VTEP 2 はここから学習しません。A の行はコントロールプレーンから来たものです。',
       },
       events: model.carry('echo', 'host1', 'vethA', RED, echo('Request', 'a', insideText)),
     },
@@ -997,7 +1003,7 @@ function controlPlaneSteps(): Step[] {
       title: { en: 'B answers', ja: 'B が答える' },
       description: {
         en: 'The reply follows the static row back to VTEP 1.',
-        ja: '返事は静的な行に従って VTEP 1 へ戻る。',
+        ja: '返事は静的な行に従って VTEP 1 へ戻ります。',
       },
       events: model.carry('echo-reply', 'host2', 'vethB', RED, echo('Reply', 'b', insideText)),
     },
@@ -1023,15 +1029,15 @@ function tenantsSteps(): Step[] {
   const model = new VxlanModel({ ports, flood })
   const redRequest = arpRequest(IP.a, MAC.a, IP.b, {
     en: `Red tenant: who has ${IP.b}?`,
-    ja: `赤のテナント: ${IP.b} は誰？`,
+    ja: `赤のテナントで ${IP.b} は誰かを尋ねています。`,
   })
   const redReply = arpReply(IP.b, MAC.b, MAC.a, {
     en: `${IP.b} is at ${MAC.b}.`,
-    ja: `${IP.b} は ${MAC.b}。`,
+    ja: `${IP.b} は ${MAC.b} です。`,
   })
   const blueRequest = arpRequest(IP.b, MAC.d, IP.a, {
     en: `Blue tenant: who has ${IP.a}?`,
-    ja: `青のテナント: ${IP.a} は誰？`,
+    ja: `青のテナントで ${IP.a} は誰かを尋ねています。`,
   })
   const red = model.enter('red-arp', 'host1', 'vethA', RED, redRequest)
   const blue = (): StepEvent[] => {
@@ -1048,7 +1054,7 @@ function tenantsSteps(): Step[] {
       title: { en: 'Two tenants share the hosts', ja: '2 つのテナントがホストを分け合う' },
       description: {
         en: `${SETUP_TEXT.en} A second tenant (blue) also runs containers on both hosts: C on host 1 and D on host 2, on VNI ${String(BLUE)}. It uses the same addresses, 10.0.0.0/24: C is also 10.0.0.1 and D is also 10.0.0.2. C and D are not drawn as lanes.`,
-        ja: `${SETUP_TEXT.ja}2 つ目のテナント（青）も、両方のホストでコンテナーを動かしている。ホスト 1 の C とホスト 2 の D で、VNI は ${String(BLUE)}。同じアドレス 10.0.0.0/24 を使い、C も 10.0.0.1、D も 10.0.0.2。C と D はレーンとして描かない。`,
+        ja: `${SETUP_TEXT.ja}2 つ目のテナント（青）も、両方のホストでコンテナーを動かしています。ホスト 1 の C とホスト 2 の D で、VNI は ${String(BLUE)} です。同じアドレス 10.0.0.0/24 を使い、C も 10.0.0.1、D も 10.0.0.2 です。C と D はレーンとして描いていません。`,
       },
       events: [
         ...baseSetup(1450, flood),
@@ -1075,7 +1081,7 @@ function tenantsSteps(): Step[] {
       title: { en: 'A (red) asks for 10.0.0.2', ja: 'A（赤）が 10.0.0.2 を尋ねる' },
       description: {
         en: `VTEP 1 floods the broadcast within VNI ${String(RED)} only. The blue container C on the same host is on another segment and does not get it.`,
-        ja: `VTEP 1 はブロードキャストを VNI ${String(RED)} の中にだけ流す。同じホストの青のコンテナー C は別のセグメントにいて、受け取らない。`,
+        ja: `VTEP 1 はブロードキャストを VNI ${String(RED)} の中にだけ流します。同じホストの青のコンテナー C は別のセグメントにいるため、受け取りません。`,
       },
       events: [
         ...red.events,
@@ -1088,7 +1094,7 @@ function tenantsSteps(): Step[] {
       title: { en: 'Only B receives it', ja: 'B だけが受け取る' },
       description: {
         en: `VTEP 2 reads VNI ${String(RED)} and floods the frame to the ports of that segment only. D, the blue container with the same address 10.0.0.2, never sees it.`,
-        ja: `VTEP 2 は VNI ${String(RED)} を読み、そのセグメントのポートにだけ流す。同じアドレス 10.0.0.2 を持つ青のコンテナー D には届かない。`,
+        ja: `VTEP 2 は VNI ${String(RED)} を読み、そのセグメントのポートにだけ流します。同じアドレス 10.0.0.2 を持つ青のコンテナー D には届きません。`,
       },
       events: [
         ...model.exit('red-arp', 'host2', RED, redRequest),
@@ -1100,7 +1106,7 @@ function tenantsSteps(): Step[] {
       title: { en: 'B answers A', ja: 'B が A に答える' },
       description: {
         en: 'The reply returns within the red segment.',
-        ja: '応答は赤のセグメントの中を戻る。',
+        ja: '応答は赤のセグメントの中を戻ります。',
       },
       events: [
         ...model.carry('red-reply', 'host2', 'vethB', RED, redReply),
@@ -1112,7 +1118,7 @@ function tenantsSteps(): Step[] {
       title: { en: 'D (blue) asks for 10.0.0.1', ja: 'D（青）が 10.0.0.1 を尋ねる' },
       description: {
         en: `In the blue tenant, D asks for 10.0.0.1, which is C. VTEP 2 floods it within VNI ${String(BLUE)}. In the underlay, the only difference from the red packets is the VNI in the VXLAN header.`,
-        ja: `青のテナントで、D が 10.0.0.1（C）を尋ねる。VTEP 2 は VNI ${String(BLUE)} の中に流す。アンダーレイの中で赤のパケットと違うのは、VXLAN のヘッダーの VNI だけ。`,
+        ja: `青のテナントで、D が 10.0.0.1（C）を尋ねます。VTEP 2 は VNI ${String(BLUE)} の中に流します。アンダーレイの中で赤のパケットと違うのは、VXLAN のヘッダーの VNI だけです。`,
       },
       events: blue(),
     },
@@ -1121,7 +1127,7 @@ function tenantsSteps(): Step[] {
       title: { en: 'Only C receives it, not A', ja: 'C だけが受け取り、A は受け取らない' },
       description: {
         en: `VTEP 1 floods the frame to the ports of VNI ${String(BLUE)}: only C. A also has 10.0.0.1, but it gets nothing, and its ARP cache is unchanged. The forwarding tables now hold rows for both VNIs, and the same kind of address can appear in both without any conflict.`,
-        ja: `VTEP 1 はフレームを VNI ${String(BLUE)} のポート（C だけ）に流す。A も 10.0.0.1 を持つが、何も受け取らず、ARP キャッシュも変わらない。転送の表には両方の VNI の行があり、同じようなアドレスが両方にあってもぶつからない。`,
+        ja: `VTEP 1 はフレームを VNI ${String(BLUE)} のポート（C だけ）に流します。A も 10.0.0.1 を持ちますが、何も受け取らず、ARP キャッシュも変わりません。転送の表には両方の VNI の行があり、同じようなアドレスが両方にあってもぶつかりません。`,
       },
       events: model.exit('blue-arp', 'host1', BLUE, blueRequest),
     },
@@ -1144,7 +1150,7 @@ function mtuSteps(): Step[] {
     )
   const big = segment(1460, {
     en: 'A full-sized segment: a 1500-byte IP packet.',
-    ja: '最大の大きさのセグメント。1500 バイトの IP パケット。',
+    ja: '最大の大きさのセグメントで、1500 バイトの IP パケットです。',
   })
   const enterBig = (id: string) => {
     const entered = model.enter(id, 'host1', 'vethA', RED, big, { status: 'rejected' })
@@ -1156,7 +1162,7 @@ function mtuSteps(): Step[] {
       title: { en: 'The containers still use MTU 1500', ja: 'コンテナーの MTU が 1500 のまま' },
       description: {
         en: `${SETUP_BASE.en} But here the containers were given MTU 1500, like ordinary hosts, and every underlay link also has MTU 1500. A has opened a TCP connection to B. The handshake packets were small, so they passed, and both sides announced MSS 1460.`,
-        ja: `${SETUP_BASE.ja}しかしここでは、コンテナーの MTU をふつうのホストと同じ 1500 にしてしまい、アンダーレイのリンクもすべて MTU 1500。A は B に TCP の接続を開いた。ハンドシェイクのパケットは小さいので通り、両側が MSS 1460 を通知した。`,
+        ja: `${SETUP_BASE.ja}しかしここでは、コンテナーの MTU をふつうのホストと同じ 1500 にしてしまい、アンダーレイのリンクもすべて MTU 1500 です。A は B に TCP の接続を開きました。ハンドシェイクのパケットは小さいので通り、両側が MSS 1460 を通知しました。`,
       },
       events: [
         ...baseSetup(1500, HEAD_END),
@@ -1171,7 +1177,7 @@ function mtuSteps(): Step[] {
       title: { en: 'Small segments get through', ja: '小さなセグメントは通る' },
       description: {
         en: 'A sends 100 bytes of data: a 140-byte IP packet, carried in a 190-byte outer packet.',
-        ja: 'A は 100 バイトのデータを送る。140 バイトの IP パケットで、190 バイトの外側のパケットで運ばれる。',
+        ja: 'A は 100 バイトのデータを送ります。140 バイトの IP パケットで、190 バイトの外側のパケットで運ばれます。',
       },
       events: model.carry('small', 'host1', 'vethA', RED, segment(100, insideText)),
     },
@@ -1183,7 +1189,7 @@ function mtuSteps(): Step[] {
       },
       description: {
         en: 'A sends 1460 bytes: a 1500-byte IP packet, which fits A’s own MTU. With VXLAN it would become 1550 bytes, more than the underlay’s 1500. The VTEP MUST NOT fragment VXLAN packets (RFC 7348 §4.3), and it is only a bridge for the inner packet, so it cannot fragment that either. It drops the frame. RFC 7348 defines no error message for this, and nothing comes back to A.',
-        ja: 'A は 1460 バイトを送る。1500 バイトの IP パケットで、A 自身の MTU には収まる。VXLAN で包むと 1550 バイトになり、アンダーレイの 1500 を超える。VTEP は VXLAN のパケットを断片化してはならず（RFC 7348 §4.3）、内側のパケットにとってはブリッジにすぎないので、それも断片化できない。フレームを捨てる。RFC 7348 はこのときのエラーのメッセージを決めておらず、A には何も返らない。',
+        ja: 'A は 1460 バイトを送ります。1500 バイトの IP パケットで、A 自身の MTU には収まります。VXLAN で包むと 1550 バイトになり、アンダーレイの 1500 を超えます。VTEP は VXLAN のパケットを断片化してはならず（RFC 7348 §4.3）、内側のパケットにとってはブリッジにすぎないので、それも断片化できません。フレームを捨てます。RFC 7348 はこのときのエラーのメッセージを決めておらず、A には何も返りません。',
       },
       events: enterBig('big'),
     },
@@ -1192,7 +1198,7 @@ function mtuSteps(): Step[] {
       title: { en: 'A retransmits into a black hole', ja: 'A はブラックホールへ再送する' },
       description: {
         en: 'No acknowledgment arrives, so A retransmits after its retransmission timeout, with the same size, and it is dropped again. Small packets pass and big ones vanish: the same black hole as in the path MTU discovery theme.',
-        ja: '確認応答が来ないので、A は再送タイムアウトのあと同じ大きさで再送し、また捨てられる。小さなパケットは通り、大きなものは消える。パス MTU 探索のテーマと同じブラックホール。',
+        ja: '確認応答が来ないので、A は再送タイムアウトのあと同じ大きさで再送し、また捨てられます。小さなパケットは通り、大きなものは消えます。パス MTU 探索のテーマと同じブラックホールです。',
       },
       events: [
         { kind: 'timer', actorId: A, name: 'RTO', durationMs: 1000 },
@@ -1204,7 +1210,7 @@ function mtuSteps(): Step[] {
       title: { en: 'The fix: leave room for 50 bytes', ja: '直し方: 50 バイトの余裕を残す' },
       description: {
         en: 'The operator sets the containers’ MTU to 1450, the underlay MTU minus 50. That is also the MTU Linux gives a VXLAN device created with a lower device (dev). On a new connection, both sides announce MSS 1410. The other fix is to raise the underlay MTU to at least 1550, for example with 9000-byte jumbo frames: RFC 7348 §4.3 recommends that the underlay MTU accommodate the encapsulated size.',
-        ja: '運用者はコンテナーの MTU を 1450（アンダーレイの MTU − 50）にする。Linux が下のデバイス（dev）を指定して作った VXLAN のデバイスに既定で設定するのも、この値。新しい接続では、両側が MSS 1410 を通知する。もう 1 つの直し方は、アンダーレイの MTU を 1550 以上（例えば 9000 バイトのジャンボフレーム）にすること。RFC 7348 §4.3 が推奨するのはこちら（アンダーレイの MTU を包んだ大きさに合わせること）。',
+        ja: '運用者はコンテナーの MTU を 1450（アンダーレイの MTU − 50）にします。Linux が下のデバイス（dev）を指定して作った VXLAN のデバイスに既定で設定するのも、この値です。新しい接続では、両側が MSS 1410 を通知します。もう 1 つの直し方は、アンダーレイの MTU を 1550 以上（例えば 9000 バイトのジャンボフレーム）にすることです。RFC 7348 §4.3 が推奨するのはこちらで、アンダーレイの MTU を包んだ大きさに合わせる方法です。',
       },
       events: [
         set(A, IFACE, `eth0 ${IP.a}/24 mtu 1450`),
@@ -1217,7 +1223,7 @@ function mtuSteps(): Step[] {
       title: { en: 'Now it fits exactly', ja: 'これでちょうど収まる' },
       description: {
         en: 'A full-sized segment is now 1410 bytes of data: a 1450-byte IP packet and a 1500-byte outer packet.',
-        ja: '最大の大きさのセグメントは 1410 バイトのデータになる。1450 バイトの IP パケットと、1500 バイトの外側のパケット。',
+        ja: '最大の大きさのセグメントは 1410 バイトのデータになります。1450 バイトの IP パケットと、1500 バイトの外側のパケットです。',
       },
       events: model.carry('fits', 'host1', 'vethA', RED, segment(1410, insideText)),
     },
@@ -1251,7 +1257,7 @@ function ecmpSteps(): Step[] {
       },
       description: {
         en: `${SETUP_TEXT.en} The underlay has two equal-cost paths between the hosts (spine 1 and spine 2), and its routers choose between them with a hash of each packet’s headers. A has two TCP connections to B: to port 443 and to port 5432.`,
-        ja: `${SETUP_TEXT.ja}アンダーレイにはホストの間に 2 つの等コストの経路（spine 1 と spine 2）があり、ルーターはパケットのヘッダーのハッシュでどちらを使うかを選ぶ。A は B に 2 つの TCP の接続を持つ。ポート 443 と 5432。`,
+        ja: `${SETUP_TEXT.ja}アンダーレイにはホストの間に 2 つの等コストの経路（spine 1 と spine 2）があり、ルーターはパケットのヘッダーのハッシュでどちらを使うかを選びます。A は B にポート 443 と 5432 の 2 つの TCP の接続を持っています。`,
       },
       events: [
         ...baseSetup(1450, HEAD_END),
@@ -1277,7 +1283,7 @@ function ecmpSteps(): Step[] {
       },
       description: {
         en: `Every VXLAN packet between the two hosts has the same outer addresses and destination port. If they all looked the same, the underlay would put all of them on one path. So VTEP 1 derives the outer source port from a hash of the inner flow: here ${String(port1)} (RFC 7348 §5). The underlay hashes the outer headers and picks a path.`,
-        ja: `2 台のホストの間の VXLAN のパケットは、どれも外側のアドレスと宛先ポートが同じ。すべて同じに見えると、アンダーレイはすべてを 1 つの経路に載せてしまう。そこで VTEP 1 は、内側の流れのハッシュから外側の送信元ポートを作る（ここでは ${String(port1)}。RFC 7348 §5）。アンダーレイは外側のヘッダーをハッシュして経路を選ぶ。`,
+        ja: `2 台のホストの間の VXLAN のパケットは、どれも外側のアドレスと宛先ポートが同じです。すべて同じに見えると、アンダーレイはすべてを 1 つの経路に載せてしまいます。そこで VTEP 1 は、内側の流れのハッシュから外側の送信元ポートを作ります（ここでは ${String(port1)}、RFC 7348 §5）。アンダーレイは外側のヘッダーをハッシュして経路を選びます。`,
       },
       events: model.carry('flow1', 'host1', 'vethA', RED, frame(flow1, 'a')),
     },
@@ -1289,7 +1295,7 @@ function ecmpSteps(): Step[] {
       },
       description: {
         en: `The second connection has a different inner flow, so it gets a different source port, ${String(port2)}, and here the hash puts it on the other path. Both paths are used.`,
-        ja: `2 つ目の接続は内側の流れが違うので、別の送信元ポート ${String(port2)} になり、ここではハッシュがもう 1 つの経路を選ぶ。両方の経路が使われる。`,
+        ja: `2 つ目の接続は内側の流れが違うので、別の送信元ポート ${String(port2)} になり、ここではハッシュがもう 1 つの経路を選びます。両方の経路が使われます。`,
       },
       events: model.carry('flow2', 'host1', 'vethA', RED, frame(flow2, 'a')),
     },
@@ -1298,7 +1304,7 @@ function ecmpSteps(): Step[] {
       title: { en: 'The same flow stays on the same path', ja: '同じ流れは同じ経路にとどまる' },
       description: {
         en: 'The next packet of the first connection gets the same source port and the same path. Packets of one flow are never spread over two paths, so they do not arrive out of order.',
-        ja: '1 つ目の接続の次のパケットは、同じ送信元ポートと同じ経路になる。1 つの流れのパケットを 2 つの経路に分けないので、順序が入れ替わらない。',
+        ja: '1 つ目の接続の次のパケットは、同じ送信元ポートと同じ経路になります。1 つの流れのパケットを 2 つの経路に分けないので、順序が入れ替わりません。',
       },
       events: model.carry('flow1-again', 'host1', 'vethA', RED, frame(flow1, 'a')),
     },
@@ -1307,7 +1313,7 @@ function ecmpSteps(): Step[] {
       title: { en: 'The reply chooses its own port', ja: '返事は自分でポートを選ぶ' },
       description: {
         en: `VTEP 2 derives its own source port from the reply’s inner flow (${String(sourcePort(back1))}). The destination port is still ${String(VXLAN_PORT)}: VXLAN ports are not swapped like TCP ports, and the reply may take either path.`,
-        ja: `VTEP 2 は、返事の内側の流れから自分で送信元ポートを作る（${String(sourcePort(back1))}）。宛先ポートは ${String(VXLAN_PORT)} のまま。VXLAN のポートは TCP のポートのように入れ替わらず、返事はどちらの経路を通ってもよい。`,
+        ja: `VTEP 2 は、返事の内側の流れから自分で送信元ポートを作ります（${String(sourcePort(back1))}）。宛先ポートは ${String(VXLAN_PORT)} のままです。VXLAN のポートは TCP のポートのように入れ替わらず、返事はどちらの経路を通ってもよいです。`,
       },
       events: model.carry('reply', 'host2', 'vethB', RED, frame(back1, 'b')),
     },

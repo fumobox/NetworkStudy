@@ -163,7 +163,7 @@ describe('SubnetCalculator', () => {
     renderAt('?ip=192.168.1.130&prefix=26', 'ja')
     const table = screen.getByRole('table')
     expect(table).toHaveAccessibleDescription(
-      '先頭の 26 ビットがネットワーク部、残りの 6 ビットがホスト部。',
+      '先頭の 26 ビットがネットワーク部、残りの 6 ビットがホスト部です。',
     )
     const rows = within(table).getAllByRole('row')
     expect(rows.map((row) => row.textContent)).toEqual([

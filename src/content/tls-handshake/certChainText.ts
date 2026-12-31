@@ -10,7 +10,7 @@ export const CERT_CHAIN_TEXT = {
   },
   notReceived: {
     en: 'The server has not sent its certificates yet.',
-    ja: 'サーバーはまだ証明書を送っていない。',
+    ja: 'サーバーはまだ証明書を送っていません。',
   },
   notSent: { en: 'Not sent by the server', ja: 'サーバーが送ってこなかった' },
   issuedBy: { en: 'Issued (signed) by', ja: '発行（署名）した CA' },

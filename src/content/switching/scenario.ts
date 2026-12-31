@@ -121,23 +121,23 @@ const send = (message: Message): StepEvent => ({ kind: 'message', message })
 const FIELD_TEXT = {
   ethDst: {
     en: 'Destination MAC address: the only thing the switch looks up',
-    ja: '宛先の MAC アドレス。スイッチが表で探すのはこれだけ',
+    ja: '宛先の MAC アドレスです。スイッチが表で探すのはこれだけです',
   },
   ethSrc: {
     en: 'Source MAC address: what the switch learns',
-    ja: '送信元の MAC アドレス。スイッチが学習するのはこれ',
+    ja: '送信元の MAC アドレスです。スイッチが学習するのはこれです',
   },
   broadcast: {
     en: 'The broadcast address: the switch always floods it',
-    ja: 'ブロードキャストのアドレス。スイッチはいつも全ポートに流す',
+    ja: 'ブロードキャストのアドレスです。スイッチはいつも全ポートに流します',
   },
   ingress: {
     en: 'The switch port the frame came in on',
-    ja: 'フレームが入ってきたスイッチのポート',
+    ja: 'フレームが入ってきたスイッチのポートです',
   },
   egress: {
     en: 'The switch port the frame goes out of',
-    ja: 'フレームが出ていくスイッチのポート',
+    ja: 'フレームが出ていくスイッチのポートです',
   },
 } satisfies Record<string, LocalizedText>
 
@@ -258,11 +258,11 @@ function buildSteps(options: SwitchingOptions): readonly Step[] {
       description: known
         ? {
             en: 'The router sent a frame a moment ago, so its MAC address is already in the MAC address table with port 2. The PC’s address is not.',
-            ja: 'ルーターが少し前にフレームを送ったので、その MAC アドレスはポート 2 として MAC アドレステーブルに入っている。PC のアドレスはまだない。',
+            ja: 'ルーターが少し前にフレームを送ったので、その MAC アドレスはポート 2 として MAC アドレステーブルに入っています。PC のアドレスはまだありません。',
           }
         : {
             en: `The PC, the router and another PC are plugged into ports 1, 2 and 3 of a switch that has just been turned on: its MAC address table is empty. ${broadcast ? 'The PC wants to ping via the router but does not know the router’s MAC address yet.' : 'The PC already knows the router’s MAC address from ARP (see the ARP theme) and wants to ping via the router.'}`,
-            ja: `PC、ルーター、別の PC が、電源を入れたばかりのスイッチのポート 1、2、3 につながっている。MAC アドレステーブルは空。${broadcast ? 'PC はルーター経由で ping したいが、ルーターの MAC アドレスをまだ知らない。' : 'PC は ARP でルーターの MAC アドレスを知っていて（ARP のテーマを参照）、ルーター経由で ping したい。'}`,
+            ja: `PC、ルーター、別の PC が、電源を入れたばかりのスイッチのポート 1、2、3 につながっています。MAC アドレステーブルは空です。${broadcast ? 'PC はルーター経由で ping したいのですが、ルーターの MAC アドレスをまだ知りません。' : 'PC は ARP でルーターの MAC アドレスを知っていて（ARP のテーマを参照）、ルーター経由で ping したいです。'}`,
           },
       events: [
         set(SWITCH, MAC_TABLE, macTable(initialRows)),
@@ -276,7 +276,7 @@ function buildSteps(options: SwitchingOptions): readonly Step[] {
         : { en: 'The PC sends a frame to the router', ja: 'PC がルーター宛てのフレームを送る' },
       description: {
         en: 'The frame enters the switch on port 1. Before anything else, the switch learns: the source MAC address 00:00:5e:00:53:0a is behind port 1. It never learns from the destination address.',
-        ja: 'フレームはポート 1 からスイッチに入る。スイッチはまず学習する。送信元の MAC アドレス 00:00:5e:00:53:0a はポート 1 の先にいる。宛先のアドレスからは学習しない。',
+        ja: 'フレームはポート 1 からスイッチに入ります。スイッチはまず学習します。送信元の MAC アドレス 00:00:5e:00:53:0a はポート 1 の先にいます。宛先のアドレスからは学習しません。',
       },
       events: [
         send(frame('frame1', PC, SWITCH, first, { kind: 'ingress', port: 1 })),
@@ -295,7 +295,7 @@ function buildSteps(options: SwitchingOptions): readonly Step[] {
       },
       description: {
         en: `The destination is the broadcast address ff:ff:ff:ff:ff:ff, so the switch sends the frame out of every port except the one it came in on, whatever its table says${known ? ' (even though it knows the router)' : ''}. PC 2 receives it too, but it is not the target of the ARP request, so it ignores it.`,
-        ja: `宛先はブロードキャストのアドレス ff:ff:ff:ff:ff:ff なので、スイッチは表の内容に関係なく、入ってきたポート以外のすべてのポートにフレームを流す${known ? '（ルーターを知っていても）' : ''}。PC 2 にも届くが、ARP の要求の対象ではないので無視する。`,
+        ja: `宛先はブロードキャストのアドレス ff:ff:ff:ff:ff:ff なので、スイッチは表の内容に関係なく、入ってきたポート以外のすべてのポートにフレームを流します${known ? '（ルーターを知っていても）' : ''}。PC 2 にも届きますが、ARP の要求の対象ではないので無視します。`,
       },
       events: [...floodEvents('flood', first, pc2Drop), set(SWITCH, DECISION, 'flood: broadcast')],
     })
@@ -305,7 +305,7 @@ function buildSteps(options: SwitchingOptions): readonly Step[] {
       title: { en: 'Destination known: only port 2', ja: '宛先を知っている: ポート 2 にだけ送る' },
       description: {
         en: 'The switch looks up the destination 00:00:5e:00:53:01 in its table, finds port 2, and sends the frame out of port 2 only. PC 2 never sees it.',
-        ja: 'スイッチは宛先の 00:00:5e:00:53:01 を表で探してポート 2 を見つけ、ポート 2 にだけフレームを送る。PC 2 には届かない。',
+        ja: 'スイッチは宛先の 00:00:5e:00:53:01 を表で探してポート 2 を見つけ、ポート 2 にだけフレームを送ります。PC 2 には届きません。',
       },
       events: [
         send(frame('forward1', SWITCH, ROUTER, first, { kind: 'egress', port: 2 })),
@@ -322,7 +322,7 @@ function buildSteps(options: SwitchingOptions): readonly Step[] {
       },
       description: {
         en: 'The destination 00:00:5e:00:53:01 is not in the table yet, so the switch cannot know where it is. It floods the frame out of every port except port 1. The router accepts it; PC 2 sees a destination that is not its own MAC address and drops it.',
-        ja: '宛先の 00:00:5e:00:53:01 はまだ表にないので、スイッチにはどこにいるかわからない。ポート 1 以外のすべてのポートにフレームを流す（フラッディング）。ルーターは受け取り、PC 2 は宛先が自分の MAC アドレスではないので捨てる。',
+        ja: '宛先の 00:00:5e:00:53:01 はまだ表にないので、スイッチにはどこにいるかわかりません。ポート 1 以外のすべてのポートにフレームを流します（フラッディング）。ルーターは受け取り、PC 2 は宛先が自分の MAC アドレスではないので捨てます。',
       },
       events: [...floodEvents('flood', first, pc2Drop), set(SWITCH, DECISION, 'flood: ports 2, 3')],
     })
@@ -344,11 +344,11 @@ function buildSteps(options: SwitchingOptions): readonly Step[] {
       description: known
         ? {
             en: `${broadcast ? 'The router’s answer' : 'The Echo Reply from 192.0.2.10, relayed by the router,'} enters on port 2. Its source MAC address is the router’s, which is already in the table; seeing it again refreshes the entry so that it does not age out.`,
-            ja: `${broadcast ? 'ルーターの答え' : 'ルーターが中継した 192.0.2.10 からの Echo Reply '}はポート 2 から入る。送信元の MAC アドレスはルーターのもので、すでに表にある。もう一度見たことで行が新しくなり、エージングで消えなくなる。`,
+            ja: `${broadcast ? 'ルーターの答え' : 'ルーターが中継した 192.0.2.10 からの Echo Reply '}はポート 2 から入ります。送信元の MAC アドレスはルーターのもので、すでに表にあります。もう一度見たことで行が新しくなり、エージングで消えなくなります。`,
           }
         : {
             en: `${broadcast ? 'The router’s answer' : 'The Echo Reply from 192.0.2.10, relayed by the router,'} enters the switch on port 2. The switch learns again from the source address: 00:00:5e:00:53:01 (the router) is behind port 2.`,
-            ja: `${broadcast ? 'ルーターの答え' : 'ルーターが中継した 192.0.2.10 からの Echo Reply '}はポート 2 からスイッチに入る。スイッチはまた送信元のアドレスから学習する。00:00:5e:00:53:01（ルーター）はポート 2 の先にいる。`,
+            ja: `${broadcast ? 'ルーターの答え' : 'ルーターが中継した 192.0.2.10 からの Echo Reply '}はポート 2 からスイッチに入ります。スイッチはまた送信元のアドレスから学習します。00:00:5e:00:53:01（ルーター）はポート 2 の先にいます。`,
           },
       events: [
         send(frame('reply', ROUTER, SWITCH, answer, { kind: 'ingress', port: 2 })),
@@ -361,7 +361,7 @@ function buildSteps(options: SwitchingOptions): readonly Step[] {
       title: { en: 'The answer goes to port 1 only', ja: '答えはポート 1 にだけ送る' },
       description: {
         en: 'The destination 00:00:5e:00:53:0a was learned in the first step, so the switch sends the answer out of port 1 only. No flooding, and PC 2 receives nothing.',
-        ja: '宛先の 00:00:5e:00:53:0a は最初のステップで学習済みなので、スイッチは答えをポート 1 にだけ送る。フラッディング（ほかの全ポートに流すこと）はせず、PC 2 には何も届かない。',
+        ja: '宛先の 00:00:5e:00:53:0a は最初のステップで学習済みなので、スイッチは答えをポート 1 にだけ送ります。フラッディング（ほかの全ポートに流すこと）はせず、PC 2 には何も届きません。',
       },
       events: [
         send(frame('forward-reply', SWITCH, PC, answer, { kind: 'egress', port: 1 })),
@@ -377,7 +377,7 @@ function buildSteps(options: SwitchingOptions): readonly Step[] {
       title: { en: 'Nothing is sent for 5 minutes', ja: '5 分間、何も送られない' },
       description: {
         en: 'Entries that are not refreshed are removed after the ageing time (300 seconds by default). This way, frames to a device that moved to another port are flooded again and reach it, and the new port is learned when it sends, instead of frames going to the old port forever.',
-        ja: '新しくならない行は、エージングタイム（既定では 300 秒）が過ぎると消える。こうすると、別のポートに移った機器にも、フレームがまた流されて届き、その機器が送ったときに新しいポートを学習できる。古いポートに送られ続けることはない。',
+        ja: '新しくならない行は、エージングタイム（既定では 300 秒）が過ぎると消えます。こうすると、別のポートに移った機器にも、フレームがまた流されて届き、その機器が送ったときに新しいポートを学習できます。古いポートに送られ続けることはありません。',
       },
       events: [
         { kind: 'timer', actorId: SWITCH, name: 'ageing', durationMs: AGEING_MS },
@@ -395,11 +395,11 @@ function buildSteps(options: SwitchingOptions): readonly Step[] {
     description: aging
       ? {
           en: 'The table is empty again, so the switch learns port 1 once more and floods the frame, just like the first time.',
-          ja: '表はまた空になったので、スイッチはもう一度ポート 1 を学習し、最初と同じようにフレームを流す。',
+          ja: '表はまた空になったので、スイッチはもう一度ポート 1 を学習し、最初と同じようにフレームを流します。',
         }
       : {
           en: `The PC sends ${broadcast ? 'its Echo Request' : 'the next Echo Request'}. The switch knows the router is behind port 2 and sends the frame there only. From now on, traffic between the PC and the router never reaches PC 2.`,
-          ja: `PC が${broadcast ? ' ' : '次の '}Echo Request を送る。スイッチはルーターがポート 2 の先にいると知っているので、そこにだけ送る。これ以降、PC とルーターの間の通信は PC 2 に届かない。`,
+          ja: `PC が${broadcast ? ' ' : '次の '}Echo Request を送ります。スイッチはルーターがポート 2 の先にいると知っているので、そこにだけ送ります。これ以降、PC とルーターの間の通信は PC 2 に届きません。`,
         },
     events: [
       send(frame('frame2', PC, SWITCH, ECHO_REQUEST, { kind: 'ingress', port: 1 })),
