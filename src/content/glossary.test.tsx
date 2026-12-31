@@ -57,6 +57,17 @@ function findGlossaryProblems(texts: readonly JapaneseText[]): string[] {
   })
 }
 
+const POLITE_FORM = /(?:です|ます|でした|ました)(?:[。！？]|$)/
+
+/** 学習コンテンツは常体（だ・である／体言止め）で統一する（引用「…」内や動詞「なりすます」は除く） */
+function findPoliteFormProblems(texts: readonly JapaneseText[]): string[] {
+  return texts.flatMap(({ path, text }) => {
+    const stripped = text.replace(/「[^」]*」|なりすます/g, '')
+    const found = POLITE_FORM.exec(stripped)
+    return found === null ? [] : [`${path}: 学習コンテンツで敬体が使われている（${found[0]}）`]
+  })
+}
+
 /**
  * 関数の文言に渡す引数。どのプロパティを読んでも、英字の目印を返す（数値の引数も String() で文字列になる）。
  * 埋め込みの前後の固定の文字列と、埋め込みとの間のスペースを検査するため
@@ -157,6 +168,7 @@ describe('用語集（docs/glossary.md）の表記', () => {
     ]
     expect(texts.length).toBeGreaterThan(100)
     expect(findGlossaryProblems(texts)).toEqual([])
+    expect(findPoliteFormProblems(texts)).toEqual([])
   })
 
   it('UI の辞書', () => {
@@ -186,6 +198,7 @@ describe('用語集（docs/glossary.md）の表記', () => {
       }))
       expect(texts.length).toBeGreaterThan(5)
       expect(findGlossaryProblems(texts)).toEqual([])
+      expect(findPoliteFormProblems(texts)).toEqual([])
     },
   )
 })
