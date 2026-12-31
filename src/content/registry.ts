@@ -4,6 +4,7 @@ import { csrfTheme } from './csrf'
 import { dhcpTheme } from './dhcp'
 import { dnsResolutionTheme } from './dns-resolution'
 import { acmeTheme } from './acme'
+import { pkiTheme } from './pki'
 import { dnssecTheme } from './dnssec'
 import { arpSpoofingTheme } from './arp-spoofing'
 import { firewallTheme } from './firewall'
@@ -81,6 +82,7 @@ export const THEMES: readonly ThemeModule[] = [
   wireguardTheme,
   dnssecTheme,
   acmeTheme,
+  pkiTheme,
   mailAuthTheme,
   hstsTheme,
   csrfTheme,

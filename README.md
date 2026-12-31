@@ -68,6 +68,7 @@ Network security / ネットワークのセキュリティ
 - WireGuard: a remote-access VPN built on public keys / WireGuard: 公開鍵で結ぶリモートアクセス VPN
 - DNSSEC: a chain of trust for DNS answers / DNSSEC: DNS の答えをたどる信頼の連鎖
 - ACME: how a server gets its certificate / ACME: サーバーが証明書を手に入れるまで
+- PKI and X.509 certificates: trust chains, private CAs and revocation / PKI と X.509 証明書: 信頼の連鎖、プライベート CA、失効
 - Email authentication: SPF, DKIM and DMARC / メールの送信ドメイン認証: SPF、DKIM、DMARC
 - HSTS and SSL stripping / HSTS と SSL ストリッピング
 - Cookies and CSRF: SameSite, tokens and Fetch Metadata / Cookie と CSRF: SameSite、トークン、Fetch Metadata

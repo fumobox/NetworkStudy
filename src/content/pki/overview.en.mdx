@@ -1,0 +1,65 @@
+## What are PKI and X.509 certificates?
+
+**PKI** (Public Key Infrastructure) is the system that lets a trusted third party—a **certificate authority** (CA)—vouch with a digital signature that a given public key belongs to a given server or entity. Both public HTTPS certificates and internal enterprise certificates share the **X.509** format (RFC 5280).
+
+While the [TLS handshake](/themes/tls-handshake) focuses on how a client verifies a chain, and [ACME](/themes/acme) focuses on automated issuance for public domains, this topic covers the full PKI lifecycle: **issuance with a CSR, root and intermediate CAs, self-signed and private CAs, and revocation via OCSP and CRLs**.
+
+## Hierarchy and trust stores
+
+Public PKIs split responsibilities across tiers rather than signing every server certificate directly with one key:
+
+- **Root CA**: The anchor of trust. Its private key is kept offline, and its certificate is pre-installed in the OS or browser **trust store**.
+- **Intermediate CA**: Signed by the root CA and used for day-to-day issuance. If an intermediate CA is compromised, it can be revoked without replacing the root CA everywhere.
+
+A client trusts a server certificate only when it can follow the chain of signatures from the leaf certificate, through any intermediates, to a root CA already present in its trust store.
+
+## Issuance and key X.509 fields
+
+To obtain a certificate, a server generates a key pair locally and sends a **CSR** (PKCS #10, RFC 2986) to the CA:
+
+- **SubjectPublicKeyInfo**: The server’s public key (the private key never leaves the server).
+- **SAN** (`subjectAltName`): The DNS names the certificate covers. Modern TLS matches hostnames against SAN rather than `CN` (RFC 9525).
+- **SerialNumber**: A unique identifier assigned by the CA, later used in revocation checks.
+- **BasicConstraints / KeyUsage / EKU**: Marks the certificate as an end-entity TLS server certificate (`CA:FALSE`, `serverAuth`) rather than a CA.
+- **AIA / CRLDistributionPoints**: URLs where clients can query OCSP or download a CRL.
+
+## Self-signed certificates and private CAs
+
+- **Self-signed certificates**: `Issuer` equals `Subject`, signed with the server’s own private key. They can still encrypt traffic, but browsers warn because no trusted third party vouches for the name.
+- **Private CAs**: An internal CA operated by an organization. Clients reject it by default because its root is not in public trust stores, but once an administrator installs the private root CA into managed devices’ trust stores, internal certificates verify cleanly.
+
+## Certificate revocation (CRL and OCSP)
+
+When a private key leaks or a server is retired, the certificate must be invalidated before its expiration date:
+
+| Mechanism | How it works | Trade-offs |
+| --- | --- | --- |
+| **CRL** (Certificate Revocation List) | The CA publishes a signed list of revoked serial numbers | Lists can grow large to download (RFC 5280 §5) |
+| **OCSP** (Online Certificate Status Protocol) | The client queries the status (`good` / `revoked`) of a single serial number | Checks one certificate at a time, but adds lookup latency and privacy concerns (RFC 6960) |
+
+In practice, servers often bundle a signed OCSP response directly inside the TLS handshake (**OCSP stapling**), and browsers also ship compact revocation lists (such as CRLite).
+
+## Try it yourself
+
+Inspect a PEM-formatted certificate (`cert.pem`) or CSR (`server.csr`) with `openssl` (works the same on macOS and Linux):
+
+```sh
+openssl x509 -in cert.pem -noout -issuer -subject -dates -serial -ext subjectAltName,authorityInfoAccess,crlDistributionPoints
+```
+
+- `-serial` prints the serial number, and `-ext` shows the SAN and OCSP/CRL URLs.
+
+Inspect a CSR and verify its proof-of-possession signature (confirming that no private key is inside the CSR):
+
+```sh
+openssl req -in server.csr -noout -text -verify
+```
+
+- `-verify` checks the self-signature inside the CSR against its embedded public key.
+
+## References
+
+- [RFC 5280: Internet X.509 Public Key Infrastructure Certificate and CRL Profile](https://www.rfc-editor.org/rfc/rfc5280) — §4.1, §4.2, §5, §6
+- [RFC 2986: PKCS #10: Certification Request Syntax Specification](https://www.rfc-editor.org/rfc/rfc2986)
+- [RFC 6960: X.509 Internet Public Key Infrastructure Online Certificate Status Protocol - OCSP](https://www.rfc-editor.org/rfc/rfc6960)
+- [RFC 9525: Service Identity in TLS](https://www.rfc-editor.org/rfc/rfc9525) — §6

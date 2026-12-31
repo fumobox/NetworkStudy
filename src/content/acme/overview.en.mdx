@@ -20,6 +20,18 @@ They must be different (RFC 8555 §11.1). Both private halves stay on the server
 5. **CSR.** The order is `ready`. Only now does the client send a certificate signing request, with the names and the public key.
 6. **Issuance.** The CA logs the certificate in public, signs it, and the client downloads it.
 
+## Inside a CSR
+
+A **CSR** (Certificate Signing Request) is the application data sent to a CA when asking for a certificate, defined in **PKCS #10** (RFC 2986). In ACME, the client encodes the DER-formatted CSR with base64url and puts it in the JWS payload sent to the order’s `finalize` URL (RFC 8555 §7.4).
+
+A CSR has three main parts:
+
+1. **The public key** (`subjectPublicKeyInfo`). Only the public half of the certificate key pair goes into the CSR; the **private key** stays on the server.
+2. **Requested names and extensions** (`subject` and `attributes`). For TLS certificates, the domain names go mainly in **SAN** (`subjectAltName`) inside `extensionRequest`. The CA does not blindly copy everything in the CSR: it checks that the requested names match the authorizations that became `valid` on the order, and drops fields it does not accept.
+3. **A signature made with the private key.** The client signs the first two parts with the certificate’s private key. The CA verifies this signature with the public key in the CSR to confirm that the requester actually holds the matching private key (proof of possession).
+
+While this signature stops someone from requesting a certificate for a public key whose private key they do not hold, a CSR alone does not prove control over the domain name. That is why ACME proves domain control through challenges first and sends the CSR only once the order is `ready`.
+
 ## Two ways to prove control
 
 | | http-01 | dns-01 |
